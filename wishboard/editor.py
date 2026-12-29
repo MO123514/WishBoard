@@ -24,6 +24,7 @@ def call(*args, timeout=90, source=None):
         run = subprocess.run(
             [executable(), *map(str, args)], input=source, capture_output=True,
             encoding="utf-8", errors="replace", timeout=timeout,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except subprocess.TimeoutExpired as error:
         raise EdaError(f"EDA {args[0]} 等待超时。先核对会话和已保存结果，再决定是否重试。") from error

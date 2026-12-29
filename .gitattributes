@@ -4,6 +4,12 @@
 *.epcb2 text eol=lf
 *.ecfg text eol=lf
 *.evar text eol=lf
+*.epan2 text eol=lf
+*.tsv binary
+*.ipc binary
+*.svg text eol=lf
+*.json text eol=lf
+examples/** -text
 *.elibz2 binary
 *.zip binary
 *.mp4 binary

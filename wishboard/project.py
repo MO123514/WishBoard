@@ -35,6 +35,39 @@ def index_of(folder):
     return files[0]
 
 
+def _complete_canvas(rows):
+    """Add missing view defaults in the exported copy only. Units and geometry stay intact."""
+    start = None
+    section = ""
+    ticket = 0
+    has_canvas = False
+    for pos in range(len(rows)+1):
+        line = rows[pos] if pos < len(rows) else ""
+        if line.startswith('{"type":"CANVAS"'):
+            has_canvas = True
+        if pos < len(rows) and not line.startswith('{"type":"DOCHEAD"'):
+            continue
+        if start is not None and not has_canvas and section in ("PANEL", "SCH_PAGE"):
+            view = dict(originX=0, originY=0)
+            if section == "PANEL":
+                # TPanelCanvas is the editor's empty acrylic-panel document, not the PCB.
+                view.update(material="acrylic", thickness="0.8mm", print="Bottom Side", craft="Transparent",
+                            coverColor="white", width="393mm", height="579mm", desc="",
+                            orderWidth="0mm", orderHeight="0mm")
+            else:
+                view.update(yAxisDirection="up")
+            header = dict(type="CANVAS", ticket=ticket, id="CANVAS")
+            encode = lambda obj: json.dumps(obj, separators=(",", ":"))
+            rows.insert(start+1, encode(header)+"||"+encode(view)+"|")
+            # The exporter handles one schematic page or panel per file.
+            return
+        if line:
+            head, body = line.split("||", 1)
+            start, has_canvas = pos, False
+            ticket = json.loads(head)["ticket"]
+            section = json.loads(body.removesuffix("|"))["docType"]
+
+
 def publishable_copy(index, target, name=None):
     """Strip account-level fields from copies of our own generated projects only."""
     src = Path(index)
@@ -62,13 +95,16 @@ def publishable_copy(index, target, name=None):
         out = dest / path.relative_to(src.parent)
         out.parent.mkdir(parents=True, exist_ok=True)
         rows = []
+        section = None
         for row in path.read_text(encoding="utf-8").split("\n"):
-            if row.startswith(('{"type":"DOCHEAD"', '{"type":"PREFERENCE"', '{"type":"PRIMITIVE"')) and "||" in row:
+            if row.startswith(('{"type":"DOCHEAD"', '{"type":"PREFERENCE"', '{"type":"PRIMITIVE"', '{"type":"TEXT"')) and "||" in row:
                 head, body = row.split("||", 1)
                 if body and body != "|":
-                    entry = json.loads(body[:-1])
+                    # The last record in a native document can omit the separator.
+                    entry = json.loads(body.removesuffix("|"))
                     kind = json.loads(head)["type"]
                     if kind == "DOCHEAD":
+                        section = entry["docType"]
                         entry.pop("user", None)
                         entry["client"] = CLIENT
                     # 4.1.123 can omit UI defaults that its strict validator requires.
@@ -76,10 +112,16 @@ def publishable_copy(index, target, name=None):
                         entry.setdefault("preferenceConfig", "")
                     elif kind == "PRIMITIVE":
                         entry.setdefault("display", True)
-                    row = head + "||" + json.dumps(entry, ensure_ascii=False, separators=(",", ":")) + "|"
+                    elif kind == "TEXT" and section == "SCH_PAGE":
+                        entry.setdefault("strikeout", False)
+                    row = head + "||" + json.dumps(entry, ensure_ascii=False, separators=(",", ":"))
+                    if body.endswith("|"):
+                        row += "|"
             for identity in identities:
                 row = row.replace(identity, OWNER)
             rows.append(row)
+        if path.suffix in (".esch2", ".epan2"):
+            _complete_canvas(rows)
         out.write_text("\n".join(rows), encoding="utf-8", newline="\n")
     require(len(list(dest.rglob("*.epcb2"))) == 1 and len(list(dest.rglob("*.esch2"))) == 1,
             "工程页数不符")
@@ -96,3 +138,32 @@ def validate_format(index):
             require(report.get("ok") is True, "工程格式错误 " + file.name + " " + str(report.get("problems"))[:420])
             result[file.relative_to(root).as_posix()] = {k: report[k] for k in ("ok", "summary", "problems")}
     return result
+
+
+def check_links(index):
+    """Resolve page → schematic → board and PCB → board across the folder."""
+    profile = read(index)["profile"]
+    require(len(profile["boards"]) == 1, "工程应含一块板")
+    board_id = next(iter(profile["boards"]))
+    require(profile["boards"][board_id]["uuid"] == board_id, "板标识异常")
+    docs = {}
+    for ext, kind, group in ((".esch2","SCH_PAGE","sheets"), (".ecfg","SCH","schematics"),
+                             (".epcb2","PCB","pcbs"), (".epan2","PANEL","panels")):
+        paths = list(index.parent.rglob("*"+ext))
+        require(len(paths)==1 and len(profile[group])==1, f"{kind} 索引不唯一")
+        active = False
+        for line in paths[0].read_text(encoding="utf-8").split("\n"):
+            if line.startswith('{"type":"DOCHEAD"'):
+                header = json.loads(line.split("||",1)[1].removesuffix("|"))
+                active = header["docType"] == kind
+                if active:
+                    require(header["uuid"] in profile[group] and kind not in docs, f"{kind} 引用不匹配")
+                    docs[kind] = {"uuid":header["uuid"]}
+            elif active and line.startswith('{"type":"META"'):
+                docs[kind]["meta"] = json.loads(line.split("||",1)[1].removesuffix("|"))
+        require("meta" in docs.get(kind,{}), f"{kind} 元数据缺失")
+    require(docs["SCH_PAGE"]["meta"]["schematic"] == docs["SCH"]["uuid"] ==
+            profile["sheets"][docs["SCH_PAGE"]["uuid"]]["schematic_uuid"], "图页与原理图不匹配")
+    for kind,group in (("SCH","schematics"),("PCB","pcbs")):
+        require(docs[kind]["meta"]["board"] == board_id == profile[group][docs[kind]["uuid"]]["board"],
+                f"{kind} 与板引用不匹配")

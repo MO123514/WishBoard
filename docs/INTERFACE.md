@@ -15,7 +15,7 @@ if preview["status"] == "ready":
 ```
 
 - `doctor()` 返回 `{"ok": bool, "eda": "可执行文件路径或空串", "version": "版本或空串", "message": "说明", "model_configured": bool}`。只读。实际开始前还会检查专业版是否在半离线模式。
-- `plan(wish, source=None, *, provider="auto", decision=None, model=None)` 只预览。source 为已生成的输出目录或其中的 .eprj3 文件，初版传 None。provider 可为 auto、rules、api、host。auto 在配置了 WISHBOARD_MODEL 和 WISHBOARD_BASE_URL 时走兼容 API，否则用明确标识的受限规则。host 仅供模型宿主提供结构化 decision。可选环境变量 WISHBOARD_API_KEY。模型不可用时会明确报错。
+- `plan(wish, source=None, *, provider="auto", decision=None, model=None)` 只预览。source 为已生成的输出目录或其中的 .eprj3 文件，初版传 None。provider 可为 auto、rules、local、api、host。auto 在配置了 WISHBOARD_MODEL 和 WISHBOARD_BASE_URL 时走兼容 API，其次选已安装的本地模型，否则用明确标识的受限规则。local 模式指定 model 为 qwen 或 liquid。host 仅供模型宿主提供结构化 decision。可选环境变量 WISHBOARD_API_KEY。明确选用的模型不可用时会报错。
 - 预览含 `status`（ready / clarify / blocked）、`summary`（中文）、`issues`（字符串列表）、`suggestions`（字符串列表）、`spec`（字典，含 size_mm 数组、modules 数组、input_v 数值）、`changes`（字符串列表）、`model`（字典，含 provider 和 name）、`source`（绝对路径或 null）。保留完整预览传给 build，勿自行拼接。
 - `build(preview, output, *, progress=None)` 只接受 ready 预览，output 须为新的目录或空目录。progress 为接受一条中文字符串的回调。耗时约数分钟，同一时刻只运行一次。返回 `{"ok": true, "output": "绝对目录", "project": "绝对 .eprj3 路径", "files": {"schematic": "绝对 PNG 路径", "pcb": "绝对 PNG 路径", "bom": "绝对 TSV 路径", "gerber": "绝对 ZIP 路径", "pickplace": "绝对 TSV 路径", "report": "绝对 JSON 路径"}, "checks": {...}}`。
 - `verify(source)` 本地只读复核，返回同 build，并补充 `message`。提供的工程须是本工具输出，纯第三方文件不支持改版。格式统一为 `目录/manifest.json`、`目录/project/<工程名>/*.eprj3`、`目录/exports/{Schematic.png,PCB.png,Gerber.zip,BOM.tsv,PickPlace.tsv,Test.ipc}`、`目录/report.json`。BOM 与贴片坐标为 UTF-16 制表符分隔。
@@ -24,3 +24,5 @@ if preview["status"] == "ready":
 可演示的四个输入是温湿度板、原板增设光照、同一总线添加第二颗 AHT20、供电不明时澄清。程序也支持单独光照和首版选配 PA4 状态灯。已验证的公开样例将位于 `examples/base` 和 `examples/light`。
 
 每个 manifest.json 顶层都有 spec。每份输出都包含 `exports/Board.json`，使用 `wishboard/eda/readboard.js` 真实回读的字段，并在顶层补充 width、height（单位 mil）和 spec。坐标原点在板框左下方，X 向右，Y 向上。焊盘是世界坐标，shape 中的宽高需结合 angle。桌面端可按 net 高亮 lines、vias 和 components[].pads。files.board 指向此 JSON。
+
+接口已实现，可用 `python -m wishboard doctor` 自检。checks 内含 schematic、pcb、rules、routing、manufacture、format，改版另有 revision。doctor 的 local_models 以字符串数组列出找到的本地模型。只有 build 会启动独立的 EDA 写入会话。已处理空白会话省略 project、文档末行没有分隔符以及 4.1.123 导出图页标题缺省 strikeout 的情况。核对工程摘要时包含所有文件，请将报告增补、视频及日志放在输出目录外。

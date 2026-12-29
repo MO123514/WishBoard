@@ -5,7 +5,7 @@ const tab = await eda.dmt_EditorControl.openDocument(input.pcb);
 if (!tab || !await eda.dmt_EditorControl.waitForDocumentReady(tab)) throw Error('No PCB tab');
 const offsets = {
   U1:[104,207], U2:[-128,0], U3:[92,164], U4:[196,0],
-  C1:[-150,0], C2:[-128,0], C3:[-100,-20], C4:[-100,0], C5:[140,0],
+  C1:[-150,0], C2:[-128,0], C3:[-112,-34], C4:[-112,0], C5:[140,0],
   C6:[0,90], C7:[-126,0], R1:[81,0], R2:[81,0], R3:[140,0], R4:[-75,84], D1:[0,84],
   J1:[-255,0], J2:[-305,0],
 };

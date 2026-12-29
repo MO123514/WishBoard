@@ -1,7 +1,7 @@
 if (!eda.sys_Environment.isHalfOfflineMode()) throw Error('Use half-offline mode');
 const version = eda.sys_Environment.getEditorCurrentVersion();
 const roots = await eda.sys_FileSystem.getProjectsPaths();
-if (input.blank) return {version, roots, project: await eda.dmt_Project.getCurrentProjectInfo()};
+if (input.blank) return {version, roots, project: (await eda.dmt_Project.getCurrentProjectInfo()) ?? null};
 let project = await eda.dmt_Project.getCurrentProjectInfo();
 for (let i=0; i < 160 && !project?.uuid; i++) {
   await new Promise(resolve => setTimeout(resolve, 250));

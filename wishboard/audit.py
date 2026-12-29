@@ -1,0 +1,199 @@
+"""Manufacturing checks and comparisons against saved geometry (mil)."""
+from collections import Counter
+import csv
+import itertools
+import math
+from pathlib import Path
+import re
+import zipfile
+
+from .checks import require, keyed
+
+
+def _table(path):
+    with Path(path).open("r", encoding="utf-16", newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def check_exports(folder, design, board):
+    expected = keyed(design["parts"], "ref")
+    bom = {}
+    for row in _table(folder / "BOM.tsv"):
+        refs = [ref.strip() for ref in row["Designator"].split(",")]
+        require(len(refs) == int(row["Quantity"]), "BOM 数量错误")
+        for ref in refs:
+            require(ref not in bom and ref in expected and row["Supplier Part"] == expected[ref]["code"],
+                    f"物料位号或料号错误 {ref}")
+            bom[ref] = row["Supplier Part"]
+    require(bom.keys() == expected.keys(), "BOM 位号有遗漏")
+    pick = keyed(_table(folder / "PickPlace.tsv"), "Designator")
+    require(pick.keys() == expected.keys(), "坐标文件位号有遗漏")
+    for ref, p in expected.items():
+        row = pick[ref]
+        coord = [float(row[k].removesuffix("mm")) for k in ("Mid X", "Mid Y")]
+        require(math.dist(coord, [n*.0254 for n in p["at"]]) <= .005 and row["Layer"] == "T" and
+                float(row["Rotation"]) % 360 == p["rotation"] and int(row["Pins"]) == len(p["pins"]),
+                f"贴片坐标、层或方向不符 {ref}")
+
+    # IPC-D-356A records from this editor. All pads, including N/C pads, must agree.
+    ipc = (folder / "Test.ipc").read_text(encoding="utf-8").splitlines()
+    require(ipc and ipc[-1].strip() == "999", "IPC 测试文件结尾不完整")
+    recorded = {}
+    for row in ipc:
+        if not row.startswith(("317", "327")) or row[20:26].strip() in ("", "VIA"):
+            continue
+        key = row[20:26].strip(), row[27:31].strip()
+        require(key not in recorded, f"IPC 重复引脚 {key}")
+        recorded[key] = row[3:20].strip()
+    pins = {(ref, num): net or "N/C" for ref, part in expected.items() for num, net in part["pins"].items()}
+    require(recorded == pins, f"IPC 引脚不符 {list(pins.items() ^ recorded.items())[:4]}")
+    with zipfile.ZipFile(folder / "Gerber.zip") as gerber:
+        files = gerber.namelist()
+        require(len(files) == len(set(files)) and gerber.testzip() is None, "Gerber 压缩包不完整")
+        layers = ["GTL","GBL","GTO","GBO","GTS","GBS","GTP","GKO"]
+        for ext in layers:
+            paths = [n for n in files if n.endswith("."+ext)]
+            require(len(paths) == 1, f"光绘层缺失或重复 {ext}")
+            content = gerber.read(paths[0]).decode("utf-8","replace")
+            require("M02*" in content and "%MOMM" in content, f"光绘层不完整 {ext}")
+            if ext == "GKO":
+                require("%FSLAX45Y45*%" in content, "板框光绘精度与格式不符")
+                contour = [(int(x)/1e5, int(y)/1e5) for x,y in re.findall(r"X(-?\d+)Y(-?\d+)D0[12]\*", content)]
+                require(len(contour) == 5 and contour[0] == contour[-1], "Gerber 板框未闭合")
+                corners = [(x,y) for x in (0,design["width"]*.0254) for y in (0,design["height"]*.0254)]
+                require(all(min(math.dist(p,q) for p in contour) < .001 for q in corners), "光绘板框尺寸不符")
+        drill_counts = {}
+        vias = [(v["x"]*.0254, v["y"]*.0254) for v in board["vias"]]
+        for filename, target in (("NPTH_Through", 4), ("PTH_Through", 9+len(vias)), ("PTH_Through_Via", len(vias))):
+            content = gerber.read("Drill_" + filename + ".DRL").decode("utf-8")
+            holes = [(float(x),float(y)) for x,y in re.findall(r"^X(-?[\d.]+)Y(-?[\d.]+)",content,re.M)]
+            require("METRIC" in content and len(holes) == target, f"钻孔数不符 {filename}")
+            if filename.startswith("PTH_"):
+                require(all(any(math.dist(p,q) < .001 for p in holes) for q in vias), "过孔坐标不符")
+            if filename == "NPTH_Through":
+                sizes = [float(x) for x in re.findall(r"T\d+C([\d.]+)",content)]
+                require(sizes and all(abs(v - 3.2) < .001 for v in sizes), "安装孔不是 3.2 mm")
+                for x,y in design["holes"]:
+                    require(any(math.dist(p,(x*.0254,y*.0254)) < .001 for p in holes), "安装孔坐标不符")
+            drill_counts[filename] = len(holes)
+    return {"bom_parts":len(bom),"bom_codes":len(set(bom.values())),"positions":len(pick),
+            "ipc_pins":len(pins),"layers":layers,"drills":drill_counts}
+
+
+def _xy(point):
+    return tuple(round(a, 3) for a in point)
+
+
+def _on(p, t):
+    return abs(math.dist(t["a"],p) + math.dist(p,t["b"]) - math.dist(t["a"],t["b"])) < 1e-5
+
+
+def metrics(board):
+    lines = board["lines"]
+    acute = []
+    for net, side, p in {(t["net"],t["layer"],_xy(t[k])) for t in lines for k in ("a","b")}:
+        rays = set()
+        for t in lines:
+            if t["net"] != net or t["layer"] != side or not _on(p, t):
+                continue
+            for q in (t["a"],t["b"]):
+                if math.dist(p,q) > .001:
+                    rays.add(round(math.degrees(math.atan2(q[1]-p[1],q[0]-p[0]))) % 360)
+        for a,b in itertools.combinations(sorted(rays),2):
+            angle = min(b-a,360+a-b)
+            if angle < 90:
+                acute.append({"net":net, "mil":list(p), "angle":angle})
+    off = 0
+    lengths = []
+    for t in lines:
+        dx, dy = [abs(a-b) for a,b in zip(t["a"], t["b"])]
+        off += min(dx,dy,abs(dx-dy)) > .001
+        lengths.append(math.hypot(dx,dy)*.0254)
+    return {"length_mm":round(sum(lengths),2),"segments":len(lines),
+            "short_segments":sum(n < .5 for n in lengths), "acute":acute, "off_axis":off,
+            "bottom_tracks":sum(t["layer"] == 2 for t in lines),
+            "via_nets":dict(Counter(v["net"] for v in board["vias"])), "vias":len(board["vias"])}
+
+
+def check_copper(board):
+    result = metrics(board)
+    require(result["segments"] > 0 and result["vias"] > 0, "无有效布线")
+    require(not result["bottom_tracks"] and set(result["via_nets"]) == {"GND"}, "信号走线或过孔占用地平面")
+    require(not result["off_axis"] and not result["acute"] and not result["short_segments"],
+            "存在小于 90° 的分支、非 45° 线路或不足 0.5 mm 的短段")
+    require(sorted((p["net"],p["layer"]) for p in board["pours"]) == [("GND",1),("GND",2)], "双面覆铜不符")
+    require(all(t["layer"] == 1 for t in board["lines"]), "存在顶层以外的显式走线")
+    require(all(len(c["label"]) == 1 and c["label"][0]["visible"] and
+                c["label"][0]["angle"] == 0 and c["label"][0]["size"] >= 30
+                for c in board["components"]), "存在隐藏、倾斜或过小的位号")
+    return result
+
+
+def check_routes(board, design):
+    """Check actual widths and full centreline coverage even when EDA splits a segment."""
+    from .trunks import plan_copper
+    proposed = plan_copper(board, design)
+    for t in proposed["lines"]:
+        t["locked"] = False
+    for first, second in ((proposed,board), (board,proposed)):
+        for line in first["lines"]:
+            require(covered(line,second["lines"]), f"线路位置、层或线宽与规则不符 {line['net']}")
+    require(metrics(proposed)["length_mm"] == metrics(board)["length_mm"], "存在缺失或重复走线")
+    fields = ("net","x","y","drill","diameter")
+    via = lambda v: tuple(v[k] for k in fields)
+    require(Counter(map(via,board["vias"])) == Counter(map(via,proposed["vias"])), "过孔位置或孔径不符")
+
+
+def norm(x):
+    if isinstance(x, float):
+        return round(x, 3)
+    if isinstance(x, list):
+        return [norm(v) for v in x]
+    if isinstance(x, dict):
+        return {k:norm(v) for k,v in x.items()}
+    return x
+
+
+def covered(line, candidates):
+    """Compare centreline intervals; the editor may split a line at a new pad."""
+    a,b = line["a"],line["b"]
+    dx,dy = b[0]-a[0],b[1]-a[1]
+    size = math.hypot(dx,dy)
+    if size < 1e-6:
+        return False
+    spans = []
+    for t in candidates:
+        if any(t[k] != line[k] for k in ("net","layer","width","locked")):
+            continue
+        points = [(p[0]-a[0],p[1]-a[1]) for p in (t["a"],t["b"])]
+        if any(abs(x*dy-y*dx)/size > .001 for x,y in points):
+            continue
+        spans.append(sorted((x*dx+y*dy)/size for x,y in points))
+    progress = 0
+    for begin,end in sorted(spans):
+        if begin > progress+.001:
+            break
+        progress = max(progress,end)
+    return progress >= size-.001
+
+
+def compare(before, after):
+    kept = {}
+    for kind in ("components","holes","outlines","vias","silk","pours"):
+        new = keyed(after[kind],"id")
+        for item in before[kind]:
+            require(norm(new.get(item["id"])) == norm(item),
+                    f"改版影响了原有 {kind}，请复核 {item.get('ref',item['id'])}")
+        kept[kind] = len(before[kind])
+    same = keyed(after["lines"],"id")
+    split = 0
+    for line in before["lines"]:
+        if norm(same.get(line["id"])) != norm(line):
+            require(covered(line,after["lines"]), f"原有走线几何或网络变化 {line['net']} {line['id']}")
+            split += 1
+    kept["lines"] = len(before["lines"])
+    old_refs = {c["ref"] for c in before["components"]}
+    return {"preserved":kept,"resegmented":split,
+            "added_refs":sorted(c["ref"] for c in after["components"] if c["ref"] not in old_refs),
+            "added_vias":len(after["vias"])-len(before["vias"]),
+            "extra_mm":round(metrics(after)["length_mm"]-metrics(before)["length_mm"],2)}
