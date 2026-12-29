@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>WishBoard · 走线检查</title>
+<style>
+{{style.css}}
+body{background:var(--rail)}
+header{background:var(--bg)}
+header img{width:30px}
+header strong{font-size:18px}
+header span{font-size:13px;color:var(--muted);margin-left:4px}
+header select{max-width:310px;width:auto}
+#wrap{display:flex;flex:1;min-height:0}
+#summary{border-left:1px solid var(--line);background:var(--bg);overflow:auto;padding:20px;width:304px}
+#summary p{margin:10px 0;color:var(--muted);font-size:12px}
+#summary .card{font-size:13px}
+#summary h3{margin:0 0 8px}
+#summary button{font-family:Consolas,monospace;width:100%;justify-content:space-between;min-height:32px;padding:4px 9px;font-size:13px}
+#summary button.active{background:var(--wash);color:var(--blue)}
+#footer{background:var(--bg)}
+@media(max-width:780px){#wrap{display:block;overflow:auto}.canvas{height:64vh}#summary{width:auto}header span{display:none}header{padding:0 8px}header strong{font-size:14px}header select{max-width:48vw;font-size:12px}}
+</style></head>
+<body><main>
+<header><img src="data:image/svg+xml;base64,{{logo}}" alt=""><strong>WishBoard</strong><span>走线检查</span><div class="spacer"></div><select aria-label="选择版本" id="boardlist"></select><button id="theme" aria-label="切换主题">明暗</button></header>
+<section id="wrap"><div class="canvas"><div id="drawing"></div><div id="footer" class="row"></div></div><div id="summary"></div></section>
+</main>
+<dialog id="modal"><div class="row head"><strong id="modalTitle"></strong><div class="spacer"></div><button id="close">关闭</button></div><div id="modalBody"></div></dialog>
+<script>
+{{views.js}}
+{{tracks.js}}
+const records={{records}};
+let active;
+function switchBoard(){
+  active=records[Number($('boardlist').value)];
+  boardView(active.board,active.size);
+  const m=active.review;
+  const b=active.board;
+  const nets=[...new Set(b.components.flatMap(c=>c.pads.map(p=>p.net)).filter(Boolean))].sort();
+  const amount=n=>b.lines.filter(t=>t.net===n).reduce((s,t)=>s+Math.hypot(t.a[0]-t.b[0],t.a[1]-t.b[1])*.0254,0).toFixed(1);
+  $('summary').innerHTML='<h3>'+h(active.name)+'</h3><p>'+b.components.length+' 个器件 · '+(active.size.width*.0254).toFixed(1)+' × '+(active.size.height*.0254).toFixed(1)+' mm</p>'+
+    '<div class="card">'+kv('直线铜迹',m.segments+' 段')+kv('累计长度',m.length_mm+' mm')+kv('底层线长',m.bottom_mm+' mm')+kv('过孔',m.vias+' 个')+kv('短于 0.5 mm',m.under_0_5_mm+' 段')+kv('锐角分支',m.acute_junctions.length+' 处')+'</div>'+
+    '<h3>网络</h3><p>选择网络高亮对应焊盘和走线，再次选择可恢复全图。</p>'+
+    nets.map(n=>'<button data-name="'+h(n)+'">'+h(n)+'<small>'+amount(n)+' mm</small></button>').join('')+
+    '<p>'+(active.planned?'规划预览使用实际封装坐标和设计目标网络，走线及过孔来自软件规划。尚未通过原生 DRC 验证，不可直接投板。':'图中展示嘉立创 EDA 回读的焊盘外形、直线和过孔。')+'未绘制铺铜、丝印和钻孔细节。位号按阅读空间自动排放。连通性请以原始工程检查结果为准。</p>';
+  function mark(){document.querySelectorAll('[data-name]').forEach(el=>el.classList.toggle('active',el.dataset.name===$('netname').value))}
+  document.querySelectorAll('[data-name]').forEach(el=>el.onclick=()=>{
+    $('netname').value=$('netname').value===el.dataset.name?'':el.dataset.name;
+    $('netname').dispatchEvent(new Event('change'));
+  });
+  $('netname').addEventListener('change',mark);
+  $('copperMap').addEventListener('click',mark);
+}
+$('close').onclick=()=>$('modal').close();
+$('theme').onclick=()=>document.documentElement.classList.toggle('dark');
+$('boardlist').innerHTML=records.map((r,i)=>'<option value="'+i+'">'+h(r.name)+'</option>').join('');
+$('boardlist').onchange=switchBoard;
+switchBoard();
+</script></body></html>

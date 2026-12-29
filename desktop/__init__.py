@@ -1,0 +1,1 @@
+"""WishBoard local desktop application."""

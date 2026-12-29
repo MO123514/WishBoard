@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WishBoard · 许愿板</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="views.js"></script><script defer src="tracks.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<aside id="rail">
+  <button class="brand" id="brand"><img src="mark.svg" alt="">WishBoard</button>
+  <button class="new" id="new"><i data-icon="plus"></i>新建设计 <kbd>Ctrl K</kbd></button>
+  <div class="row muted railtitle"><span>我的工程</span><button aria-label="搜索工程" title="搜索工程" id="find"><i data-icon="search"></i></button></div>
+  <input type="search" placeholder="搜索需求或器件" id="query" hidden>
+  <nav id="projects"></nav>
+  <div class="railend">
+    <button id="import"><i data-icon="folder"></i>导入设计</button>
+    <input type="file" accept=".json" id="jsonfile" hidden>
+    <button id="settings"><i data-icon="sliders"></i>工作台设置</button>
+    <button id="help"><i data-icon="help"></i>使用指南</button>
+  </div>
+</aside>
+<main>
+  <header>
+    <button id="collapse" title="切换侧栏" aria-label="切换侧栏"><i data-icon="panel"></i></button>
+    <span class="crumb" id="crumb">工作台</span>
+    <div class="spacer"></div>
+    <button id="connection" class="status"><b></b><span>检测环境</span></button>
+    <button id="theme" title="切换明暗主题" aria-label="切换明暗主题"><i data-icon="moon"></i></button>
+    <button id="out" hidden class="primary"><i data-icon="download"></i>导出</button>
+  </header>
+  <section id="home">
+    <div class="hero">
+      <svg class="circuit" aria-hidden="true" viewBox="0 0 320 92">
+        <g id="traces" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M10 45h125M40 22h27l15 15h53M73 9h17l20 20h25M40 68h27l15-15h53M73 81h17l20-20h25"/>
+          <g fill="var(--bg)"><circle cx="10" cy="45" r="3"/><circle cx="40" cy="22" r="3"/><circle cx="73" cy="9" r="3"/><circle cx="40" cy="68" r="3"/><circle cx="73" cy="81" r="3"/></g>
+        </g><use href="#traces" transform="translate(320 0) scale(-1 1)"/>
+        <image href="mark.svg" x="131" y="16" width="58" height="58"/>
+      </svg>
+      <h1>今天，想做什么硬件？</h1>
+      <p>描述需要采集的数据和板子尺寸，先看方案，再生成嘉立创 EDA 工程。</p>
+      <form id="prompt" class="composer">
+        <textarea id="wish" maxlength="1200" aria-label="设计需求" placeholder="例如，做一块 50 × 32 mm 的 STM32 温湿度采集板，5 V 供电，带串口和状态灯。"></textarea>
+        <div class="row"><button type="button" id="engine" class="soft"><i data-icon="spark"></i><span>本地规划</span><i data-icon="down"></i></button><button type="button" id="guide" class="muted" title="选择板框和模块"><i data-icon="sliders"></i><span>参数</span></button><div class="spacer"></div><span class="keyhint">Enter 发送</span><button class="primary" id="submit">生成方案 <i data-icon="arrow"></i></button></div>
+      </form>
+      <div class="row exampletitle">从示例开始</div>
+      <div id="examples"></div>
+      <div class="footnote">STM32G030 系列参考设计 · 双层 PCB · 5 V 输入 · 3.3 V 逻辑</div>
+    </div>
+  </section>
+  <section id="work" hidden>
+    <div class="canvas">
+      <div class="row tabs" id="tabs"></div>
+      <div id="drawing"></div>
+      <div id="footer" class="row"></div>
+    </div>
+    <div id="divider" aria-label="调整助手宽度" role="separator" aria-orientation="vertical" tabindex="0"></div>
+    <section id="assistant">
+      <div class="row head"><i data-icon="spark"></i><strong>设计助手</strong><div class="spacer"></div><button id="history" title="版本历史" aria-label="版本历史"><i data-icon="history"></i></button></div>
+      <div id="messages"></div>
+      <form id="edit" class="composer">
+        <textarea id="change" maxlength="1200" aria-label="改版需求" placeholder="继续修改，例如加一个光照传感器"></textarea>
+        <div class="row"><button type="button" class="muted" id="editmode"></button><div class="spacer"></div><button class="primary square" title="发送修改" aria-label="发送修改"><i data-icon="up"></i></button></div>
+      </form>
+    </section>
+  </section>
+</main>
+<dialog id="modal"><div class="row head"><strong id="modalTitle"></strong><div class="spacer"></div><button aria-label="关闭" id="close"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
