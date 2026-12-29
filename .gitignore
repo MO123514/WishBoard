@@ -1,0 +1,13 @@
+# Workspace projects that predate this entry
+/.design-build/
+/*555*/
+# Local runs and editor sessions
+/.work/
+/runs/
+/dist/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+*.lock.tmp
