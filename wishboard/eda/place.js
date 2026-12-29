@@ -14,7 +14,7 @@ for (const p of input.parts) {
   if (!c || existing.has(p.ref)) throw Error('Missing or existing part ' + p.ref);
   if (c.getState_SupplierId() !== p.code) throw Error('LCSC mismatch ' + p.ref + ' ' + c.getState_SupplierId());
   await eda.pcb_PrimitiveComponent.modify(c.getState_PrimitiveId(),
-    {x: p.at[0], y: p.at[1], layer: 1, rotation: 0, primitiveLock: p.ref.startsWith('J')});
+    {x: p.at[0], y: p.at[1], layer: 1, rotation: p.rotation, primitiveLock: p.ref.startsWith('J')});
 }
 if (input.initial !== false) {
   const {width: w, height: h, holes, hole_diameter: d} = input;

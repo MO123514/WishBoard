@@ -44,7 +44,7 @@ def check_board(design, board):
         ref = p["ref"]
         c = by_ref[ref]
         require(c["code"] == p["code"], f"{ref} 的 PCB 料号不符")
-        require(c["layer"] == 1 and c["rotation"] == 0 and dist(c["at"], p["at"]) < 0.12,
+        require(c["layer"] == 1 and c["rotation"] % 360 == p["rotation"] and dist(c["at"], p["at"]) < 0.12,
                 f"{ref} 位置或方向改变")
         require(not ref.startswith("J") or c["locked"], f"{ref} 接口未锁定")
         nets = {pad["num"]: pad["net"] or None for pad in c["pads"]}

@@ -29,7 +29,7 @@ const placed = [];
 for (const p of parts) {
   const {name, libraryUuid} = devices[p.code];
   const added = confirm(await eda.sch_SourcePrimitiveComponent.add({...page, name, libraryUuid,
-      x: p.sheet[0], y: p.sheet[1], designator: p.ref}), 'Place ' + p.ref);
+      x: p.sheet[0], y: p.sheet[1], rotation: p.sheet_angle, designator: p.ref}), 'Place ' + p.ref);
   if (!added.primitiveId || added.designator !== p.ref) throw Error('Unexpected reference ' + JSON.stringify(added));
   placed.push({ref: p.ref, primitiveId: added.primitiveId});
 }

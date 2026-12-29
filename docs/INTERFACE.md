@@ -22,3 +22,5 @@ if preview["status"] == "ready":
 - 异常时抛出 ValueError、RuntimeError 或 OSError 子类，界面显示 str(error)。用户选择导出文件应使用新的目标目录。不要在桌面端直接编辑原工程或设置全局环境变量。
 
 可演示的四个输入是温湿度板、原板增设光照、同一总线添加第二颗 AHT20、供电不明时澄清。程序也支持单独光照和首版选配 PA4 状态灯。已验证的公开样例将位于 `examples/base` 和 `examples/light`。
+
+每个 manifest.json 顶层都有 spec。每份输出都包含 `exports/Board.json`，使用 `wishboard/eda/readboard.js` 真实回读的字段，并在顶层补充 width、height（单位 mil）和 spec。坐标原点在板框左下方，X 向右，Y 向上。焊盘是世界坐标，shape 中的宽高需结合 angle。桌面端可按 net 高亮 lines、vias 和 components[].pads。files.board 指向此 JSON。

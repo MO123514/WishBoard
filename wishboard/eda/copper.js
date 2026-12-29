@@ -13,7 +13,10 @@ for (const v of input.vias) {
 if (input.initial !== false) {
   const w = input.width, h = input.height, s = 16;
   for (const layer of [2, 1]) {
-    const path = eda.pcb_MathPolygon.createComplexPolygon([s, s, 'L', w-s, s, w-s, h-s, s, h-s, s, s]);
+    // A chamfered copper setback keeps all four M3 screw heads clear.
+    const a = 265, b = 185;
+    const path = eda.pcb_MathPolygon.createComplexPolygon([a,s,'L',w-a,s,w-a,b,w-b,a,w-s,a,
+      w-s,h-a,w-b,h-a,w-a,h-b,w-a,h-s,a,h-s,a,h-b,b,h-a,s,h-a,s,a,b,a,a,b,a,s]);
     if (!path || !await eda.pcb_PrimitivePour.create('GND', layer, path, 'solid', false,
                                                 'GND L' + layer, 1, 8, true)) throw Error('Pour failed');
   }
