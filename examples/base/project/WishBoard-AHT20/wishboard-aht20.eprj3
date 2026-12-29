@@ -1,0 +1,96 @@
+{
+  "name": "WishBoard-AHT20",
+  "owner_uuid": "00000000000000000000000000000000",
+  "creator_uuid": "00000000000000000000000000000000",
+  "created_at": "2026-12-29 23:10:20",
+  "updated_at": "2026-12-29 23:10:20",
+  "modifier_uuid": "00000000000000000000000000000000",
+  "content": "WishBoard / STM32 sensor node",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "667d9e1190bf753b",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "941eea6f0b927b55": {
+        "uuid": "941eea6f0b927b55",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "33ef233fdf83324a": {
+        "uuid": "33ef233fdf83324a",
+        "name": "Schematic1",
+        "board": "941eea6f0b927b55",
+        "source": "",
+        "version": "1798557047587",
+        "updateTime": 1798557047587
+      }
+    },
+    "sheets": {
+      "2f02c53914e1a28e": {
+        "uuid": "2f02c53914e1a28e",
+        "title": "P1",
+        "schematic_uuid": "33ef233fdf83324a",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798557047587",
+        "updateTime": 1798557047587
+      }
+    },
+    "pcbs": {
+      "7a9a3dbba9df47ee": {
+        "uuid": "7a9a3dbba9df47ee",
+        "title": "PCB1",
+        "board": "941eea6f0b927b55",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798557069233",
+        "updateTime": 1798557069233
+      }
+    },
+    "panels": {
+      "ea71217716d2bab1": {
+        "uuid": "ea71217716d2bab1",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "00000000000000000000000000000000"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "667d9e1190bf753b",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

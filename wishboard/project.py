@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import re
 
 from .checks import require
 from .editor import call
@@ -97,6 +98,11 @@ def publishable_copy(index, target, name=None):
         rows = []
         section = None
         for row in path.read_text(encoding="utf-8").split("\n"):
+            # Incremental projects may already have a neutral owner. A newly
+            # inserted library item can still carry "part UUID|account UUID".
+            if row.startswith('{"type":"META"'):
+                row = re.sub(r'("source"\s*:\s*"[\da-fA-F]{32}\|)[\da-fA-F]{32}(")',
+                             lambda match: match[1]+OWNER+match[2], row)
             if row.startswith(('{"type":"DOCHEAD"', '{"type":"PREFERENCE"', '{"type":"PRIMITIVE"', '{"type":"TEXT"')) and "||" in row:
                 head, body = row.split("||", 1)
                 if body and body != "|":
@@ -143,6 +149,7 @@ def validate_format(index):
 def check_links(index):
     """Resolve page → schematic → board and PCB → board across the folder."""
     profile = read(index)["profile"]
+    require(profile["owner"]["uuid"] == OWNER, "工程仍含账户所有者标识")
     require(len(profile["boards"]) == 1, "工程应含一块板")
     board_id = next(iter(profile["boards"]))
     require(profile["boards"][board_id]["uuid"] == board_id, "板标识异常")
@@ -153,8 +160,13 @@ def check_links(index):
         require(len(paths)==1 and len(profile[group])==1, f"{kind} 索引不唯一")
         active = False
         for line in paths[0].read_text(encoding="utf-8").split("\n"):
+            if line.startswith('{"type":"META"'):
+                source = json.loads(line.split("||",1)[1].removesuffix("|")).get("source")
+                if isinstance(source,str) and "|" in source:
+                    require(source.rsplit("|",1)[-1] == OWNER, "器件库来源仍含账户标识")
             if line.startswith('{"type":"DOCHEAD"'):
                 header = json.loads(line.split("||",1)[1].removesuffix("|"))
+                require("user" not in header and header.get("client") == CLIENT, "工程文档仍含用户或客户端标识")
                 active = header["docType"] == kind
                 if active:
                     require(header["uuid"] in profile[group] and kind not in docs, f"{kind} 引用不匹配")

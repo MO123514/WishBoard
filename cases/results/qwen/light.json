@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "wish": "原板接口和安装孔都不要动，增加光照强度采集。",
+  "source_id": "efce4eacc87f57e8590514f9dcb5c104ad888dc051e28a2c900d17509c683803",
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      50.0,
+      32.0
+    ],
+    "modules": [
+      "AHT20",
+      "VEML7700"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200
+  },
+  "model": {
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "weights": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b13368",
+    "mode": "local"
+  },
+  "decision": {
+    "action": "extend",
+    "add": [
+      "VEML7700"
+    ]
+  },
+  "evidence": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Classify the request according to function. Return only one category. AHT20 = temperature and humidity (温度、湿度、温湿度、干燥), VEML7700 = ambient light (光照、明暗), LED = status indicator (指示灯, 状态灯). JSON format. Examples:\n做一个光照检测板 -> {\"category\":\"VEML7700\"}\n我需要测温度 -> {\"category\":\"AHT20\"}\n增加一个指示灯 -> {\"category\":\"LED\"}\n请同时测光照和湿度 -> {\"category\":\"AHT20+VEML7700\"}\n没想好 -> {\"category\":\"none\"}"
+      },
+      {
+        "role": "user",
+        "content": "原板接口和安装孔都不要动，增加光照强度采集。"
+      }
+    ],
+    "raw": "{\"category\":\"VEML7700\"}",
+    "model": "Qwen2.5-1.5B-Instruct-GGUF",
+    "elapsed_ms": 1578,
+    "usage": {
+      "completion_tokens": 11,
+      "prompt_tokens": 160,
+      "total_tokens": 171
+    },
+    "options": {
+      "temperature": 0,
+      "max_tokens": 180,
+      "stream": false,
+      "response_format": {
+        "type": "json_object",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "enum": [
+                "none",
+                "AHT20",
+                "VEML7700",
+                "LED",
+                "AHT20+VEML7700",
+                "AHT20+LED",
+                "VEML7700+LED",
+                "AHT20+VEML7700+LED"
+              ]
+            }
+          },
+          "required": [
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "seed": 42
+    }
+  },
+  "changes": [
+    "加入 VEML7700，I²C1 地址 0x10",
+    "锁定原有元件、走线、过孔、安装孔、接口和板框，保存到新目录。"
+  ],
+  "issues": [],
+  "suggestions": [],
+  "status": "ready",
+  "summary": "改版 50 × 32 mm 双层板，5 V 输入，AHT20 + VEML7700，共 16 个器件。",
+  "case": {
+    "id": "light",
+    "source": "base",
+    "wish": "原板接口和安装孔都不要动，增加光照强度采集。",
+    "expected": "ready",
+    "modules": [
+      "AHT20",
+      "VEML7700"
+    ],
+    "parts": 16
+  },
+  "generation": {
+    "checks": {
+      "schematic": {
+        "parts": 16,
+        "pins": 62,
+        "issues": 0
+      },
+      "pcb": {
+        "parts": 16,
+        "pads": 62,
+        "mounts": 4
+      },
+      "rules": {
+        "drc": "passed",
+        "violations": 0,
+        "ratlines": 0
+      },
+      "routing": {
+        "length_mm": 212.6,
+        "segments": 72,
+        "short_segments": 0,
+        "acute": [],
+        "off_axis": 0,
+        "bottom_tracks": 0,
+        "via_nets": {
+          "GND": 6
+        },
+        "vias": 6
+      },
+      "manufacture": {
+        "bom_parts": 16,
+        "bom_codes": 10,
+        "positions": 16,
+        "ipc_pins": 62,
+        "layers": [
+          "GTL",
+          "GBL",
+          "GTO",
+          "GBO",
+          "GTS",
+          "GBS",
+          "GTP",
+          "GKO"
+        ],
+        "drills": {
+          "NPTH_Through": 4,
+          "PTH_Through": 15,
+          "PTH_Through_Via": 6
+        }
+      },
+      "format": {
+        "error": 0,
+        "warning": 0,
+        "info": 3
+      },
+      "revision": {
+        "preserved": {
+          "components": 14,
+          "holes": 4,
+          "outlines": 1,
+          "vias": 5,
+          "silk": 13,
+          "pours": 2,
+          "lines": 63
+        },
+        "resegmented": 1,
+        "added_refs": [
+          "C7",
+          "U4"
+        ],
+        "added_vias": 1,
+        "extra_mm": 25.51
+      }
+    },
+    "manifest_sha256": "36a7d6caa332f564535f0cb85792e97f76de9da5aa435007ae35595b0ff81b2d"
+  },
+  "source_unchanged": true
+}

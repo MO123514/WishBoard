@@ -1,0 +1,26 @@
+{
+  "C504893": {
+    "name": "VEML7700-TR",
+    "model": "VEML7700-TR",
+    "package": "SMD-4P",
+    "footprint": "657b05e133534559b78113f8beccdacb",
+    "symbol": "a1ebacadfc674622a0fe7c0893ab3a30",
+    "pinNames": {
+      "1": "SCL",
+      "2": "VDD",
+      "3": "GND",
+      "4": "SDA"
+    }
+  },
+  "C14663": {
+    "name": "CC0603KRX7R9BB104",
+    "model": "CC0603KRX7R9BB104",
+    "package": "0603",
+    "footprint": "76d6c29a47804db487f8a92b2621751b",
+    "symbol": "061a2c804ac94030b09af596bddca03c",
+    "pinNames": {
+      "1": "1",
+      "2": "2"
+    }
+  }
+}

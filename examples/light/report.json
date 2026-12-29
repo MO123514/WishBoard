@@ -1,0 +1,94 @@
+{
+  "editor": "4.1.123.e61f456f",
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      50.0,
+      32.0
+    ],
+    "modules": [
+      "AHT20",
+      "VEML7700"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200
+  },
+  "checks": {
+    "schematic": {
+      "parts": 16,
+      "pins": 62,
+      "issues": 0
+    },
+    "pcb": {
+      "parts": 16,
+      "pads": 62,
+      "mounts": 4
+    },
+    "rules": {
+      "drc": "passed",
+      "violations": 0,
+      "ratlines": 0
+    },
+    "routing": {
+      "length_mm": 212.6,
+      "segments": 72,
+      "short_segments": 0,
+      "acute": [],
+      "off_axis": 0,
+      "bottom_tracks": 0,
+      "via_nets": {
+        "GND": 6
+      },
+      "vias": 6
+    },
+    "manufacture": {
+      "bom_parts": 16,
+      "bom_codes": 10,
+      "positions": 16,
+      "ipc_pins": 62,
+      "layers": [
+        "GTL",
+        "GBL",
+        "GTO",
+        "GBO",
+        "GTS",
+        "GBS",
+        "GTP",
+        "GKO"
+      ],
+      "drills": {
+        "NPTH_Through": 4,
+        "PTH_Through": 15,
+        "PTH_Through_Via": 6
+      }
+    },
+    "format": {
+      "error": 0,
+      "warning": 0,
+      "info": 3
+    },
+    "revision": {
+      "preserved": {
+        "components": 14,
+        "holes": 4,
+        "outlines": 1,
+        "vias": 5,
+        "silk": 13,
+        "pours": 2,
+        "lines": 63
+      },
+      "resegmented": 1,
+      "added_refs": [
+        "C7",
+        "U4"
+      ],
+      "added_vias": 1,
+      "extra_mm": 25.51
+    }
+  },
+  "status": "eda_verified",
+  "hardware_tested": false
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "case": "base",
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "status": "ready",
+    "built": true,
+    "record_sha256": "828ab26aba18cf95ff9095f29ff1fcff88391d4c3d3659b5fa725db756cbe6a4"
+  },
+  {
+    "case": "light",
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "status": "ready",
+    "built": true,
+    "record_sha256": "a91341f8a309a81cab05169f54151b809dfb20215629d7fb0049008181c37130"
+  },
+  {
+    "case": "conflict",
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "status": "blocked",
+    "built": false,
+    "record_sha256": "338140a9783f08d688d3f764074fc7419727de1ac761693b89cff90d89245228"
+  },
+  {
+    "case": "supply",
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "status": "clarify",
+    "built": false,
+    "record_sha256": "5cd20bab94b93a938f746fe22fddddcf433826ceadb82ac8acecf5aa1b619a75"
+  }
+]

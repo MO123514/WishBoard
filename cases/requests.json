@@ -1,0 +1,30 @@
+[
+  {
+    "id": "base",
+    "wish": "做一块 50×32 mm 的 STM32G030 温湿度采集板，5V 供电，保留串口和 SWD。",
+    "expected": "ready",
+    "modules": ["AHT20"],
+    "parts": 14
+  },
+  {
+    "id": "light",
+    "source": "base",
+    "wish": "原板接口和安装孔都不要动，增加光照强度采集。",
+    "expected": "ready",
+    "modules": ["AHT20", "VEML7700"],
+    "parts": 16
+  },
+  {
+    "id": "conflict",
+    "source": "base",
+    "wish": "同一条 I2C 总线再接一颗 AHT20。",
+    "expected": "blocked",
+    "reason": "0x38"
+  },
+  {
+    "id": "supply",
+    "wish": "做一块教室温湿度记录板，留 SWD 和串口，板框 50×32 mm。",
+    "expected": "clarify",
+    "reason": "5 V"
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "wish": "同一条 I2C 总线再接一颗 AHT20。",
+  "source_id": "efce4eacc87f57e8590514f9dcb5c104ad888dc051e28a2c900d17509c683803",
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      50.0,
+      32.0
+    ],
+    "modules": [
+      "AHT20",
+      "AHT20"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200
+  },
+  "model": {
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "weights": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b13368",
+    "mode": "local"
+  },
+  "decision": {
+    "action": "extend",
+    "add": [
+      "AHT20"
+    ]
+  },
+  "evidence": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Classify the request according to function. Return only one category. AHT20 = temperature and humidity (温度、湿度、温湿度、干燥), VEML7700 = ambient light (光照、明暗), LED = status indicator (指示灯, 状态灯). JSON format. Examples:\n做一个光照检测板 -> {\"category\":\"VEML7700\"}\n我需要测温度 -> {\"category\":\"AHT20\"}\n增加一个指示灯 -> {\"category\":\"LED\"}\n请同时测光照和湿度 -> {\"category\":\"AHT20+VEML7700\"}\n没想好 -> {\"category\":\"none\"}"
+      },
+      {
+        "role": "user",
+        "content": "同一条 I2C 总线再接一颗 AHT20。"
+      }
+    ],
+    "raw": "{\"category\":\"AHT20\"}",
+    "model": "Qwen2.5-1.5B-Instruct-GGUF",
+    "elapsed_ms": 1593,
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 161,
+      "total_tokens": 170
+    },
+    "options": {
+      "temperature": 0,
+      "max_tokens": 180,
+      "stream": false,
+      "response_format": {
+        "type": "json_object",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "enum": [
+                "none",
+                "AHT20",
+                "VEML7700",
+                "LED",
+                "AHT20+VEML7700",
+                "AHT20+LED",
+                "VEML7700+LED",
+                "AHT20+VEML7700+LED"
+              ]
+            }
+          },
+          "required": [
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "seed": 42
+    }
+  },
+  "changes": [],
+  "issues": [
+    "I²C1 地址冲突。U3 和新增的 AHT20 共用固定 7 位地址 0x38。"
+  ],
+  "suggestions": [
+    "保留一颗并共享读数。",
+    "需独立测点时，另设计带总线开关或独立总线的版本。"
+  ],
+  "status": "blocked",
+  "summary": "I²C1 地址冲突。U3 和新增的 AHT20 共用固定 7 位地址 0x38。",
+  "case": {
+    "id": "conflict",
+    "source": "base",
+    "wish": "同一条 I2C 总线再接一颗 AHT20。",
+    "expected": "blocked",
+    "reason": "0x38"
+  },
+  "generation": null,
+  "source_unchanged": true
+}
