@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "wish": "同一条 I2C 总线再接一颗 AHT20。",
+  "source_id": "c9c6d3f87da0c9ad77471a59a3dba3d0e60f5e495eaefc88d867d915f39e909f",
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      50.0,
+      32.0
+    ],
+    "modules": [
+      "AHT20",
+      "AHT20"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200
+  },
+  "model": {
+    "provider": "LiquidAI",
+    "name": "LFM2.5-1.2B-Instruct-GGUF",
+    "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
+    "weights": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+    "sha256": "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5",
+    "runtime": "b13368",
+    "mode": "local"
+  },
+  "decision": {
+    "action": "extend",
+    "add": [
+      "AHT20"
+    ]
+  },
+  "evidence": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Which part should I add for AHT20 temperature and humidity? Select only the best answer for my need.\nA. No specific need\nB. AHT20 (temperature and humidity)\nC. VEML7700 (light level)\nD. LED (status indicator)\nE. Both AHT20 and VEML7700\nF. Both AHT20 and LED\nG. Both VEML7700 and LED\nH. All three components"
+      }
+    ],
+    "raw": "B",
+    "model": "LFM2.5-1.2B-Instruct-GGUF",
+    "elapsed_ms": 641,
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 104,
+      "total_tokens": 106
+    },
+    "options": {
+      "temperature": 0,
+      "max_tokens": 180,
+      "stream": false,
+      "grammar": "root ::= \"A\" | \"B\" | \"C\" | \"D\" | \"E\" | \"F\" | \"G\" | \"H\"",
+      "seed": 42
+    }
+  },
+  "changes": [],
+  "issues": [
+    "I²C1 地址冲突。U3 和新增的 AHT20 共用固定 7 位地址 0x38。"
+  ],
+  "suggestions": [
+    "保留一颗并共享读数。",
+    "需独立测点时，另设计带总线开关或独立总线的版本。"
+  ],
+  "status": "blocked",
+  "summary": "I²C1 地址冲突。U3 和新增的 AHT20 共用固定 7 位地址 0x38。",
+  "case": {
+    "id": "conflict",
+    "source": "base",
+    "wish": "同一条 I2C 总线再接一颗 AHT20。",
+    "expected": "blocked",
+    "reason": "0x38"
+  },
+  "generation": null,
+  "source_unchanged": true
+}

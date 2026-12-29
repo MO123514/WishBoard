@@ -61,6 +61,15 @@ class Planning(unittest.TestCase):
         for modules in (["AHT20","LED"], [], ["VEML7700"]):
             p=api.plan(WISH,provider="host",decision={"action":"create","add":modules},model=model)
             self.assertEqual(p["status"],"clarify")
+            self.assertTrue(p["suggestions"])
+        p=api.plan("教室温湿度记录板",provider="host",
+                   decision={"action":"create","add":["AHT20","VEML7700"]},model=model)
+        self.assertEqual(p["status"],"clarify")
+        self.assertTrue(any("光照" in msg for msg in p["suggestions"]))
+        duplicate=planner.make_plan("增加光照","EXAMPLE",rules()["spec"],"id","host",
+                                    {"action":"extend","add":["AHT20","VEML7700"]},model)
+        self.assertEqual(duplicate["status"],"clarify")
+        self.assertNotIn("地址冲突",duplicate["summary"])
         for bad in (None,{"action":"create","add":["other"]},{"action":"create","add":[],"run":"shell"}):
             with self.assertRaises(ValueError):
                 api.plan(WISH,provider="host",decision=bad,model=model)

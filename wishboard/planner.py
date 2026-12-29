@@ -17,6 +17,7 @@ CHANNELS = {
 }
 UNAVAILABLE = r"bme\d+|dht\d+|sht\d+|bh1750|esp32|8266|usb|type[- ]?c|锂电|电池|wifi|wi-fi|蓝牙|以太网|继电器|屏幕|oled|电机|马达|蜂鸣器|交流电|市电|摄像|气压|二氧化碳|co2|gps|485|can总线|无线|气体传感|pm2\.5|防水|充电|光敏电阻"
 DEFAULT_SIZE = [50, 32]
+LABELS = {"AHT20":"温湿度（AHT20）", "VEML7700":"光照（VEML7700）", "LED":"状态灯（LED）"}
 
 
 def _normalize(wish):
@@ -82,6 +83,23 @@ def validate_spec(spec):
             and len(set(modules)) == len(modules) and bool(set(SENSORS).intersection(modules)),
             "请选择至少一款传感器，各模块限一颗。")
     require(spec.get("i2c_hz") == 100000, "当前设计只支持 100 kHz 总线。")
+    require(spec.get("logic_v") == 3.3 and spec.get("uart_baud") == 115200, "串口仅支持 3.3 V 逻辑、115200 波特。")
+
+
+def review_choices(stated, chosen):
+    omitted = [LABELS[k] for k in CHANNELS if k in stated and k not in chosen]
+    extra = [LABELS[k] for k in CHANNELS if k in chosen and k not in stated]
+    advice = []
+    if omitted:
+        advice.append("需求里提到了" + "、".join(omitted) + "，模型没有选择。")
+    if extra:
+        advice.append("模型额外选择了" + "、".join(extra) + "，这项还需要你确认。")
+    if advice and stated:
+        names = [LABELS[k].split("（")[0] for k in CHANNELS if k in stated]
+        excluded = [LABELS[k].split("（")[0] for k in CHANNELS if k in chosen and k not in stated]
+        advice.append("如果只需要已提到的部分，可补充“只需要" + "和".join(names) +
+                      ("，不加" + "和".join(excluded) if excluded else "") + "”。")
+    return advice
 
 
 def make_plan(wish, source, current, source_id, provider, decision, model):
@@ -112,6 +130,7 @@ def make_plan(wish, source, current, source_id, provider, decision, model):
             or not all(isinstance(k,str) and k in CHANNELS for k in intent["add"])):
         raise ValueError("模型返回的决策不符合约定，未改动工程。")
     new = intent["add"]
+    advice = review_choices(stated, new)
     modules = old + new
     spec = {"mcu":MCU,"input_v":v,"layers":2,"size_mm":size, "modules":modules,
             "i2c_hz":100000,"logic_v":3.3,"uart_baud":115200}
@@ -137,22 +156,21 @@ def make_plan(wish, source, current, source_id, provider, decision, model):
             for m in re.findall(r"stm32[a-z0-9]*",text)) or re.search(r"四层|4层|单层|单面板|六层|6层|双总线|第二条总线|400\s*khz|移除|拆除|删除|换成|改用",text):
         return done("blocked","包含当前没有验证的器件、供电或改版要求。","支持 AHT20、VEML7700，首版可加 PA4 指示灯。")
     if not v:
-        return done("clarify","请确认是否使用稳压 5 V 输入。","示例：5 V 供电，测温湿度，50 × 32 mm。")
+        extra = advice or ["请在补充说明中写明电源输入。"]
+        return done("clarify","请确认是否使用稳压 5 V 输入。",*extra)
     for name, addr in SENSORS.items():
-        if (Counter(modules)[name] > 1 or Counter(stated+old)[name] > 1):
+        if Counter(stated+old)[name] > 1:
             ref = "U3" if name=="AHT20" else "U4"
             return done("blocked",f"I²C1 地址冲突。{ref} 和新增的 {name} 共用固定 7 位地址 0x{addr:02X}。",
                         "保留一颗并共享读数。","需独立测点时，另设计带总线开关或独立总线的版本。")
     if intent["action"] == "unsupported":
         return done("blocked","模型判断本次请求超出可验证模块范围。","请列明具体传感器或采集量。")
     if intent["action"] == "clarify":
-        return done("clarify","请说明测量温湿度、环境光，还是两者都测。")
+        return done("clarify","请说明测量温湿度、环境光，还是两者都测。",*advice)
     if intent["action"] != action or (not current and re.search(r"原板|现有板|^再加|改版",text)):
         return done("clarify","请确认是新建还是在原设计上扩展，并选择对应的源工程。")
-    if any(k not in new for k in stated):
-        return done("clarify","模型输出遗漏了已明确指定的模块，请核对本次新增项。")
-    if any(k not in stated for k in new):
-        return done("clarify","模型选择了尚未明确确认的模块，请说明需要哪些采集量和指示灯。")
+    if advice:
+        return done("clarify","请核对本轮需要新增的功能。",*advice)
     if not new or not set(modules).intersection(SENSORS):
         return done("clarify","需要明确新增的传感功能。","可以添加温湿度或环境光采集。")
     if current and "LED" in new:

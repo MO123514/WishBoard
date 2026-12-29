@@ -1,0 +1,38 @@
+[
+  {
+    "case": "base",
+    "provider": "LiquidAI",
+    "name": "LFM2.5-1.2B-Instruct-GGUF",
+    "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
+    "status": "ready",
+    "built": true,
+    "record_sha256": "742c5e6f2a5723bddfdab10c11af0475696f3fc6f1305db6695ab7f008eeac81"
+  },
+  {
+    "case": "light",
+    "provider": "LiquidAI",
+    "name": "LFM2.5-1.2B-Instruct-GGUF",
+    "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
+    "status": "ready",
+    "built": true,
+    "record_sha256": "41015e89fd9ed53b324c41c6e001c97a333322e21bf35926aef823ba4f80bd4f"
+  },
+  {
+    "case": "conflict",
+    "provider": "LiquidAI",
+    "name": "LFM2.5-1.2B-Instruct-GGUF",
+    "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
+    "status": "blocked",
+    "built": false,
+    "record_sha256": "74edbfc025a3f0bf8656557b1607a03361c46e86b34ec90fad31166a81a62236"
+  },
+  {
+    "case": "supply",
+    "provider": "LiquidAI",
+    "name": "LFM2.5-1.2B-Instruct-GGUF",
+    "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
+    "status": "clarify",
+    "built": false,
+    "record_sha256": "5b051a65f12947c24755f5decd3aafbe75cd8eba86ab957e725cfd04a0e565f2"
+  }
+]

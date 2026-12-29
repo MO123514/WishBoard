@@ -1,0 +1,118 @@
+{
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      50.0,
+      32.0
+    ],
+    "modules": [
+      "AHT20"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200
+  },
+  "wish": "做一块 50×32 mm 的 STM32G030 温湿度采集板，5V 供电，保留串口和 SWD。",
+  "model": {
+    "provider": "LiquidAI",
+    "name": "LFM2.5-1.2B-Instruct-GGUF",
+    "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
+    "weights": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+    "sha256": "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5",
+    "runtime": "b13368",
+    "mode": "local"
+  },
+  "decision": {
+    "action": "create",
+    "add": [
+      "AHT20"
+    ]
+  },
+  "changes": [
+    "加入 AHT20，I²C1 地址 0x38",
+    "配置 3.3 V 稳压、I²C 上拉、串口、SWD 和四个安装孔。"
+  ],
+  "source_id": null,
+  "schema": "wishboard/1",
+  "editor": "4.1.123.e61f456f",
+  "project": "project/WishBoard-AHT20/wishboard-aht20.eprj3",
+  "checks": {
+    "schematic": {
+      "parts": 14,
+      "pins": 56,
+      "issues": 0
+    },
+    "pcb": {
+      "parts": 14,
+      "pads": 56,
+      "mounts": 4
+    },
+    "rules": {
+      "drc": "passed",
+      "violations": 0,
+      "ratlines": 0
+    },
+    "routing": {
+      "length_mm": 187.09,
+      "segments": 63,
+      "short_segments": 0,
+      "acute": [],
+      "off_axis": 0,
+      "bottom_tracks": 0,
+      "via_nets": {
+        "GND": 5
+      },
+      "vias": 5
+    },
+    "manufacture": {
+      "bom_parts": 14,
+      "bom_codes": 9,
+      "positions": 14,
+      "ipc_pins": 56,
+      "layers": [
+        "GTL",
+        "GBL",
+        "GTO",
+        "GBO",
+        "GTS",
+        "GBS",
+        "GTP",
+        "GKO"
+      ],
+      "drills": {
+        "NPTH_Through": 4,
+        "PTH_Through": 14,
+        "PTH_Through_Via": 5
+      }
+    },
+    "format": {
+      "error": 0,
+      "warning": 0,
+      "info": 3
+    }
+  },
+  "files": {
+    "evidence/devices.json": "02d4f3f7a0c28060a79a55eaf2afb1426c10610a457b6a340cc5cb3048a4644f",
+    "evidence/drc.json": "e629bf3d09ba7c1943f3dc2d18bac6b7f9062c4929fbc177c36d4ad8c419a134",
+    "evidence/format.json": "934d1956ead9f47d1afd550e8bd92cc0b4706a73c32a7cf0ee0ceac09f69749e",
+    "evidence/model.json": "fbb63ed6b5e9171db77cc2b980efe2ec80858e592f9e43583fb94c666bef26ab",
+    "exports/Board.json": "db090412b3ee70b392e443763b7130b072808e97de57c13678e1f85385d12292",
+    "exports/BOM.tsv": "ce554a9786e7cbdaab7bd9afe6cebbd740bd80d84355589390e595a2d4b62f5c",
+    "exports/Gerber.zip": "5b5f690ca4db810d5379b41e4414800ed6d15ba0f75294a4f63944a08e5e1762",
+    "exports/Netlist.json": "ac20a371e7f7351e718d848f9f8c8912ee90cb01b7b918502f02106a3ab295fe",
+    "exports/PCB.png": "b75a3c38c620c990e31b5ccde6e92b20a5902ef66b25ff0e3978c9830cf9763a",
+    "exports/PickPlace.tsv": "609cdff8ed2b7e6ad38bc9465f34db6b4e17c15cb5965372cbcef96634e00a95",
+    "exports/Schematic.png": "b7580f9faae2149f26a2ce8807705a6904caeeac7da8fb57b0f258016722ee7d",
+    "exports/Schematic.svg": "232b9aa7a0e51c34c1fc623eb9fa792d002cc27c557b7aebb0366a583b719a88",
+    "exports/Test.ipc": "0bf8e7d6575494542fd8c99e0cddaef4aca70c1e536e7968d05d08456ad35dec",
+    "project/WishBoard-AHT20/panel/panel1.epan2": "25b10efe4f685a8f54f447c0c50c64db5ac3a389a4bb5fc7f928ae4502c7bd4e",
+    "project/WishBoard-AHT20/pcb/pcb1.epcb2": "db5b9715d77bf0b02f21640528efe97cad9714f42d6f13c90a7c3bfbf85c1d7b",
+    "project/WishBoard-AHT20/sch/Schematic1/p1.esch2": "e77334904d73d8999d019db3185204903fa0d087bdf1371a6a033d52fb9ea51d",
+    "project/WishBoard-AHT20/sch/Schematic1/schematic1.ecfg": "7e8397974311a247eacd4e74f2bd5dc9a9ad024f49e2d64a7d43ed60f624851b",
+    "project/WishBoard-AHT20/wishboard-aht20.eprj3": "157ff6cdf8b4d7a18e0b01defd375b9e41f9442d5deadf31771f2be53aec3654",
+    "report.json": "e2f088c398a1b116f6c29ce29f0829f86eccc8cd83f9e509a9eff6391b821451"
+  },
+  "fingerprint": "4d6f4ed2055a5c21bfb0532fcf7d87cad3e1abfb654aca33419191351e4ea5c9"
+}
