@@ -1,0 +1,56 @@
+{
+  "toolchain": "arm-none-eabi-gcc.exe (GNU Tools for Arm Embedded Processors 7-2017-q4-major) 7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]",
+  "flags": [
+    "-mcpu=cortex-m0plus",
+    "-mthumb",
+    "-Os",
+    "-std=gnu11",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fdata-sections",
+    "-ffunction-sections",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-nostdlib",
+    "-nostartfiles",
+    "-Wl,--gc-sections",
+    "-Wl,-Map=wishboard.map",
+    "-T",
+    "stm32g030f6.ld",
+    "main.c",
+    "-lgcc",
+    "-o",
+    "wishboard.elf"
+  ],
+  "manifest_sha256": "efce4eacc87f57e8590514f9dcb5c104ad888dc051e28a2c900d17509c683803",
+  "config": {
+    "WB_AHT": 1,
+    "WB_VEML": 0,
+    "WB_LED": 0,
+    "WB_AHT_ADDR": 56,
+    "WB_VEML_ADDR": 16,
+    "WB_BAUD": 115200,
+    "WB_TAG": "efce4eacc87f"
+  },
+  "size": [
+    "1768",
+    "0",
+    "0"
+  ],
+  "image_bytes": 1768,
+  "flash_base": "0x08000000",
+  "initial_sp": "0x20002000",
+  "reset_vector": "0x080001CD",
+  "hardware_tested": false,
+  "files": {
+    "main.c": "38747a8cae33ceb45fa701b10cb6aa04b9daae84530c3f5cb62063bdee7d75f0",
+    "stm32g030f6.ld": "7e421b6038466f54d031f5fdf9d91ee1045a245755b82f611de1e26d54619da8",
+    "wishboard_config.h": "a1ff7ebe1c96e6800694058a2db2908aaed9ff072760170a1f17ceea07088626",
+    "wishboard.elf": "fc38a895104dcd52ad9143b07000425d2edc8234d1b429ab5f5b02d42ac821ef",
+    "wishboard.bin": "9347a736f44135ea0ac245f001a6431cf382c5e7debc7fef2a9697c87e3955ba",
+    "wishboard.hex": "b03d887d6056a2fb533ec10d8ae75404be447f07bf7da2b4343e8927481e1e51"
+  }
+}

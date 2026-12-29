@@ -14,3 +14,10 @@ examples/** -text
 *.zip binary
 *.mp4 binary
 *.png binary
+*.bin binary
+*.hex binary
+*.c text eol=lf
+*.h text eol=lf
+*.ld text eol=lf
+*.js text eol=lf
+*.py text eol=lf

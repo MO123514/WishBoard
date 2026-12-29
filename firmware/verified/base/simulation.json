@@ -1,0 +1,86 @@
+{
+  "engine": "Unicorn 2.1.4",
+  "peripherals": "synthetic",
+  "hardware_tested": false,
+  "image_sha256": "9347a736f44135ea0ac245f001a6431cf382c5e7debc7fef2a9697c87e3955ba",
+  "tests": [
+    {
+      "test": "ok",
+      "uart": [
+        "WishBoard G030 efce4eacc87f",
+        "AHT20 T_centiC=2500 RH_centiPct=5000",
+        "AHT20 T_centiC=-1250 RH_centiPct=7500"
+      ],
+      "addresses": [
+        "0x38"
+      ],
+      "transfers": 6,
+      "passed": true
+    },
+    {
+      "test": "nack",
+      "uart": [
+        "WishBoard G030 efce4eacc87f",
+        "AHT20 I2C_ERROR",
+        "AHT20 T_centiC=-1250 RH_centiPct=7500"
+      ],
+      "addresses": [
+        "0x38"
+      ],
+      "transfers": 4,
+      "passed": true
+    },
+    {
+      "test": "stall",
+      "uart": [
+        "WishBoard G030 efce4eacc87f",
+        "AHT20 I2C_ERROR",
+        "AHT20 T_centiC=-1250 RH_centiPct=7500"
+      ],
+      "addresses": [
+        "0x38"
+      ],
+      "transfers": 4,
+      "passed": true
+    },
+    {
+      "test": "crc",
+      "uart": [
+        "WishBoard G030 efce4eacc87f",
+        "AHT20 CRC_ERROR",
+        "AHT20 T_centiC=-1250 RH_centiPct=7500"
+      ],
+      "addresses": [
+        "0x38"
+      ],
+      "transfers": 6,
+      "passed": true
+    },
+    {
+      "test": "busy",
+      "uart": [
+        "WishBoard G030 efce4eacc87f",
+        "AHT20 BUSY",
+        "AHT20 T_centiC=-1250 RH_centiPct=7500"
+      ],
+      "addresses": [
+        "0x38"
+      ],
+      "transfers": 10,
+      "passed": true
+    },
+    {
+      "test": "cal",
+      "uart": [
+        "WishBoard G030 efce4eacc87f",
+        "AHT20 CAL_REQUIRED",
+        "AHT20 T_centiC=-1250 RH_centiPct=7500"
+      ],
+      "addresses": [
+        "0x38"
+      ],
+      "transfers": 4,
+      "passed": true
+    }
+  ]
+}
