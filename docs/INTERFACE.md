@@ -1,0 +1,24 @@
+# WishBoard 桌面接入约定 v1
+
+核心入口为 `wishboard.api`。桌面端可直接导入下列 Python 函数，用工作线程执行耗时操作。核心仅依赖 Python 3.11+ 标准库，需包含 `wishboard/eda/*.js`。所有路径接受 str 或 Path。所有返回值都可以 JSON 序列化。
+
+```python
+from wishboard.api import doctor, plan, build, verify
+
+state = doctor()
+preview = plan("50×32 mm，5V 供电，STM32G030 温湿度采集板，留串口和 SWD", provider="rules")
+if preview["status"] == "ready":
+    result = build(preview, "runs/001", progress=print)
+    check = verify(result["output"])
+    upgrade = plan("保留原有器件、接口和走线，加光照传感器", source=result["output"])
+    conflict = plan("再加一颗 AHT20，共用同一条总线", source=result["output"])
+```
+
+- `doctor()` 返回 `{"ok": bool, "eda": "可执行文件路径或空串", "version": "版本或空串", "message": "说明", "model_configured": bool}`。只读。实际开始前还会检查专业版是否在半离线模式。
+- `plan(wish, source=None, *, provider="auto", decision=None, model=None)` 只预览。source 为已生成的输出目录或其中的 .eprj3 文件，初版传 None。provider 可为 auto、rules、api、host。auto 在配置了 WISHBOARD_MODEL 和 WISHBOARD_BASE_URL 时走兼容 API，否则用明确标识的受限规则。host 仅供模型宿主提供结构化 decision。可选环境变量 WISHBOARD_API_KEY。模型不可用时会明确报错。
+- 预览含 `status`（ready / clarify / blocked）、`summary`（中文）、`issues`（字符串列表）、`suggestions`（字符串列表）、`spec`（字典，含 size_mm 数组、modules 数组、input_v 数值）、`changes`（字符串列表）、`model`（字典，含 provider 和 name）、`source`（绝对路径或 null）。保留完整预览传给 build，勿自行拼接。
+- `build(preview, output, *, progress=None)` 只接受 ready 预览，output 须为新的目录或空目录。progress 为接受一条中文字符串的回调。耗时约数分钟，同一时刻只运行一次。返回 `{"ok": true, "output": "绝对目录", "project": "绝对 .eprj3 路径", "files": {"schematic": "绝对 PNG 路径", "pcb": "绝对 PNG 路径", "bom": "绝对 TSV 路径", "gerber": "绝对 ZIP 路径", "pickplace": "绝对 TSV 路径", "report": "绝对 JSON 路径"}, "checks": {...}}`。
+- `verify(source)` 本地只读复核，返回同 build，并补充 `message`。提供的工程须是本工具输出，纯第三方文件不支持改版。格式统一为 `目录/manifest.json`、`目录/project/<工程名>/*.eprj3`、`目录/exports/{Schematic.png,PCB.png,Gerber.zip,BOM.tsv,PickPlace.tsv,Test.ipc}`、`目录/report.json`。BOM 与贴片坐标为 UTF-16 制表符分隔。
+- 异常时抛出 ValueError、RuntimeError 或 OSError 子类，界面显示 str(error)。用户选择导出文件应使用新的目标目录。不要在桌面端直接编辑原工程或设置全局环境变量。
+
+可演示的四个输入是温湿度板、原板增设光照、同一总线添加第二颗 AHT20、供电不明时澄清。程序也支持单独光照和首版选配 PA4 状态灯。已验证的公开样例将位于 `examples/base` 和 `examples/light`。
