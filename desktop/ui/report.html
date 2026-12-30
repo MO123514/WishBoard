@@ -19,6 +19,9 @@ header select{max-width:310px;width:auto}
 #summary h3{margin:0 0 8px}
 #summary button{font-family:Consolas,monospace;width:100%;justify-content:space-between;min-height:32px;padding:4px 9px;font-size:13px}
 #summary button.active{background:var(--wash);color:var(--blue)}
+#summary .revision-note{padding-left:10px;border-left:3px solid #20b59c}
+#summary .revision-note strong{color:var(--ink)}
+#summary .is-new small{font-weight:700;color:var(--blue)}
 #footer{background:var(--bg)}
 @media(max-width:780px){#wrap{display:block;overflow:auto}.canvas{height:64vh}#summary{width:auto}header span{display:none}header{padding:0 8px}header strong{font-size:14px}header select{max-width:48vw;font-size:12px}}
 </style></head>
@@ -37,12 +40,14 @@ function switchBoard(){
   boardView(active.board,active.size);
   const m=active.review;
   const b=active.board;
+  const delta=active.diff;
+  const deltaInfo=delta?'<p class="revision-note"><strong>'+h(delta.components.map(i=>b.components[i].ref).join('、'))+'</strong> 为新增器件。点「看新增」查看新支路和过孔。原走线保留 '+delta.lines_kept+' / '+(delta.lines_kept+delta.lines_removed)+' 段。</p>':'';
   const nets=[...new Set(b.components.flatMap(c=>c.pads.map(p=>p.net)).filter(Boolean))].sort();
-  const amount=n=>b.lines.filter(t=>t.net===n).reduce((s,t)=>s+Math.hypot(t.a[0]-t.b[0],t.a[1]-t.b[1])*.0254,0).toFixed(1);
+  const amount=(n,lines)=>lines.filter(t=>t.net===n).reduce((s,t)=>s+Math.hypot(t.a[0]-t.b[0],t.a[1]-t.b[1])*.0254,0);
   $('summary').innerHTML='<h3>'+h(active.name)+'</h3><p>'+b.components.length+' 个器件 · '+(active.size.width*.0254).toFixed(1)+' × '+(active.size.height*.0254).toFixed(1)+' mm</p>'+
     '<div class="card">'+kv('直线铜迹',m.segments+' 段')+kv('累计长度',m.length_mm+' mm')+kv('底层线长',m.bottom_mm+' mm')+kv('过孔',m.vias+' 个')+kv('短于 0.5 mm',m.under_0_5_mm+' 段')+kv('锐角分支',m.acute_junctions.length+' 处')+'</div>'+
-    '<h3>网络</h3><p>选择网络高亮对应焊盘和走线，再次选择可恢复全图。</p>'+
-    nets.map(n=>'<button data-name="'+h(n)+'">'+h(n)+'<small>'+amount(n)+' mm</small></button>').join('')+
+    deltaInfo+'<h3 id="net-title">整板网络</h3><p>选择网络可高亮，再次选择恢复全图。</p>'+
+    nets.map(n=>'<button data-name="'+h(n)+'">'+h(n)+'<small>'+amount(n,b.lines).toFixed(2)+' mm</small></button>').join('')+
     '<p>'+(active.planned?'规划预览使用实际封装坐标和设计目标网络，走线及过孔来自软件规划。尚未通过原生 DRC 验证，不可直接投板。':'图中展示嘉立创 EDA 回读的焊盘外形、直线和过孔。')+'未绘制铺铜、丝印和钻孔细节。位号按阅读空间自动排放。连通性请以原始工程检查结果为准。</p>';
   function mark(){document.querySelectorAll('[data-name]').forEach(el=>el.classList.toggle('active',el.dataset.name===$('netname').value))}
   document.querySelectorAll('[data-name]').forEach(el=>el.onclick=()=>{
@@ -51,6 +56,16 @@ function switchBoard(){
   });
   $('netname').addEventListener('change',mark);
   $('copperMap').addEventListener('click',mark);
+  if(delta)$('delta').addEventListener('click',()=>{
+    const focus=$('delta').getAttribute('aria-pressed')==='true';
+    const lines=focus?delta.paths.map(t=>({...t,net:b.lines[t.index].net})):b.lines;
+    $('net-title').textContent=focus?'新增线长 · 按网络':'整板网络';
+    document.querySelectorAll('[data-name]').forEach(el=>{
+      const mm=amount(el.dataset.name,lines);
+      el.classList.toggle('is-new',focus&&mm>0);
+      el.querySelector('small').textContent=(focus&&mm>0?'+':'')+mm.toFixed(2)+' mm';
+    });
+  });
 }
 $('close').onclick=()=>$('modal').close();
 $('theme').onclick=()=>document.documentElement.classList.toggle('dark');

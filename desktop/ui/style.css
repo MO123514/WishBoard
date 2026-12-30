@@ -24,6 +24,10 @@ dialog{color:var(--ink);background:var(--bg);padding:0;width:min(475px,92vw);bor
 .layerbar button:hover,.layerbar [aria-pressed=true]{background:var(--wash);color:var(--blue)}
 .legend:before{content:"";display:inline-block;margin-right:5px;vertical-align:middle;height:4px;width:14px;border-radius:3px;background:#20b59c}
 .legend.back:before{background:#ffab5e}
+.legend.kept:before{background:#607990}
+.layerbar{max-width:calc(100% - 14px);width:max-content;flex-wrap:wrap;justify-content:center}
+.layerbar #delta{font-weight:600}
+.layerbar #delta[aria-pressed=true]{color:#fff;background:#106654}
 [data-net]{cursor:crosshair}
 #drawing .stage #copperMap{height:calc(100% - 125px)}
 @media(max-width:1080px){.layerbar select,.layerbar button{padding:4px;font-size:11px}.layerbar select{max-width:103px}}

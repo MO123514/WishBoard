@@ -194,13 +194,14 @@ def norm(x):
     return x
 
 
-def covered(line, candidates):
-    """Compare centreline intervals; the editor may split a line at a new pad."""
+def uncovered(line, candidates):
+    """Yield only unshared centreline intervals, also for reversed and merged traces."""
     a,b = line["a"],line["b"]
     dx,dy = b[0]-a[0],b[1]-a[1]
     size = math.hypot(dx,dy)
     if size < 1e-6:
-        return False
+        yield a,b
+        return
     spans = []
     for t in candidates:
         if any(t[k] != line[k] for k in ("net","layer","width","locked")):
@@ -208,13 +209,27 @@ def covered(line, candidates):
         points = [(p[0]-a[0],p[1]-a[1]) for p in (t["a"],t["b"])]
         if any(abs(x*dy-y*dx)/size > .001 for x,y in points):
             continue
-        spans.append(sorted((x*dx+y*dy)/size for x,y in points))
+        lo,hi = sorted((x*dx+y*dy)/size for x,y in points)
+        if hi > 0 and lo < size:
+            spans.append((max(0,lo), min(size,hi)))
+    def point(pos):
+        if pos == 0:
+            return a
+        if pos == size:
+            return b
+        return [round(a[0]+dx*pos/size,6), round(a[1]+dy*pos/size,6)]
     progress = 0
     for begin,end in sorted(spans):
         if begin > progress+.001:
-            break
+            yield point(progress),point(begin)
         progress = max(progress,end)
-    return progress >= size-.001
+    if progress < size-.001:
+        yield point(progress),b
+
+
+def covered(line, candidates):
+    """The editor may split a line at a new pad without removing any copper."""
+    return next(uncovered(line,candidates),None) is None
 
 
 def compare(before, after):

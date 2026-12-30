@@ -83,6 +83,8 @@ class Browser:
         self.send("Page.navigate",url=path.resolve().as_uri())
         self.wait("document.querySelectorAll('#copperMap path').length>0")
         self.shot("report")
+        if self.js("!!document.querySelector('#delta')"):
+            self.check_delta("report")
         self.click('[data-name=I2C_SDA]')
         self.wait("document.querySelector('#netname').value==='I2C_SDA'")
         self.shot("report-sda")
@@ -92,6 +94,33 @@ class Browser:
         self.click("#theme")
         self.js("document.querySelector('#boardlist').selectedIndex=document.querySelector('#boardlist').options.length-1;document.querySelector('#boardlist').dispatchEvent(new Event('change'))")
         self.shot("report-last")
+
+    def check_delta(self, prefix):
+        self.click("#delta")
+        self.wait("document.querySelector('#delta').getAttribute('aria-pressed')==='true'")
+        assert self.js("document.querySelectorAll('[data-added=line]').length===active.diff.paths.length")
+        assert self.js("document.querySelectorAll('[data-added=via]').length===active.diff.vias_new")
+        assert self.js("document.querySelectorAll('[data-added=part]').length===active.diff.components.length")
+        assert self.js("document.querySelector('#footer').innerText.includes('新增')")
+        self.shot(prefix+"-added")
+        if prefix=="report":
+            assert self.js("document.querySelector('#net-title').innerText.includes('新增')")
+            self.shot(prefix+"-added-narrow", 390, 840)
+            assert self.js("document.querySelector('.layerbar').getBoundingClientRect().right<=innerWidth")
+            self.shot(prefix+"-added",1440,900)
+        self.js("document.querySelector('#layer').value='2';document.querySelector('#layer').dispatchEvent(new Event('change'))")
+        assert self.js("!document.querySelector('[data-added=line]') && document.querySelector('#footer').innerText.includes('0.00 mm')")
+        self.js("document.querySelector('#layer').value='both';document.querySelector('#layer').dispatchEvent(new Event('change'))")
+        self.click("#stats")
+        self.wait("document.querySelector('dialog').open")
+        assert self.js("document.querySelector('#modalTitle').innerText.includes('新增')")
+        self.click("#close")
+        self.js("document.querySelector('#netname').value='I2C_SDA';document.querySelector('#netname').dispatchEvent(new Event('change'))")
+        self.shot(prefix+"-added-sda")
+        assert self.js("!!document.querySelector('path[data-added=line][data-net=I2C_SDA][opacity=\\\"1\\\"]')")
+        self.js("document.querySelector('#netname').value='';document.querySelector('#netname').dispatchEvent(new Event('change'))")
+        self.click("#delta")
+        self.wait("!document.querySelector('[data-added]')")
 
     def check(self, url, home, sample, build, board, model):
         self.send("Runtime.enable")
@@ -238,6 +267,13 @@ class Browser:
                 self.shot("revised-checks")
                 self.click("[data-tab=tracks]")
                 self.shot("revised-pcb")
+                self.check_delta("revised")
+            elif sample:
+                self.click("#projects button:last-child")
+                self.wait("active?.built && !!active.diff && !processing", 45)
+                self.click("[data-tab=tracks]")
+                self.check_delta("imported")
+                assert self.js("active.diff.lines_kept===63 && active.diff.paths.length===7")
         self.click("#new")
         self.wait("!document.querySelector('#home').hidden")
 

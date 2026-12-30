@@ -182,6 +182,42 @@ class TestDesktop(unittest.TestCase):
         sliced={"lines":[trace([100,0],[30,0]),trace([30,0],[0,0])],"vias":[]}
         diff=additions(original,sliced)
         self.assertEqual((diff["lines_kept"],diff["lines_removed"],diff["lines_new"]),(1,0,0))
+        self.assertEqual(diff["paths"],[])
+
+    def test_increment_on_both_ends_and_inside_merged_trace(self):
+        def wire(a,b,**change):
+            return dict({"a":[a,0],"b":[b,0],"net":"I2C_SDA","layer":1,"width":8},**change)
+        old={"lines":[wire(35,10),wire(50,75),wire(30,20)],"vias":[]}
+        new={"lines":[wire(100,0)],"vias":[]}
+        delta=additions(old,new)
+        self.assertEqual((delta["lines_kept"],delta["lines_new"],delta["lines_removed"]),(3,1,0))
+        self.assertEqual([(x["a"][0],x["b"][0]) for x in delta["paths"]],[(100,75),(50,35),(10,0)])
+        for change in (dict(width=10),dict(layer=2),dict(net="OTHER"),dict(locked=True)):
+            different=additions(old,dict(new,lines=[wire(100,0,**change)]))
+            self.assertEqual(different["lines_removed"],3)
+            self.assertEqual(different["paths"],[dict(index=0,a=[100,0],b=[0,0])])
+
+    def test_imported_board_has_same_focus_as_the_offline_report(self):
+        examples=Path(__file__).resolve().parents[1]/"examples"
+        with tempfile.TemporaryDirectory() as scratch:
+            app=Studio(Path(scratch),examples=examples)
+            app.attach("example",{"name":"light"})
+            key=app.job["id"]
+            item=app.detail(key)
+            self.assertFalse(item["origin"])
+            self.assertEqual(sorted(item["added"]),["C7","U4"])
+            self.assertEqual(item["diff"]["lines_kept"],63)
+            self.assertEqual(len(item["diff"]["paths"]),7)
+            self.assertEqual(item["diff"]["vias_new"],1)
+            after=json.loads((examples/"light/exports/Board.json").read_text(encoding="utf-8"))
+            prior=app.baseline(key)
+            self.assertEqual(prior["spec"]["modules"],["AHT20"])
+            result=snapshot(after,"增配",before=prior)
+            self.assertEqual(item["diff"],result["diff"])
+            self.assertNotIn(prior["components"][0]["id"],render([result]))
+            self.assertNotIn(after["lines"][0]["id"],json.dumps(result))
+            app.attach("example",{"name":"base"})
+            self.assertNotIn("diff",app.detail(app.job["id"]))
 
     def test_partial_failure_preserved(self):
         key=self.run_job("plan",wish="温湿度")["id"]

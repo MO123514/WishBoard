@@ -1,7 +1,7 @@
 """Read-only route review. Geometric observations never replace native DRC."""
 import math
 from collections import Counter
-from wishboard.audit import covered, metrics
+from wishboard.audit import covered, metrics, uncovered
 
 
 def summary(board):
@@ -18,14 +18,26 @@ def summary(board):
 def additions(before, after):
     def tracks(data):
         return [{"locked":False,**t} for t in data["lines"]]
-    def holes(data):
-        return Counter((v["net"],round(v["x"],3),round(v["y"],3),
-                        round(v["drill"],3),round(v["diameter"],3)) for v in data["vias"])
+    def hole(v):
+        return (v["net"],round(v["x"],3),round(v["y"],3),
+                round(v["drill"],3),round(v["diameter"],3))
     a,b=tracks(before),tracks(after)
-    c,d=holes(before),holes(after)
+    c,d=(Counter(map(hole,board["vias"])) for board in (before,after))
     kept=sum(covered(t,b) for t in a)
-    return {"lines_kept":kept, "lines_new":sum(not covered(t,a) for t in b), "lines_removed":len(a)-kept,
-            "vias_kept":(c&d).total(), "vias_new":(d-c).total(), "vias_removed":(c-d).total()}
+    # Geometry only. Never include editor IDs, filenames or a copy of the source design.
+    paths=[{"index":i,"a":start,"b":end} for i,t in enumerate(b) for start,end in uncovered(t,a)]
+    pending=d-c
+    vias=[]
+    for i,v in enumerate(after["vias"]):
+        key=hole(v)
+        if pending[key]:
+            vias.append(i)
+            pending[key]-=1
+    previous={item["ref"] for item in before.get("components",[])}
+    components=[i for i,item in enumerate(after.get("components",[])) if item["ref"] not in previous]
+    return {"lines_kept":kept, "lines_new":len({p["index"] for p in paths}), "lines_removed":len(a)-kept,
+            "vias_kept":(c&d).total(), "vias_new":len(vias), "vias_removed":(c-d).total(),
+            "paths":paths, "vias":vias, "components":components}
 
 
 if __name__=="__main__":

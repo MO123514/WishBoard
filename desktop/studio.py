@@ -157,11 +157,20 @@ class Studio:
                     result["board"] = {k: data[k] for k in ("lines", "vias", "holes", "components")}
                     result["files"].insert(0,"review")
                     result["review"] = summary(data)
-                    if item.get("origin"):
-                        src = check_path(self.output(item["origin"]), "exports/Board.json")
-                        if src.is_file() and src.stat().st_size <= 8_000_000:
-                            result["diff"] = additions(load(src), data)
+                    previous = self.baseline(key)
+                    if previous is not None:
+                        result["diff"] = additions(previous, data)
+                        result["added"] = [data["components"][i]["ref"] for i in result["diff"]["components"]]
         return result
+
+    def baseline(self, key):
+        """Use the sealed pre-edit readback even for an imported standalone revision."""
+        src = check_path(self.output(key), "evidence/before.json")
+        if not src.is_file():
+            return None
+        if src.stat().st_size > 8_000_000:
+            raise ValueError("改版前的回读文件过大。")
+        return load(src)
 
     def files(self, key):
         root = self.output(key)

@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from desktop.review import summary
+from desktop.review import summary, additions
 
 
 UI = Path(__file__).resolve().parent / "ui"
@@ -15,7 +15,7 @@ def fields(item, names):
     return {k:item[k] for k in names.split()}
 
 
-def snapshot(board, name, planned=False):
+def snapshot(board, name, planned=False, *, before=None):
     result = {"name":name, "review":summary(board), "planned":planned}
     outline = next(o for o in board["outlines"] if o["layer"] == 11)["path"]
     if outline[:3] != [0,0,"L"] or len(outline) != 11:
@@ -46,6 +46,10 @@ def snapshot(board, name, planned=False):
             raise ValueError("坐标或焊盘参数无效")
     check(data)
     result["board"] = data
+    if before is not None:
+        diff = additions(before, board)
+        check(diff)
+        result["diff"] = diff
     return result
 
 
@@ -68,7 +72,13 @@ def main():
     records=[]
     for i,path in enumerate(opts.file):
         title=opts.title[i] if i<len(opts.title) else "设计 "+str(i+1)
-        records.append(snapshot(json.loads(path.read_text(encoding="utf-8-sig")),title))
+        baseline = path.parent.parent / "evidence" / "before.json"
+        old = None
+        if path.name == "Board.json" and path.parent.name == "exports" and baseline.is_file():
+            if baseline.is_symlink() or not baseline.resolve().is_relative_to(path.parent.parent.resolve()):
+                raise ValueError("改版前的回读文件超出工程目录。")
+            old = json.loads(baseline.read_text(encoding="utf-8-sig"))
+        records.append(snapshot(json.loads(path.read_text(encoding="utf-8-sig")),title,before=old))
     if opts.output.suffix.lower()!=".html" or opts.output.exists():
         raise ValueError("请选择尚不存在的 HTML 文件。")
     opts.output.parent.mkdir(parents=True,exist_ok=True)

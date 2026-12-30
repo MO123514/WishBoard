@@ -29,7 +29,9 @@ class Delivery(unittest.TestCase):
         rows=json.JSONDecoder().raw_decode(page.split("const records=",1)[1])[0]
         self.assertEqual(len(rows),4)
         for i,name in enumerate(("light","base")):
-            self.assertEqual(rows[i],snapshot(read(REPO/"examples"/name/"exports/Board.json"),rows[i]["name"]))
+            before=read(LIGHT/"evidence/before.json") if name=="light" else None
+            self.assertEqual(rows[i],snapshot(read(REPO/"examples"/name/"exports/Board.json"),
+                                              rows[i]["name"],before=before))
             self.assertEqual(rows[i+2]["board"],read(REPO/"docs/layout"/f"early-{name}.json"))
 
     def test_board_size_limits_and_reverse_edit(self):

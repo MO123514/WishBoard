@@ -103,7 +103,8 @@ class Handler(BaseHTTPRequestHandler):
                         raw = app.files(key)["board"]
                         if raw.stat().st_size > 8_000_000:
                             raise ValueError("回读文件过大。")
-                        entry = snapshot(json.loads(raw.read_text(encoding="utf-8-sig")),record["title"])
+                        entry = snapshot(json.loads(raw.read_text(encoding="utf-8-sig")),record["title"],
+                                         before=app.baseline(key))
                         return self.send(render([entry]).encode(),"application/octet-stream")
                     path = app.files(key)[data["name"]]
                     if path.stat().st_size > 128 * 1024 * 1024:
