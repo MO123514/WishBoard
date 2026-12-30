@@ -13,7 +13,27 @@ const operations = [];
 for (const p of parts) {
   const {primitiveId} = placed.find(f => f.ref === p.ref);
   const origin = {...page, primitiveId};
-  const pins = confirm(await eda.sch_SourcePin.getGeometry(origin), p.ref);
+  let pins = confirm(await eda.sch_SourcePin.getGeometry(origin), p.ref);
+  // Some revisions of the KT-0603R symbol give a successful but empty
+  // geometry array in 4.1.123. The component reader still returns both pins.
+  // Only accept the known horizontal LED after cross-checking part, polarity
+  // and world-space endpoints. A partial or contradictory result still fails.
+  if (!pins.length && p.ref === 'D1' && p.code === 'C2286') {
+    const item = confirm(await eda.sch_SourcePrimitiveComponent.get(origin), p.ref);
+    const names = input.devices[p.code].pinNames;
+    if (item.properties['Supplier Part'] !== p.code ||
+        item.properties['Manufacturer Part'] !== 'KT-0603R' || item.pins?.length !== 2 ||
+        item.x !== p.sheet[0] || item.y !== p.sheet[1] || p.sheet_angle !== 180)
+      throw Error('D1 component or placement mismatch');
+    pins = item.pins.map(pin => {
+      const anode = pin.pinNumber === '1';
+      if (!['1','2'].includes(pin.pinNumber) || pin.pinName !== (anode ? 'A' : 'K') ||
+          pin.pinName !== names[pin.pinNumber] || pin.y !== item.y ||
+          pin.x !== item.x + (anode ? -20 : 20))
+        throw Error('D1 polarity or endpoint mismatch');
+      return {...pin, side: anode ? 'left' : 'right'};
+    });
+  }
   if (pins.map(k => k.pinNumber).sort().join() !== Object.keys(p.pins).sort().join())
     throw Error('Unexpected symbol pins at ' + p.ref);
   for (const pin of pins) {

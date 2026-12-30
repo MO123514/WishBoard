@@ -15,6 +15,42 @@ def _table(path):
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+def _check_lead_layer(content, board):
+    """The revised 0603 package plots two lead outlines on a drawing layer."""
+    led = keyed(board["components"], "ref").get("D1")
+    require(led and led["code"] == "C2286" and led["rotation"] % 360 == 180,
+            "引脚外形层与状态灯不匹配")
+    require("%FSLAX45Y45*%" in content and "%MOMM*%" in content and content.strip().endswith("M02*"),
+            "状态灯引脚外形层格式不完整")
+    contours = re.findall(r"G36\*(.*?)G37\*", content, re.S)
+    outside = re.sub(r"G36\*.*?G37\*|%FSLAX45Y45\*%", "", content, flags=re.S)
+    require(len(contours) == content.count("G36*") == content.count("G37*") == 2 and
+            not re.search(r"[XY]-?\d", outside),
+            "状态灯引脚图形数不符")
+    pads = keyed(led["pads"], "num")
+    require(set(pads) == {"1", "2"}, "状态灯应有两个焊盘")
+    matched = set()
+    for contour in contours:
+        records = re.findall(r"G01X(-?\d+)Y(-?\d+)D0([12])\*", contour)
+        require([cmd for _,_,cmd in records] == list("21111") and
+                not re.sub(r"G01X-?\d+Y-?\d+D0[12]\*|\s+", "", contour),
+                "状态灯引脚绘制指令异常")
+        points = [(int(x)/1e5, int(y)/1e5) for x,y,_ in records]
+        require(len(points) == 5 and points[0] == points[-1] and len(set(points)) == 4,
+                "状态灯引脚外形不闭合")
+        xs, ys = (set(v) for v in zip(*points))
+        require(len(xs) == len(ys) == 2 and abs(max(xs)-min(xs)-.30) < .001 and
+                abs(max(ys)-min(ys)-.70) < .001 and
+                all(a[0] == b[0] or a[1] == b[1] for a,b in zip(points,points[1:])),
+                "状态灯引脚外形尺寸异常")
+        for num, pad in pads.items():
+            shape = pad["shape"]
+            if shape[0] == "RECT" and all(abs(x-pad["x"]*.0254) <= shape[1]*.0127 and
+                                          abs(y-pad["y"]*.0254) <= shape[2]*.0127 for x,y in points):
+                matched.add(num)
+    require(matched == set(pads), "状态灯引脚外形未对准焊盘")
+
+
 def check_exports(folder, design, board):
     expected = keyed(design["parts"], "ref")
     bom = {}
@@ -50,6 +86,10 @@ def check_exports(folder, design, board):
     with zipfile.ZipFile(folder / "Gerber.zip") as gerber:
         files = gerber.namelist()
         require(len(files) == len(set(files)) and gerber.testzip() is None, "Gerber 压缩包不完整")
+        custom = [name for name in files if name.endswith(".GCL")]
+        if custom:
+            require(custom == ["Gerber_CustomLayer1.GCL"], "有未知的自定义光绘层")
+            _check_lead_layer(gerber.read(custom[0]).decode("utf-8"), board)
         layers = ["GTL","GBL","GTO","GBO","GTS","GBS","GTP","GKO"]
         for ext in layers:
             paths = [n for n in files if n.endswith("."+ext)]

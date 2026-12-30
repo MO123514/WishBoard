@@ -21,7 +21,7 @@ if preview["status"] == "ready":
 - `verify(source)` 本地只读复核，返回同 build，并补充 `message`。提供的工程须是本工具输出，纯第三方文件不支持改版。格式统一为 `目录/manifest.json`、`目录/project/<工程名>/*.eprj3`、`目录/exports/{Schematic.png,PCB.png,Gerber.zip,BOM.tsv,PickPlace.tsv,Test.ipc}`、`目录/report.json`。BOM 与贴片坐标为 UTF-16 制表符分隔。
 - 异常时抛出 ValueError、RuntimeError 或 OSError 子类，界面显示 str(error)。用户选择导出文件应使用新的目标目录。不要在桌面端直接编辑原工程或设置全局环境变量。
 
-可演示的四个输入是温湿度板、原板增设光照、同一总线添加第二颗 AHT20、供电不明时澄清。程序也支持单独光照和首版选配 PA4 状态灯。已验证的公开样例将位于 `examples/base` 和 `examples/light`。
+可演示的四个输入是温湿度板、原板增设光照、同一总线添加第二颗 AHT20、供电不明时澄清。程序也支持单独光照和首版选配 PA4 状态灯。已验证的公开样例见 [基础板](../examples/base/) 和 [光照改版](../examples/light/)，含状态灯的组合见 [尺寸实测](LIMITS.md)。
 
 每个 manifest.json 顶层都有 spec。每份输出都包含 `exports/Board.json`，使用 `wishboard/eda/readboard.js` 真实回读的字段，并在顶层补充 width、height（单位 mil）和 spec。坐标原点在板框左下方，X 向右，Y 向上。焊盘是世界坐标，shape 中的宽高需结合 angle。桌面端可按 net 高亮 lines、vias 和 components[].pads。files.board 指向此 JSON。
 

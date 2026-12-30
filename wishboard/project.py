@@ -103,7 +103,12 @@ def publishable_copy(index, target, name=None):
             if row.startswith('{"type":"META"'):
                 row = re.sub(r'("source"\s*:\s*"[\da-fA-F]{32}\|)[\da-fA-F]{32}(")',
                              lambda match: match[1]+OWNER+match[2], row)
-            if row.startswith(('{"type":"DOCHEAD"', '{"type":"PREFERENCE"', '{"type":"PRIMITIVE"', '{"type":"TEXT"')) and "||" in row:
+            hidden_attr = (section == "FOOTPRINT" and row.startswith('{"type":"ATTR"')
+                           and '"valueVisible":false' in row and ('"bold":' not in row or '"italic":' not in row))
+            missing_length = section == "FOOTPRINT" and row.startswith('{"type":"PAD"') and '"padLen":' not in row
+            defaults = row.startswith(('{"type":"DOCHEAD"', '{"type":"PREFERENCE"',
+                                       '{"type":"PRIMITIVE"', '{"type":"TEXT"'))
+            if (hidden_attr or missing_length or defaults) and "||" in row:
                 head, body = row.split("||", 1)
                 if body and body != "|":
                     # The last record in a native document can omit the separator.
@@ -120,6 +125,14 @@ def publishable_copy(index, target, name=None):
                         entry.setdefault("display", True)
                     elif kind == "TEXT" and section == "SCH_PAGE":
                         entry.setdefault("strikeout", False)
+                    elif hidden_attr and entry.get("keyVisible") is False and entry.get("valueVisible") is False:
+                        # Some footprint revisions omit style fields on invisible labels.
+                        entry.setdefault("bold", False)
+                        entry.setdefault("italic", False)
+                    elif missing_length and entry.get("layerId") == 1 and all(
+                            (entry.get("hole") or {}).get(k) == 0 for k in ("width", "height")):
+                        # A surface pad with no drilled lead has zero pin length.
+                        entry["padLen"] = 0
                     row = head + "||" + json.dumps(entry, ensure_ascii=False, separators=(",", ":"))
                     if body.endswith("|"):
                         row += "|"

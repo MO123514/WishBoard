@@ -6,7 +6,26 @@ if (!tab || !(await eda.dmt_EditorControl.waitForDocumentReady(tab))) throw Erro
 const before = await eda.pcb_PrimitiveComponent.getAll();
 if (input.initial !== false && before.length) throw Error('Target PCB is not empty');
 const existing = new Set(before.map(c => c.getState_Designator()));
+// This C2286 revision keeps the two lead outlines on a named custom layer.
+// Without that layer the headless importer can wait on a layer mapping dialog.
+// A pending import may already list all components but lose them on reopen.
+const leadLayer = input.initial === true &&
+  input.parts.some(p => p.ref === 'D1' && p.code === 'C2286') &&
+  input.devices?.C2286?.footprint === '62b10f25130548cc8d861cd3df9de79c';
+if (leadLayer) {
+  const current = (await eda.pcb_Layer.getAllLayers()).find(l => l.id === 71);
+  if (!current || current.layerStatus === 0) {
+    const id = await eda.pcb_Layer.addCustomLayer();
+    if (id !== 71 || !await eda.pcb_Layer.modifyLayer(id, {name:'LeadShapeLayer', color:'#cc9999'}))
+      throw Error('Cannot create D1 lead drawing layer');
+  }
+  const layer = (await eda.pcb_Layer.getAllLayers()).find(l => l.id === 71);
+  if (layer?.type !== 'CUSTOM' || layer.name !== 'LeadShapeLayer' || ![1,2].includes(layer.layerStatus))
+    throw Error('D1 lead drawing layer mismatch');
+}
 if (!await eda.pcb_Document.importChanges(input.schematic, true)) throw Error('Schematic import failed');
+if (leadLayer && !await eda.pcb_Layer.setLayerInvisible(71))
+  throw Error('Cannot hide D1 lead drawing layer');
 const components = await eda.pcb_PrimitiveComponent.getAll();
 if (components.length !== existing.size + input.parts.length) throw Error('Imported component count mismatch');
 for (const p of input.parts) {

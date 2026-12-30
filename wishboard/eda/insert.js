@@ -24,6 +24,8 @@ for (const p of parts) {
   devices[p.code] = {name: d.name, libraryUuid: d.libraryUuid, model: d.otherProperty['Manufacturer Part'],
     package: d.otherProperty['Supplier Footprint'], footprint: d.footprint.uuid, symbol: d.symbol.uuid,
     pinNames: Object.fromEntries(symbol.pins.map(k => [k.pinNumber, k.pinName]))};
+  if (p.ref === 'D1' && (devices[p.code].pinNames['1'] !== 'A' || devices[p.code].pinNames['2'] !== 'K'))
+    throw Error('D1 polarity changed in the library');
 }
 const placed = [];
 for (const p of parts) {
