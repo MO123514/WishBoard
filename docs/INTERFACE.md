@@ -1,6 +1,31 @@
-# WishBoard 桌面接入约定 v1
+# WishBoard 桌面接入约定
 
 核心入口为 `wishboard.api`。桌面端可直接导入下列 Python 函数，用工作线程执行耗时操作。核心仅依赖 Python 3.11+ 标准库，需包含 `wishboard/eda/*.js`。所有路径接受 str 或 Path。所有返回值都可以 JSON 序列化。
+
+## 自动线宽
+
+```python
+from wishboard.api import plan, recalculate, trace_report
+
+p = plan("5V 温湿度", provider="rules", routing={
+    "copper_um": 35, "ambient_c": 25, "rise_c": 10, "drop_mv": 5,
+    "margin_pct": 25, "currents_ma": {"U1": 10},
+    "net_drop_mv": {"VCC3V3": 0.45}
+})
+assert p["status"] == "ready" and p["trace"]["widths_mil"]["output"] == 18
+q = recalculate(p, {"net_drop_mv": {"VCC3V3": 0.1}})
+assert q["status"] == "blocked"
+verified = trace_report("examples/widths/combined")
+assert len(verified["nets"]) == 12
+```
+
+新建时不填 `routing` 使用默认值。改版继承源板设置。需求中的明确数值覆盖继承值，函数参数优先于文本。传入全部七个字段表示整组替换，空的映射可清除旧覆盖项。传入部分字段时，仅合并指定键。器件电流在余量前填写，U2 只填稳压器自耗，J2 只计参考端负载。命令行用 `--routing` 读取同名字段的 JSON 对象，显式选项优先。
+
+`recalculate` 复用原模型决策，重新核对源板且不调用模型。达到可计算阶段后，`trace.nets` 列出各网的区段和端点路径，`trace.issues` 列出阻断原因。缺少供电等前置条件时没有 `trace`。生成前将当前方案与重新计算的线宽逐项比较。修改文件后自行重算指纹也不能跳过复算。
+
+新版生成的清单标记为 `wishboard/2`，新增 `exports/TraceWidths.md`、`exports/TraceWidths.json` 与 `checks.trace`。文件键为 `widths_md` 和 `widths`。离线复核时重新计算两份报告，并将 Gerber 顶层的走线光圈和坐标与 PCB 对照。旧清单 `wishboard/1` 可以导入并按默认值回算，原始目录保持不变。[计算规则与证据](widths/README.md)
+
+## 建板与复核
 
 ```python
 from wishboard.api import doctor, plan, build, verify

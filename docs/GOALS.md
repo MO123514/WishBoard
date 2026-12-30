@@ -32,6 +32,8 @@
 | A8 | 实物验证 | 记录实板版本、实测供电、串口读数和仪器信息 | **待打样**。[固件](../firmware/README.md) 完成编译与 14 个合成外设场景。实测数据保留在 [台架记录表](BENCH.md) 中待填。 |
 | A9 | 参赛交付 | 公开仓库、中文 README、连续提交、演示视频、规定话题和访问核验 | **材料已备齐**。[代码与说明](../README.md) · [提交历史](https://github.com/MO123514/WishBoard/commits/main/) · [演示与简介](demo/README.md) · [报名材料](ENTRY.md)。官网状态以比赛平台回执为准。 |
 
+**新增验收项 · 自动线宽**　器件电流、铜厚、允许温升和电压降参与计算。三份新工程分别回读到 18 mil 主干、保留 18 mil 的光照改版和 22 mil 主干的全模块板，原生检查通过，Gerber 与 PCB 一致。超出锁定铜线预算的改版已在写入前拦截。[实例、参数和验证记录](widths/README.md)
+
 此表记录项目自测结果。工程复核覆盖当前参考设计的明确条件，未验证任意板型、外壳干涉或器件实测精度。完整复现请使用新的输出目录，核对模型原始响应、工作流判定和实际工程三者的对应关系。
 
 [参赛要求](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [选题依据](https://oshwhub.com/article/article_lmecuseu)
