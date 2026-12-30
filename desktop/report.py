@@ -53,10 +53,14 @@ def snapshot(board, name, planned=False, *, before=None):
     return result
 
 
-def render(entries):
+def render(entries, *, show_widths=False):
     doc = (UI / "report.html").read_text(encoding="utf8")
-    for name in ("style.css","views.js","tracks.js"):
-        doc = doc.replace("{{"+name+"}}",(UI/name).read_text(encoding="utf8"))
+    for name in ("style.css","widths.css","views.js","tracks.js","widths.js"):
+        content = (UI/name).read_text(encoding="utf8")
+        if name == "widths.js":
+            content = content.split("function editWidths(",1)[0]
+        doc = doc.replace("{{"+name+"}}",content)
+    doc = doc.replace("{{show_widths}}",json.dumps(show_widths))
     logo = base64.b64encode((UI/"mark.svg").read_bytes()).decode()
     doc = doc.replace("{{logo}}",logo)
     text = json.dumps(entries, ensure_ascii=True, allow_nan=False, separators=(",",":"))
@@ -68,6 +72,7 @@ def main():
     parser.add_argument("file",nargs="+",type=Path)
     parser.add_argument("--title",action="append",default=[])
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--widths",action="store_true", help="离线复核完整工程并嵌入逐网计算")
     opts=parser.parse_args()
     records=[]
     for i,path in enumerate(opts.file):
@@ -78,11 +83,18 @@ def main():
             if baseline.is_symlink() or not baseline.resolve().is_relative_to(path.parent.parent.resolve()):
                 raise ValueError("改版前的回读文件超出工程目录。")
             old = json.loads(baseline.read_text(encoding="utf-8-sig"))
-        records.append(snapshot(json.loads(path.read_text(encoding="utf-8-sig")),title,before=old))
+        record = snapshot(json.loads(path.read_text(encoding="utf-8-sig")),title,before=old)
+        if opts.widths:
+            from wishboard.api import trace_report
+            if path.name != "Board.json" or path.parent.name != "exports":
+                raise ValueError("线宽对比需要完整工程内的 exports/Board.json。")
+            record["trace"] = trace_report(path.parent.parent)
+            record["retrospective"] = not (path.parent/"TraceWidths.json").is_file()
+        records.append(record)
     if opts.output.suffix.lower()!=".html" or opts.output.exists():
         raise ValueError("请选择尚不存在的 HTML 文件。")
     opts.output.parent.mkdir(parents=True,exist_ok=True)
-    opts.output.write_text(render(records), encoding="utf8")
+    opts.output.write_text(render(records, show_widths=opts.widths), encoding="utf8",newline="\n")
     print("Report",opts.output)
 
 

@@ -12,11 +12,14 @@ import zipfile
 from pathlib import Path
 
 from wishboard.board import circuit
+from wishboard.electrical import DEFAULTS
 from wishboard.trunks import plan_copper
 from wishboard.models import available, CATALOG
 from scripts.setup_models import setup
 from desktop.review import summary, additions
 from desktop.model_session import settings, plan_in_session
+
+EXAMPLES = ("base", "widths/strict", "widths/combined", "light")
 
 
 def core():
@@ -39,7 +42,7 @@ def label(spec):
     return "与".join(items or ["STM32"]) + "采集板" + (" · LED" if "LED" in modules else "")
 
 
-def describe(spec):
+def describe(spec, *, include_routing=False):
     modules = spec["modules"]
     size = spec["size_mm"]
     if (not isinstance(modules, list) or not modules or len(modules) != len(set(modules))
@@ -48,7 +51,20 @@ def describe(spec):
             or any(type(t) not in (int, float) or not 0 < t <= 500 for t in size)
             or spec.get("input_v", 5) != 5):
         raise ValueError("规格必须包含支持的模块、5 V 输入和有效尺寸。")
-    return f"STM32G030 采集板，{size[0]}×{size[1]} mm，5V 供电，带串口和 SWD，" + "、".join(modules)
+    wish = f"STM32G030 采集板，{size[0]}×{size[1]} mm，5V 供电，带串口和 SWD，" + "、".join(modules)
+    if include_routing and "routing" in spec:
+        from decimal import Decimal
+        from wishboard.electrical import settings
+        config = settings(spec["routing"], circuit(spec))
+        def number(value):
+            return format(Decimal(str(value)), "f")
+        params = [f"{label} {number(config[k])} {unit}" for k, label, unit in (
+            ("copper_um","铜厚","µm"),("ambient_c","环境温度","°C"),("rise_c","温升","°C"),
+            ("drop_mv","压降","mV"),("margin_pct","电流余量","%"))]
+        params.extend(f"{ref} 电流 {number(value)} mA" for ref,value in config["currents_ma"].items())
+        params.extend(f"{net} 压降 {number(value)} mV" for net,value in config["net_drop_mv"].items())
+        wish += "，" + "，".join(params)
+    return wish
 
 
 def check_path(root, name):
@@ -106,6 +122,9 @@ class Studio:
         return check_path(self.root, key)
 
     def state(self):
+        # A job that has finished must already have a corresponding history row.
+        with self.mutex:
+            job = {**self.job, "steps": self.job["steps"][:]}
         rows = []
         broken = 0
         for path in self.root.glob("????????????????.json"):
@@ -116,11 +135,11 @@ class Studio:
                 broken += 1
         with self.mutex:
             return {"projects": sorted(rows, key=lambda r: r["created"], reverse=True),
-                    "env": self.env, "job": {**self.job, "steps": self.job["steps"][:]},
+                    "env": self.env, "job": job,
                     "broken": broken, "path": str(self.root), "model":self.public_config(),
                     "local": self.local,
                     "model_home":str(Path(os.environ.get("WISHBOARD_AI_HOME","D:/AI"))),
-                    "examples": [n for n in ("base", "light") if self.examples
+                    "examples": [n for n in EXAMPLES if self.examples
                                  and (self.examples / n / "manifest.json").is_file()]}
 
     def detail(self, key):
@@ -148,10 +167,16 @@ class Studio:
                 # Some planners require real pad geometry. Never invent pads to draw a preview.
                 pass
         result["files"] = []
+        result["trace"] = preview.get("trace")
+        result["trace_defaults"] = DEFAULTS
         if item["built"]:
+            result["trace"] = None
             result["files"] = [name for name, file in self.files(key).items() if file.is_file()]
             path = check_path(self.output(key), "exports/Board.json")
             if path.is_file() and path.stat().st_size <= 8_000_000:
+                if (self.output(key)/"manifest.json").is_file():
+                    result["trace"] = self.backend().trace_report(self.output(key))
+                    result["retrospective"] = "trace" not in item.get("checks", {})
                 data = load(path)
                 if all(isinstance(data.get(k), list) for k in ("lines", "vias", "holes", "components")):
                     result["board"] = {k: data[k] for k in ("lines", "vias", "holes", "components")}
@@ -177,7 +202,8 @@ class Studio:
         names = {"pcb": "exports/PCB.png", "sheet": "exports/Schematic.png", "board":"exports/Board.json",
                  "bom": "exports/BOM.tsv", "pick": "exports/PickPlace.tsv",
                  "gerber": "exports/Gerber.zip", "test": "exports/Test.ipc",
-                 "report": "report.json"}
+                 "report": "report.json", "widths": "exports/TraceWidths.json",
+                 "widths_md": "exports/TraceWidths.md"}
         return {name: check_path(root, file) for name, file in names.items()}
 
     def archive(self,key):
@@ -205,7 +231,7 @@ class Studio:
             self.job["steps"].append(str(message)[:1000])
 
     def start(self, action, data):
-        if action not in {"plan", "build", "verify", "example", "doctor", "import", "setup"}:
+        if action not in {"plan", "build", "verify", "example", "doctor", "import", "setup", "tune"}:
             raise ValueError("未知操作")
         if action == "setup":
             if data.get("model") not in CATALOG or data.get("mode") not in ("check","download"):
@@ -218,6 +244,8 @@ class Studio:
                 raise ValueError("正在处理上一项任务，请稍后再试。")
             self.job = {"active": True, "action": action, "id": data.get("id", ""),
                         "steps": [], "error": "", "ticket": secrets.token_hex(8), "paused": False}
+            if action == "example":
+                self.job["showWidths"] = str(data.get("name","")).startswith("widths/")
             if action == "setup":
                 self.job.update(model=data["model"],mode=data["mode"])
                 self.stop_download = threading.Event()
@@ -261,6 +289,10 @@ class Studio:
                 self.log("本机模型和运行时校验通过")
             elif action == "plan":
                 self.plan(data)
+            elif action == "tune":
+                preview = self.recalculate(data)
+                origin = self.read(data["id"]).get("origin", "") if preview["source"] else ""
+                self.store(preview["wish"], preview, data["id"], origin)
             elif action in ("example", "import"):
                 self.attach(action, data)
             else:
@@ -274,6 +306,20 @@ class Studio:
         finally:
             with self.mutex:
                 self.job["active"] = self.job["paused"] = False
+
+    def recalculate(self, data):
+        item = self.read(data["id"])
+        if not isinstance(data.get("routing"), dict):
+            raise ValueError("请填写线宽参数。")
+        api = self.backend()
+        if item["built"]:
+            # A width-only edit is intentionally a fresh board, never a patch
+            # against frozen copper. Read the verified spec, not browser data.
+            root = self.output(item["id"])
+            api.verify(root)
+            spec = load(root/"manifest.json")["spec"]
+            return api.plan(describe(spec), provider="rules", routing=data["routing"])
+        return api.recalculate(item["preview"], data["routing"])
 
     def plan(self, data):
         wish = data["wish"].strip()
@@ -293,13 +339,25 @@ class Studio:
                 wish = prev["wish"][:600] + "。补充说明：" + wish
         self.log("读取原版和设计约束" if origin else "解析需求和器件约束")
         source = str(self.output(origin)) if origin else None
+        routing = data.get("routing")
+        if not origin and parent and routing is None:
+            routing = prev["preview"].get("spec",{}).get("routing")
+            if routing is not None:
+                from wishboard.electrical import parse_requirements
+                _, changes = parse_requirements(wish)
+                routing = {**routing, **changes}
+                for key in ("net_drop_mv", "currents_ma"):
+                    routing[key] = {**prev["preview"]["spec"]["routing"][key], **changes.get(key,{})}
+        extra = {"routing":routing} if routing is not None else {}
         if provider in self.local:
             self.log("使用本机模型 " + self.local[provider])
-            preview = self.backend().plan(wish, source=source, provider="local",model=provider)
+            preview = self.backend().plan(wish, source=source, provider="local",model=provider,**extra)
         elif provider=="api" and self.endpoint:
             preview = plan_in_session(self.endpoint, wish, source)
+            if routing is not None and preview.get("trace"):
+                preview = self.backend().recalculate(preview, routing)
         else:
-            preview = self.backend().plan(wish, source=source, provider=provider)
+            preview = self.backend().plan(wish, source=source, provider=provider,**extra)
         self.store(wish, preview, parent, origin)
 
     def store(self, wish, preview, parent="", origin="", existing=None):
@@ -332,7 +390,7 @@ class Studio:
 
     def attach(self, action, data):
         if action == "example":
-            if not self.examples or data["name"] not in ("base", "light"):
+            if not self.examples or data["name"] not in EXAMPLES:
                 raise ValueError("找不到该示例。")
             path = self.examples / data["name"]
         else:

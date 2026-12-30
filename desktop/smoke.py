@@ -78,6 +78,32 @@ class Browser:
         raw = self.send("Page.captureScreenshot", format="png")["data"]
         (OUT / (name + ".png")).write_bytes(base64.b64decode(raw))
 
+    def check_width_report(self, path):
+        self.send("Runtime.enable")
+        self.send("Page.navigate", url=path.resolve().as_uri())
+        self.wait("!!document.querySelector('.wr-grid')")
+        assert self.js("active.trace.widths_mil.output===18")
+        self.click(".wr-net[data-name=VCC3V3] > summary")
+        self.shot("offline-widths")
+        self.click("[data-wire=VCC3V3]")
+        self.wait("document.querySelector('#netname').value==='VCC3V3'")
+        self.shot("offline-copper")
+        self.click("#stats")
+        self.click("#modalBody .primary")
+        self.wait("document.querySelector('.wr-net[data-name=VCC3V3]').open")
+        for i, width in enumerate((18,16,18,22)):
+            self.js(f"document.querySelector('#boardlist').selectedIndex={i};"
+                    "document.querySelector('#boardlist').dispatchEvent(new Event('change'))")
+            self.wait(f"active.trace.widths_mil.output==={width} && !!document.querySelector('.wr-grid')")
+        self.click("#wrLoads")
+        self.wait("!!document.querySelector('.wr-source a')")
+        self.shot("offline-loads")
+        self.click("#wrNets")
+        self.shot("offline-narrow",390,850)
+        assert self.js("document.documentElement.scrollWidth<=innerWidth")
+        self.click("#mode")
+        self.wait("!!document.querySelector('#copperMap')")
+
     def check_report(self,path):
         self.send("Runtime.enable")
         self.send("Page.navigate",url=path.resolve().as_uri())
@@ -121,6 +147,77 @@ class Browser:
         self.js("document.querySelector('#netname').value='';document.querySelector('#netname').dispatchEvent(new Event('change'))")
         self.click("#delta")
         self.wait("!document.querySelector('[data-added]')")
+
+    def check_widths(self, url, build=False, model="rules"):
+        self.send("Runtime.enable")
+        self.send("Page.navigate", url=url)
+        self.wait("document.querySelectorAll('[data-example]').length===3 && !!state.path")
+        self.click("#settings")
+        self.js("document.querySelector('#provider').value="+json.dumps(model))
+        self.click("#apply")
+        self.click("[data-example='0']")
+        self.click("#submit")
+        self.wait("!!active?.trace && !processing", 125)
+        self.click("[data-tab=widths]")
+        self.wait("document.querySelectorAll('.wr-net').length===10")
+        assert self.js("active.trace.widths_mil.output===16")
+        self.shot("widths")
+        self.click("#wrLoads")
+        self.wait("document.querySelector('#wrLoadList').innerText.includes('980')")
+        self.shot("loads")
+        self.click("#wrMath")
+        self.wait("document.querySelector('#wrTheory').innerText.includes('IPC')")
+        self.click("#wrNets")
+        self.click("[data-name=VCC3V3] > summary")
+        self.shot("budget")
+        self.click("#wrEdit")
+        self.wait("!document.querySelector('#wrSave').disabled")
+        def field(name, value):
+            self.js(f"document.querySelector('[name={name}]').value={value};"
+                    f"document.querySelector('[name={name}]').dispatchEvent(new Event('input',{{bubbles:true}}))")
+        field("drop_mv", .1)
+        self.wait("document.querySelector('#wrSample').innerText.includes('无法生成')")
+        assert self.js("document.querySelector('#wrSave').disabled")
+        self.shot("budget-blocked")
+        field("drop_mv", .45)
+        self.wait("document.querySelector('#wrSample').innerText.includes('16 → 18 mil')")
+        self.shot("tune")
+        self.click("#wrSave")
+        self.wait("!processing && active?.trace?.widths_mil.output===18 && tab==='widths'")
+        assert self.js("active.planned.lines.some(t=>t.net==='VCC3V3' && t.width===18)")
+        self.click("[data-name=VCC3V3] > summary")
+        self.shot("tuned")
+        self.click("#theme")
+        self.shot("tuned-dark", 1152, 800)
+        self.click("#theme")
+        self.shot("tuned-phone", 414, 868)
+        self.shot("tuned-wide", 1440, 900)
+        if build:
+            self.click("#build")
+            self.wait("!processing && (active.built || !!failed)", 850)
+            assert self.js("active.built"), self.js("failed")
+            self.click("[data-tab=widths]")
+            self.click("[data-name=VCC3V3] > summary")
+            self.wait("active.trace.stage==='readback'&&active.files.includes('widths_md')")
+            self.shot("verified")
+            self.click("[data-wire=VCC3V3]")
+            self.wait("document.querySelector('#netname').value==='VCC3V3'")
+            self.shot("highlight")
+        self.click("#out")
+        if build:
+            self.wait("!!document.querySelector('[data-file=widths]')")
+        self.click("#close")
+        self.click('[data-sample="widths/combined"]')
+        self.wait("active?.built && tab==='widths' && active.trace.nets.length===12",40)
+        self.wait("active.trace.widths_mil.output===22 && active.trace.widths_mil.mcu===13")
+        self.click("[data-name=VCC3V3] > summary")
+        self.shot("combined-readback")
+        self.click("#wrEdit")
+        self.wait("document.querySelector('#wrSample').innerText.includes('22 mil')",20)
+        self.click("#close")
+        self.click("[data-wire=VCC3V3]")
+        self.wait("document.querySelector('#netname').value==='VCC3V3'")
+        self.shot("combined-copper")
 
     def check(self, url, home, sample, build, board, model):
         self.send("Runtime.enable")
@@ -337,8 +434,12 @@ def main(args):
                     page = next(x for x in json.load(response) if x["type"] == "page")
                 with connect(page["webSocketDebuggerUrl"], max_size=20000000, proxy=None) as ws:
                     browser = Browser(ws)
-                    if args.report:
+                    if args.report and getattr(args, "widths", False):
+                        browser.check_width_report(args.report)
+                    elif args.report:
                         browser.check_report(args.report)
+                    elif args.widths:
+                        browser.check_widths(url, args.build, args.model)
                     else:
                         browser.check(url, args.home, args.sample, args.build, args.board,args.model)
                     assert not browser.errors, str(browser.errors)[:600]
@@ -358,6 +459,7 @@ if __name__ == "__main__":
     parser.add_argument("--exe",type=Path)
     parser.add_argument("--board",type=Path)
     parser.add_argument("--report",type=Path)
+    parser.add_argument("--widths",action="store_true",help="Exercise the trace budget view and changed copper")
     parser.add_argument("--model",choices=("rules","qwen","liquid"),default="rules")
     group = parser.add_mutually_exclusive_group()
     for option in ("home", "sample", "build", "fixture","planner"):

@@ -1,6 +1,6 @@
 'use strict';
 // Positions are native editor readback (mil). Only display labels are repositioned.
-function boardView(board,design){
+function boardView(board,design,showBudget){
   const W=Number(design.width),H=Number(design.height);
   const components=board.components, traces=board.lines, vias=board.vias;
   const diff=active.diff;
@@ -132,6 +132,16 @@ function boardView(board,design){
       const lines=list.filter(t=>t.net===n);
       return `<tr><td>${h(n)}</td><td>${lines.length}</td><td>${length(lines).toFixed(2)}</td><td>${holes.filter(v=>v.net===n).length}</td></tr>`;
     }).join('')}</tbody></table><p>位号为阅读方便自动排放，焊盘显示外形。实际丝印和钻孔请查看原始工程及制造文件。</p>`);
+    if(active.trace&&typeof draw==='function'){
+      const b=document.createElement('button');
+      b.className='primary full';b.textContent='查看'+(net?' '+net+' ':'全部网络的')+'线宽依据';
+      $('modalBody').appendChild(b);
+      b.onclick=async()=>{
+        $('modal').close();if(showBudget)showBudget();else await draw('widths');
+        const target=[...document.querySelectorAll('.wr-net')].find(row=>row.dataset.name===net);
+        if(target){target.open=true;target.scrollIntoView({block:'start'})}
+      };
+    }
   };
   render();
 }

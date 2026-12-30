@@ -32,7 +32,8 @@ def package():
             "--paths", str(root), "--hidden-import", "wishboard.api",
             "--add-data", str(root / "desktop" / "ui") + os.pathsep + "desktop/ui",
             "--add-data", str(root / "wishboard" / "eda") + os.pathsep + "wishboard/eda"]
-    for name in ("base", "light"):
+    from desktop.studio import EXAMPLES
+    for name in EXAMPLES:
         case = root / "examples" / name
         if (case / "manifest.json").is_file():
             from wishboard.api import verify

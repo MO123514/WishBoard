@@ -24,6 +24,8 @@ from desktop.report import snapshot, render
 
 ASSETS = {"": ("index.html", "text/html"), "app.js": ("app.js", "text/javascript"),
           "tracks.js": ("tracks.js", "text/javascript"),
+          "widths.js": ("widths.js", "text/javascript"),
+          "widths.css": ("widths.css", "text/css"),
           "views.js": ("views.js", "text/javascript"), "style.css": ("style.css", "text/css"),
           "mark.svg": ("mark.svg", "image/svg+xml")}
 
@@ -83,8 +85,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({})
             if route == "detail":
                 return self.send(app.detail(data["id"]))
+            if route == "sizing":
+                preview = app.recalculate(data)
+                if not preview.get("trace"):
+                    raise ValueError(preview["summary"])
+                return self.send({"trace":preview["trace"],"status":preview["status"]})
+            if route == "width-report":
+                from wishboard.trace_report import markdown
+                result = app.detail(data["id"]).get("trace")
+                if not result:
+                    raise ValueError("暂无可导出的线宽记录。")
+                return self.send(markdown(result).encode("utf-8"), "application/octet-stream")
             if route == "describe":
-                return self.send({"wish": describe(data["spec"])})
+                return self.send({"wish": describe(data["spec"],include_routing=True)})
             if route == "model":
                 return self.send(app.configure(data))
             if route == "pause":
@@ -105,6 +118,9 @@ class Handler(BaseHTTPRequestHandler):
                             raise ValueError("回读文件过大。")
                         entry = snapshot(json.loads(raw.read_text(encoding="utf-8-sig")),record["title"],
                                          before=app.baseline(key))
+                        if (app.output(key)/"manifest.json").is_file():
+                            entry["trace"] = app.backend().trace_report(app.output(key))
+                            entry["retrospective"] = "trace" not in record.get("checks",{})
                         return self.send(render([entry]).encode(),"application/octet-stream")
                     path = app.files(key)[data["name"]]
                     if path.stat().st_size > 128 * 1024 * 1024:

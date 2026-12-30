@@ -6,6 +6,7 @@
 <title>WishBoard · 走线检查</title>
 <style>
 {{style.css}}
+{{widths.css}}
 body{background:var(--rail)}
 header{background:var(--bg)}
 header img{width:30px}
@@ -24,20 +25,36 @@ header select{max-width:310px;width:auto}
 #summary .is-new small{font-weight:700;color:var(--blue)}
 #footer{background:var(--bg)}
 @media(max-width:780px){#wrap{display:block;overflow:auto}.canvas{height:64vh}#summary{width:auto}header span{display:none}header{padding:0 8px}header strong{font-size:14px}header select{max-width:48vw;font-size:12px}}
+.wr-only .canvas{height:100%}.wr-only article{max-width:1060px;margin:0 auto}
+#mode{white-space:nowrap;padding:7px 10px}#boardlist{min-width:0}
+@media(max-width:680px){header strong{display:none}header{gap:4px}header img{width:22px}#boardlist{max-width:49vw}#mode,#theme{font-size:12px;padding:6px}}
 </style></head>
 <body><main>
-<header><img src="data:image/svg+xml;base64,{{logo}}" alt=""><strong>WishBoard</strong><span>走线检查</span><div class="spacer"></div><select aria-label="选择版本" id="boardlist"></select><button id="theme" aria-label="切换主题">明暗</button></header>
+<header><img src="data:image/svg+xml;base64,{{logo}}" alt=""><strong>WishBoard</strong><span>走线检查</span><div class="spacer"></div><select aria-label="选择版本" id="boardlist"></select><button id="mode" class="primary" hidden>线宽依据</button><button id="theme" aria-label="切换主题">明暗</button></header>
 <section id="wrap"><div class="canvas"><div id="drawing"></div><div id="footer" class="row"></div></div><div id="summary"></div></section>
 </main>
 <dialog id="modal"><div class="row head"><strong id="modalTitle"></strong><div class="spacer"></div><button id="close">关闭</button></div><div id="modalBody"></div></dialog>
 <script>
 {{views.js}}
 {{tracks.js}}
+{{widths.js}}
 const records={{records}};
-let active;
+let active, showWidths={{show_widths}};
 function switchBoard(){
   active=records[Number($('boardlist').value)];
-  boardView(active.board,active.size);
+  showWidths=Boolean(showWidths&&active.trace);
+  $('mode').hidden=!active.trace;
+  $('mode').textContent=showWidths?'查看走线':'线宽依据';
+  $('mode').onclick=()=>{showWidths=!showWidths;switchBoard()};
+  $('wrap').classList.toggle('wr-only',showWidths);
+  $('summary').hidden=showWidths;
+  $('drawing').scrollTop=$('wrap').scrollTop=0;
+  if(showWidths){
+    $('drawing').className='';$('drawing').onwheel=null;
+    widthView({...active,built:true},()=>{showWidths=false;switchBoard()});
+    return;
+  }
+  boardView(active.board,active.size,()=>{showWidths=true;switchBoard()});
   const m=active.review;
   const b=active.board;
   const delta=active.diff;

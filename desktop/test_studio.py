@@ -100,6 +100,44 @@ class TestDesktop(unittest.TestCase):
             time.sleep(.01)
         self.fail("任务没有退出")
 
+    def test_save_trace_variant_and_restore_defaults(self):
+        self.app = Studio(self.root)
+        original = self.run_job("plan", wish="5V 温湿度，U1 15 mA，压降 1.3mV，铜厚 0.5oz")["id"]
+        prior = self.app.record(original).read_bytes()
+        detail = self.app.detail(original)
+        self.assertEqual(detail["trace"]["config"]["currents_ma"], {"U1":15})
+        params = dict(detail["trace_defaults"], currents_ma={}, net_drop_mv={})
+        p = self.app.recalculate({"id":original, "routing":params})
+        self.assertEqual(p["trace"]["config"], params)
+        self.assertEqual(len(self.app.state()["projects"]),1)
+        params["drop_mv"] = .45
+        job = self.run_job("tune", id=original, routing=params)
+        self.assertFalse(job["error"])
+        tuned = self.app.detail(job["id"])
+        self.assertEqual(tuned["trace"]["widths_mil"]["output"],18)
+        self.assertIn(18, [t["width"] for t in tuned["planned"]["lines"]])
+        self.assertEqual(self.app.record(original).read_bytes(),prior)
+
+    def test_import_retains_electrical_spec(self):
+        from wishboard.api import plan
+        cfg = {"currents_ma":{"U1":14,"U2":.003},"net_drop_mv":{"VIN_5V":.34,"VCC3V3":1.5},
+               "copper_um":17.5,"ambient_c":-15,"rise_c":4,"margin_pct":23,"drop_mv":3}
+        p = plan("温湿度 5V", provider="rules", routing=cfg)
+        q = plan(describe(p["spec"], include_routing=True), provider="rules")
+        self.assertEqual(p["trace"], q["trace"])
+
+    def test_import_old_board_recompute_as_new_without_modifying_original(self):
+        self.app = Studio(self.root, Path(__file__).resolve().parents[1]/"examples")
+        first = self.run_job("example", name="base")
+        self.assertFalse(first["error"])
+        item = self.app.detail(first["id"])
+        self.assertTrue(item["retrospective"])
+        self.assertEqual(item["trace"]["stage"],"readback")
+        next_plan = self.app.recalculate({"id":first["id"],"routing":{"drop_mv":.45}})
+        self.assertIsNone(next_plan["source"])
+        self.assertEqual(next_plan["trace"]["widths_mil"]["output"],18)
+        self.assertEqual(len(self.app.state()["projects"]),1)
+
     def test_new_revision_block(self):
         original = self.run_job("plan", wish="温湿度")["id"]
         self.assertEqual(len(self.app.detail(original)["design"]["parts"]), 14)
@@ -260,6 +298,18 @@ class TestDesktop(unittest.TestCase):
         self.assertNotIn("{{records}}",report)
         self.assertNotIn("{{tracks.js}}",report)
         self.assertEqual(report.count("</script>"),1)
+
+    def test_offline_width_report_has_only_recomputed_data(self):
+        from wishboard.api import trace_report
+        root = Path(__file__).resolve().parents[1]
+        page = (root/"docs/widths/compare.html").read_text(encoding="utf8")
+        entries = json.JSONDecoder().raw_decode(page.split("const records=",1)[1])[0]
+        for entry, name in zip(entries, ("widths/strict","base","widths/revision","widths/combined"),strict=True):
+            self.assertEqual(entry["trace"],trace_report(root/"examples"/name))
+            self.assertNotIn("evidence",entry)
+            self.assertNotIn("model",entry)
+        self.assertNotIn("{{",page)
+        self.assertEqual(page.count("</script>"),1)
 
     def test_loaded_geometry_kept(self):
         spec={"input_v":5,"size_mm":[50,32],"modules":["AHT20"]}

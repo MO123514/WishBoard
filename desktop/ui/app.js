@@ -7,6 +7,7 @@ const examples=[
   ['chip','多传感器板','温湿度 · 光照 · LED','设计 50×32 mm 的 STM32G030 温湿度和光照采集板，5V 输入，带串口、SWD 和 LED 状态灯']
 ];
 const files={review:'WishBoard-走线检查.html',board:'Board.json',pcb:'PCB.png',sheet:'Schematic.png',bom:'BOM.tsv',pick:'PickPlace.tsv',gerber:'Gerber.zip',test:'Test.ipc',report:'report.json'};
+Object.assign(files,{widths:'TraceWidths.json',widths_md:'TraceWidths.md'});
 let state={projects:[],env:{},job:{}},active,processing=false,toastTimer,failed='',loading=0;
 let provider='rules';
 const mode=()=>({rules:'本地规则',api:'模型 API',qwen:'Qwen · 本机',liquid:'LiquidAI · 本机'})[provider]||provider;
@@ -60,7 +61,9 @@ function projectList(){
   if(state.examples?.length){
     $('projects').insertAdjacentHTML('beforeend','<div class="railtitle">已验证示例</div>');
     for(const n of state.examples){
-      const b=document.createElement('button'); b.innerHTML=icon('folder')+(n==='base'?'温湿度工程':'增设光照工程');
+      const names={'base':'温湿度工程','light':'增设光照工程','widths/strict':'自动线宽 · 18 mil','widths/combined':'薄铜 · 12 网校核'};
+      const b=document.createElement('button'); b.innerHTML=icon('folder')+h(names[n]||n);
+      b.dataset.sample=n;
       b.onclick=()=>start('example',{name:n});
       $('projects').appendChild(b);
     }
@@ -119,7 +122,9 @@ function renderAssistant(){
   const trace=p.model?.mode&&p.model.mode!=='rules'&&p.decision?`<details><summary>查看模型判断${evidence.elapsed_ms?' · '+h(evidence.elapsed_ms)+' ms':''}</summary><small>原始响应</small><pre>${h(evidence.raw||JSON.stringify(p.decision,null,2))}</pre><small>结构化选择</small><pre>${h(JSON.stringify(p.decision,null,2))}</pre></details>`:'';
   $('messages').innerHTML=`<div class="chat">${h(active.wish)}</div><div class="meta">${h(model||'工程记录')}</div>${trace}<p class="${ready?'':'warn'}">${h(p.summary)}</p>
   ${alerts.map(v=>`<p class="warn">${h(v)}</p>`).join('')}${meta}${changes?`<div class="card"><b>变更清单</b>${changes}</div>`:''}
+  ${active.trace&&!processing?button('goWidths',icon('sliders')+'线宽与电流预算 · '+active.trace.nets.length+' 网'):''}
   ${actions}<div class="chips">${processing?'':hints.map(([label,text],i)=>`<button title="${h(text)}" data-hint="${i}">${h(label)}</button>`).join('')}</div>`;
+  if($('goWidths'))$('goWidths').onclick=()=>draw('widths');
   $('messages').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>fill(hints[b.dataset.hint][1]));
   if($('rewrite'))$('rewrite').onclick=()=>{const text=active.wish;home();fill(text)};
   if($('back'))$('back').onclick=()=>select(active.origin);
@@ -168,7 +173,7 @@ async function follow(ticket){
     return;
   }
   if(error)throw new Error(error);
-  if(id)await select(id,action==='verify'?'results':undefined);
+  if(id)await select(id,action==='verify'?'results':action==='tune'||(action==='example'&&state.job.showWidths)?'widths':undefined);
   else renderAssistant();
   if(action==='verify'||action==='build')notify(action==='verify'?'工程复核通过':'工程已生成并通过复核。');
 }
@@ -381,7 +386,7 @@ function bind(){
     }catch(e){notify('规格读取失败，'+e.message)}
   };
   $('help').onclick=()=>modal('如何使用 WishBoard',`<h3>1　描述传感板</h3><p>从首页选择示例，按需修改尺寸、温湿度、光照或指示灯。当前参考设计使用 STM32G030 和 5 V 供电。</p>
-    <h3>2　检查方案</h3><p>点击布局中的器件查看引脚。在 BOM 和网络表中搜索位号。生成前请将嘉立创 EDA 专业版切到半离线模式。</p>
+    <h3>2　检查方案</h3><p>点击布局中的器件查看引脚。在「线宽」中调整电流、成品铜厚、温升和压降。点击网络查看计算过程及所选宽度，再另存方案。生成前请将嘉立创 EDA 专业版切到半离线模式。</p>
     <h3>3　生成并改版</h3><p>生成后可查看工程图和文件。可输入“加光照传感器”，或尝试“同一总线再加一颗 AHT20”。点击助手右上角的历史按钮切换版本。</p>
     <p>Ctrl + K 新建设计，Enter 发送，Shift + Enter 换行。暂停在下一步生效。请保持窗口开启直到生成完成。</p>`);
   document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'&&!$('modal').open){e.preventDefault();home()}});

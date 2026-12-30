@@ -125,10 +125,12 @@ async function draw(name){
   if(item.design) {
     if(item.planned)tabs.proposal='布线预览';
     if(item.board)tabs.tracks='走线';
+    if(item.trace)tabs.widths='线宽';
     if(item.files.includes('pcb'))tabs.pcb='PCB';
     if(item.files.includes('sheet'))tabs.sheet='原理图';
     tabs.layout='布局';tabs.angled='立体示意';tabs.bom='BOM';tabs.nets='网络';
   }
+  if(!item.design&&item.trace)tabs.widths='线宽';
   tabs.results=item.built?'检查记录':'方案';
   tab=Object.hasOwn(tabs,name)?name:Object.keys(tabs)[0];
   $('tabs').innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-tab="${k}" class="${tab===k?'active':''}">${v}</button>`).join('');
@@ -141,6 +143,8 @@ async function draw(name){
     $('footer').innerHTML=`<span>预计 ${item.estimate.length_mm} mm</span><span>${item.estimate.vias} 个过孔</span><div class="spacer"></div><span>未生成工程</span>`;
   }else if(tab==='tracks'){
     boardView(item.board,item.design);
+  }else if(tab==='widths'){
+    widthView(item);
   }else if(tab==='layout'||tab==='angled'){
     scene(layout(item.design,tab==='angled'),tab==='layout'?(item.added?.length?'金色框为新增器件 · 点击查看引脚':'布局示意 · 点击器件查看引脚'):'外形示意 · 非精确 3D 模型');
   }else if(tab==='pcb'||tab==='sheet'){
