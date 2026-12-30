@@ -2,14 +2,17 @@
 import base64
 from contextlib import contextmanager
 from pathlib import Path
+import shutil
 import tempfile
 import threading
+import time
 import uuid
 
 from .audit import check_copper, compare, check_exports
 from .board import circuit
 from .checks import check_sheet, check_board, check_drc, require
 from .editor import call, execute
+from .legend import compare_plots, plot_signatures, simplify_staged_legend
 from .planner import signature
 from .project import dump, read, digest, filemap, index_of, publishable_copy, validate_format
 from .trunks import plan_copper
@@ -37,7 +40,14 @@ def _session(index=None):
 
 
 def _open(sid, name, index):
-    ctx = execute(sid, "context.js", {"blank":index is None})
+    execute(sid, "context.js", {"probe":True}, timeout=45)
+    deadline = time.monotonic() + 65
+    while True:
+        ctx = execute(sid, "context.js", {"blank":index is None}, timeout=35)
+        if index is None or ctx.get("project"):
+            break
+        require(time.monotonic() < deadline, "专业版未能加载工程副本，请检查客户端的登录与工程打开状态。")
+        time.sleep(.5)
     if index is None:
         require(not ctx.get("project"), "编辑器没有提供空白会话，已停止新建。")
         ctx = execute(sid, "create.js", {"name":name})
@@ -58,6 +68,45 @@ def _sheet_excerpt(sheet):
         pins = {k:{"net":v.get("net")} for k,v in row["pinInfoMap"].items()}
         parts[uid] = {"props":props,"pinInfoMap":pins}
     return {"drc":sheet["drc"],"netlist":{"components":parts}}
+
+
+def _export(sid, context, folder, kind):
+    batch = execute(sid, "export.js", dict(context,kind=kind), timeout=180)
+    require(set(batch) == EXPORTS[kind], "原生导出文件不全")
+    for name, value in batch.items():
+        (folder/name).write_bytes(base64.b64decode(value,validate=True))
+
+
+def _check_final_legend(index, root, design, board, version, log):
+    """Re-export the exact staged project; compare drawings before accepting it."""
+    exp = root/"exports"
+    before = plot_signatures(exp/"Gerber.zip")
+    log("重开丝印调整后的副本，复查网络、走线、DRC 和光绘图层")
+    with tempfile.TemporaryDirectory(prefix="wishboard-legend-") as temp:
+        copy = Path(temp)/index.parent.name
+        shutil.copytree(index.parent,copy)
+        require(filemap(copy) == filemap(index.parent), "待复核副本不完整")
+        trial = index_of(copy)
+        with _session(trial) as (sid, live_version):
+            require(live_version == version, "编辑器版本发生变化，请重新生成")
+            _, context = _open(sid, copy.name, trial)
+            sheet = execute(sid,"schematic.js",context)
+            check_sheet(design,sheet)
+            require(_sheet_excerpt(sheet) == read(exp/"Netlist.json"), "丝印调整后原理图网络发生变化")
+            live = execute(sid,"readboard.js",context)
+            check_board(design,live)
+            compare(board,live)
+            compare(live,board)
+            drc = execute(sid,"drc.js",context,timeout=180)
+            check_drc(drc)
+            dump(root/"evidence/drc.json",drc)
+            live.update(width=design["width"],height=design["height"],spec=board["spec"])
+            dump(exp/"Board.json", live)
+            _export(sid,context,exp,"viewport")
+            _export(sid,context,exp,"manufacture")
+    compare_plots(before,plot_signatures(exp/"Gerber.zip"))
+    dump(root/"evidence/legend-before.json",before)
+    log("已清理 U4 的重复小字，文档层保留标注，其余制板图层及钻孔检查通过")
 
 
 def _generate(preview, root, work, log):
@@ -83,12 +132,6 @@ def _generate(preview, root, work, log):
         def stage(script, **kw):
             return execute(sid, script+".js", dict(data, **kw), timeout=180)
 
-        def export(kind):
-            batch = stage("export",kind=kind)
-            require(set(batch) == EXPORTS[kind], "原生导出文件不全")
-            for k,v in batch.items():
-                (exp/k).write_bytes(base64.b64decode(v,validate=True))
-
         if original:
             before_design = circuit(original["spec"])
             opened = stage("readboard")
@@ -110,7 +153,7 @@ def _generate(preview, root, work, log):
         sheet = stage("schematic")
         check_sheet(design, sheet)
         dump(exp/"Netlist.json", _sheet_excerpt(sheet))
-        export("schematic")
+        _export(sid,context,exp,"schematic")
 
         log("导入 PCB，检查器件位置、接口锁定、板框和四个安装孔")
         stage("place")
@@ -135,13 +178,16 @@ def _generate(preview, root, work, log):
             delta = compare(original, board)
             log(f"旧版 {len(old)} 个器件和 {delta['preserved']['lines']} 段走线已保留")
         log("导出并比对光绘、钻孔、物料、贴片坐标及 IPC 引脚网络")
-        export("viewport")
-        export("manufacture")
+        _export(sid,context,exp,"viewport")
+        _export(sid,context,exp,"manufacture")
         check_exports(exp, design, board)
     log("移除账户标识，调用专业版校验工程文件格式")
     title = "WishBoard-" + "-".join(preview["spec"]["modules"])
     final = publishable_copy(index, root/"project", title)
+    changed = "VEML7700" in preview["spec"]["modules"] and simplify_staged_legend(final)
     dump(evidence/"format.json", validate_format(final))
+    if changed:
+        _check_final_legend(final, root, design, board, version, log)
     checks = run_checks(root, preview["spec"], preview["source_id"])
     if source:
         verify_output(source)

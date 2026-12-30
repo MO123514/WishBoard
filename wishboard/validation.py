@@ -6,6 +6,7 @@ from zipfile import BadZipFile
 from .audit import check_exports, check_copper, check_routes, compare
 from .board import circuit
 from .checks import check_board, check_drc, check_sheet, require
+from .legend import compare_plots, plot_signatures
 from .planner import validate_spec, signature
 from .project import read, filemap, index_of, check_links
 
@@ -31,6 +32,9 @@ def run_checks(root, spec, source_id=None):
     check_routes(board, design)
     try:
         result["manufacture"] = check_exports(root / "exports", design, board)
+        legend = root/"evidence/legend-before.json"
+        if legend.exists():
+            result["legend"] = compare_plots(read(legend),plot_signatures(root/FILES["gerber"]))
     except BadZipFile as exc:
         raise ValueError("无效的 Gerber 文件") from exc
     fmt = read(root / FILES["format"])

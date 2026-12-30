@@ -9,6 +9,7 @@ import unicodedata
 from . import models
 from .board import SENSORS, MCU, circuit
 from .checks import require
+from .local_intent import positive_clauses
 
 CHANNELS = {
     "AHT20": r"aht\s*20|温湿|温度|湿度|测温|测湿|干燥|冷暖|干湿|干不干|湿不湿|冷不冷|热不热|气温|室温",
@@ -26,15 +27,10 @@ def _normalize(wish):
     return unicodedata.normalize("NFKC", wish).lower().strip()
 
 
-def _positive(text):
-    return "，".join(part for part in re.split(r"[，,。；;\n]", text)
-                     if not re.search(r"不要(?!动)|不用|无需|不加|去掉|不需要|不装|不含|不带|不接", part))
-
-
 def known_modules(text, old):
     result = []
     for name, pattern in CHANNELS.items():
-        for phrase in re.split("[，,。；;]", _positive(text)):
+        for phrase in positive_clauses(text).split("，"):
             if not re.search(pattern, phrase):
                 continue
             explicit = re.search(r"新增|增设|增加|再[装接加放连]|第二|再来|加上|再一|再配|加一|另[加接]|两[颗个只路]|2[颗个只路]", phrase)
@@ -54,7 +50,8 @@ def signature(data):
 
 
 def _numbers(text, current):
-    raw = re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:v(?:dc)?\b|v(?=[\u4e00-\u9fa5])|伏)",text)
+    raw = re.findall(r"(?<![\d.])([负−-]?\s*\d+(?:\.\d+)?)\s*(?:v(?:dc)?\b|v(?=[\u4e00-\u9fa5])|伏)",text)
+    raw = [re.sub(r"\s+","",token).replace("−","-").replace("负","-") for token in raw]
     volts = list(map(float, raw))
     # The UART level and the input voltage are different constraints.
     if 5 in volts and 3.3 in volts and re.search(r"3\.3\s*v\s*(?:逻辑|串口|电平|uart|输出)", text):
@@ -70,6 +67,28 @@ def _numbers(text, current):
                            round(float(b)*scale(unit_b or unit_a), 3)])
     size = dimensions[0] if dimensions else (current or {}).get("size_mm", DEFAULT_SIZE)
     return v, size, len(set(volts)) > 1 or any(i != size for i in dimensions)
+
+
+def _unsupported_setting(text):
+    """An explicitly requested variant must never silently become the reference board."""
+    if re.search(r"\d+(?:\.\d+)?\s*(?:v|伏)?\s*(?:[-~–—−±]|至|到)\s*\d+(?:\.\d+)?\s*(?:v|伏)",text):
+        return "输入电压范围尚未验证，请确认能否提供固定的稳压 5 V。"
+    allowed = {"stm32","stm32g030","stm32g030f6","stm32g030f6p6","stm32g030f6p6tr"}
+    if any(m not in allowed for m in re.findall(r"stm32[a-z0-9]*",text)):
+        return "指定型号或封装不匹配，当前仅验证了 STM32G030F6P6TR。"
+    if any(n not in ("2","两","二","双") for n in re.findall(r"(\d+|[单双一二两三四五六七八九十多]+)\s*层",text)):
+        return "指定层数不匹配，当前仅验证双层板。"
+    rates = re.findall(r"(?:波特率|串口|us?art(?:\d(?!\d))?)\s*(?:速率|波特率)?\s*(?:为|设为|=|:)?\s*(\d{3,})",text)
+    rates += re.findall(r"(\d{3,})\s*(?:baud|波特|bps)",text)
+    if any(int(n) != 115200 for n in rates):
+        return "串口配置不匹配，当前测试固件使用 115200 波特。"
+    for clause in re.split(r"[,，。;；\n]",text):
+        if not re.search(r"i2c|总线|scl",clause):
+            continue
+        for hz, unit in re.findall(r"(\d+(?:\.\d+)?)\s*([km]?)hz",clause):
+            if float(hz)*{"":1,"k":1000,"m":1000000}[unit] != 100000:
+                return "总线频率不匹配，当前仅验证了 I²C1 的 100 kHz 配置。"
+    return None
 
 
 def validate_spec(spec):
@@ -144,6 +163,9 @@ def make_plan(wish, source, current, source_id, provider, decision, model):
         out["fingerprint"] = signature(out)
         return out
 
+    setting = _unsupported_setting(text)
+    if setting:
+        return done("blocked", setting)
     if ambiguous:
         return done("clarify","输入包含多组电压或尺寸，请确认唯一的电源输入与板框。")
     if v is not None and v != 5:
@@ -152,8 +174,7 @@ def make_plan(wish, source, current, source_id, provider, decision, model):
         return done("blocked","改版已锁定板框，无法同时更改尺寸。","保留尺寸，或新建设计。")
     if not (46 <= size[0] <= 65 and 30 <= size[1] <= 45):
         return done("blocked","当前布线模板支持宽 46–65 mm、高 30–45 mm。","可选 50 × 32 mm。")
-    if re.search(UNAVAILABLE,_positive(text)) or any(not m.startswith("stm32g030") and m != "stm32"
-            for m in re.findall(r"stm32[a-z0-9]*",text)) or re.search(r"四层|4层|单层|单面板|六层|6层|双总线|第二条总线|400\s*khz|移除|拆除|删除|换成|改用",text):
+    if re.search(UNAVAILABLE,positive_clauses(text)) or re.search(r"单面板|双总线|第二条总线|400\s*khz|移除|拆除|删除|换成|改用",text):
         return done("blocked","包含当前没有验证的器件、供电或改版要求。","支持 AHT20、VEML7700，首版可加 PA4 指示灯。")
     if not v:
         extra = advice or ["请在补充说明中写明电源输入。"]

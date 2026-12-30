@@ -30,6 +30,13 @@ TERMS = (
 )
 
 
+def positive_clauses(text):
+    """Keep an affirmative clause either side of a negation, e.g. 不要光照但加灯."""
+    parts = re.split(r"[,，。；;\n]|但是?|而要|改为需要",text)
+    negation = r"不要(?!动|移动)|不用|无需|不加|去掉|不需要|不装|不含|不带|不接"
+    return "，".join(p for part in parts if (p:=re.split(negation,part,maxsplit=1)[0].strip()))
+
+
 def local_prompt(key, wish):
     if key == "qwen":
         schema = {"type":"object", "properties":{"category":{"enum":CATEGORIES}},
@@ -37,8 +44,7 @@ def local_prompt(key, wish):
         return {"messages":[{"role":"system", "content":PROMPT},{"role":"user", "content":wish}],
                 "response_format":{"type":"json_object","schema":schema}}
     text = unicodedata.normalize("NFKC",wish).lower()
-    parts = [p for p in re.split(r"[,。;\n]",text) if not re.search(r"不需要|不用|无需|不要(?!动)|不加",p)]
-    text = " ".join(parts)
+    text = positive_clauses(text)
     needs = " ".join(en for term,en in TERMS if re.search(term,text)) or "no sensing requirements"
     menu = "\n".join(f"{k}. {v}" for k,v in zip(LETTERS,MENU))
     question = f"Which part should I add for {needs}? Select only the best answer for my need.\n" + menu

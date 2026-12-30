@@ -56,6 +56,18 @@ class Planning(unittest.TestCase):
         self.assertEqual(conflict["status"],"blocked")
         self.assertIn("0x38",conflict["summary"])
 
+    def test_explicit_setting_never_silently_replaced(self):
+        for wish in ("输入 -5V 测温", "输入负5伏 测温", "−5V 测温", "3~5V 光照",
+                     "3.3 至 5 V 测温", "5V STM32G030K8 温湿度板", "5V 三层板 测湿",
+                     "5V I²C 1MHz 测湿", "5V 用串口 9600 测温", "5V 用UART57600 测温",
+                     "5V 测温，USART2 波特率设为38400"):
+            self.assertEqual(rules(wish)["status"],"blocked",wish)
+        for wish in ("稳压 +5 V，I²C1 100 kHz，UART2 115200，双层板，测温",
+                     "5V STM32G030F6P6TR，2 层，I2C 0.1 MHz 温湿度",
+                     "5 V STM32G030F6，温度，不需要 WiFi"):
+            self.assertEqual(rules(wish)["status"],"ready",wish)
+        self.assertEqual(rules("5V 测温不要光照但加状态灯")["spec"]["modules"],["AHT20","LED"])
+
     def test_constrained_model(self):
         model={"provider":"test","version":"fixture","name":"mock"}
         for modules in (["AHT20","LED"], [], ["VEML7700"]):
@@ -104,6 +116,18 @@ class Planning(unittest.TestCase):
 
 
 class Geometry(unittest.TestCase):
+    def test_height_sweep(self):
+        # Height moves both headers relative to the MCU and changes the VIN turn.
+        # Sweep its transition at 0.1 mm. Width translates the entire trace bundle.
+        for h in range(300, 451):
+            design=circuit({"size_mm":[46,h/10],"modules":["AHT20","VEML7700","LED"]})
+            tracks=plan_copper({"components":design["parts"]},design)
+            score=metrics(tracks)
+            for key in ("bottom_tracks","off_axis","short_segments","acute"):
+                self.assertFalse(score[key],(h/10,key))
+            self.assertTrue(all(0 < p[0] < design["width"] and 0 < p[1] < design["height"]
+                                for t in tracks["lines"] for p in (t["a"],t["b"])), h/10)
+
     def test_stack_and_angle_for_board_envelope(self):
         for size in ([46,30],[50,32],[55,34.6],[65,45]):
             for mods in (["AHT20"],["VEML7700"],["AHT20","VEML7700","LED"]):

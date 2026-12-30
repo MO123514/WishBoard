@@ -10,7 +10,7 @@ from wishboard.api import plan, verify, build
 from wishboard.audit import check_copper, compare, check_routes
 from wishboard.board import circuit
 from wishboard.checks import CheckError, check_drc, check_board, check_sheet
-from wishboard.local_intent import local_selection
+from wishboard.local_intent import local_prompt, local_selection
 from wishboard.models import CATALOG
 from wishboard.planner import make_plan
 from wishboard.project import read, filemap, dump, digest, check_links, publishable_copy
@@ -60,6 +60,7 @@ class Delivery(unittest.TestCase):
                 self.assertEqual((info["provider"],info["name"],info["version"],info["sha256"]),
                                  (vendor,model,rev,sha))
                 self.assertEqual(info["mode"],"local")
+                self.assertEqual(result["evidence"]["messages"],local_prompt(key,case["wish"])["messages"])
                 prev=source["spec"] if case.get("source") else None
                 self.assertEqual(result["decision"],local_selection(key,result["evidence"]["raw"],prev))
                 self.assertGreater(result["evidence"]["usage"]["total_tokens"],0)
