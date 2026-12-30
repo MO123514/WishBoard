@@ -2,7 +2,7 @@
 
 #嘉立创EDA AI生态热身赛
 
-[观看或下载 1080p 演示视频](https://raw.githubusercontent.com/MO123514/WishBoard/main/docs/demo/WishBoard.mp4) · [Windows 工作台用法](../../desktop/README.md) · [复跑四个案例](../../cases/README.md)
+[观看或下载 1080p 普通话演示](https://raw.githubusercontent.com/MO123514/WishBoard/main/docs/demo/WishBoard.mp4) · [中文字幕](WishBoard.srt) · [工作台用法](../../desktop/README.md) · [复跑四个案例](../../cases/README.md)
 
 ## 视频简介
 
@@ -25,7 +25,7 @@
 | 01:12 | 重复地址 0x38，拦截并保留历史版本 |
 | 01:23 | 交付情况与实板验证边界 |
 
-操作来自 Windows 打包程序的独立 Chrome 工作台，实测模型为 Qwen2.5-1.5B-Instruct-GGUF。采用界面自动化逐步捕获操作状态，保留输入、确认和结果，剪短推理和 EDA 等待。视频为无声中文字幕，时长 88.84 秒。开头展示改版后的工程，随后从新建开始。图中的走线检查视图省略了覆铜，实际工程中包含上下两面地铜。
+操作来自 Windows 打包程序的独立 Chrome 工作台，实测模型为 Qwen2.5-1.5B-Instruct-GGUF。采用界面自动化逐步捕获操作状态，保留输入、确认和结果，剪短推理和 EDA 等待。视频时长 88.84 秒，含普通话 AI 旁白和可选中文字幕，播放器不支持内嵌字幕时可加载同名 SRT 文件。开头展示改版后的工程，随后从新建开始。图中的走线检查视图省略了覆铜，实际工程中包含上下两面地铜。
 
 ![交付版的改版检查](revision.png)
 
