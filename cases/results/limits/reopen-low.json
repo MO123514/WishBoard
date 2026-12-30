@@ -1,0 +1,33 @@
+{
+  "editor": "4.1.123.e61f456f",
+  "manifest_sha256": "3a67269ac2129cee0707f3ff34339e8ac38ed520d957c1710f53d0a8cab195a7",
+  "schematic": {
+    "parts": 16,
+    "pins": 58,
+    "issues": 0
+  },
+  "pcb": {
+    "parts": 16,
+    "pads": 58,
+    "mounts": 4
+  },
+  "routing": {
+    "length_mm": 203.28,
+    "segments": 65,
+    "short_segments": 0,
+    "acute": [],
+    "off_axis": 0,
+    "bottom_tracks": 0,
+    "via_nets": {
+      "GND": 6
+    },
+    "vias": 6
+  },
+  "rules": {
+    "drc": "passed",
+    "violations": 0,
+    "ratlines": 0
+  },
+  "source_unchanged": true,
+  "bidirectional_geometry_match": true
+}

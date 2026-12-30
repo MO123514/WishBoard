@@ -22,6 +22,25 @@ LIGHT=REPO/"examples/light"
 
 
 class Delivery(unittest.TestCase):
+    def test_board_size_limits_and_reverse_edit(self):
+        folder=REPO/"examples/limits"
+        for name, mm, parts in (("low",[46,30],16),("low-revision",[46,30],18),("high",[65,45],18)):
+            info=read(folder/name/"manifest.json")
+            live=read(REPO/"cases/results/limits"/f"reopen-{name}.json")
+            self.assertEqual(live["manifest_sha256"],digest(folder/name/"manifest.json"))
+            self.assertTrue(live["source_unchanged"] and live["bidirectional_geometry_match"])
+            for key in ("schematic","pcb","rules","routing"):
+                self.assertEqual(live[key],info["checks"][key])
+            self.assertEqual(info["spec"]["size_mm"],mm)
+            self.assertTrue(configuration(verify(folder/name))["WB_LED"])
+            self.assertEqual(info["checks"]["pcb"]["parts"],parts)
+            self.assertEqual(info["checks"]["rules"]["ratlines"],0)
+            self.assertEqual(info["checks"]["routing"]["short_segments"],0)
+        edit=read(folder/"low-revision/manifest.json")
+        self.assertEqual(edit["source_id"],digest(folder/"low/manifest.json"))
+        self.assertEqual(edit["checks"]["revision"]["added_refs"],["C6","U3"])
+        self.assertEqual(edit["checks"]["revision"]["preserved"]["lines"],65)
+
     def test_real_model_transcripts(self):
         cases=read(REPO/"cases/requests.json")
         for key in ("qwen","liquid"):

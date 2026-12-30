@@ -1,0 +1,77 @@
+{
+  "editor": "4.1.123.e61f456f",
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      65.0,
+      45.0
+    ],
+    "modules": [
+      "AHT20",
+      "VEML7700",
+      "LED"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200
+  },
+  "checks": {
+    "schematic": {
+      "parts": 18,
+      "pins": 66,
+      "issues": 0
+    },
+    "pcb": {
+      "parts": 18,
+      "pads": 66,
+      "mounts": 4
+    },
+    "rules": {
+      "drc": "passed",
+      "violations": 0,
+      "ratlines": 0
+    },
+    "routing": {
+      "length_mm": 264.83,
+      "segments": 77,
+      "short_segments": 0,
+      "acute": [],
+      "off_axis": 0,
+      "bottom_tracks": 0,
+      "via_nets": {
+        "GND": 7
+      },
+      "vias": 7
+    },
+    "manufacture": {
+      "bom_parts": 18,
+      "bom_codes": 12,
+      "positions": 18,
+      "ipc_pins": 66,
+      "layers": [
+        "GTL",
+        "GBL",
+        "GTO",
+        "GBO",
+        "GTS",
+        "GBS",
+        "GTP",
+        "GKO"
+      ],
+      "drills": {
+        "NPTH_Through": 4,
+        "PTH_Through": 16,
+        "PTH_Through_Via": 7
+      }
+    },
+    "format": {
+      "error": 0,
+      "warning": 0,
+      "info": 3
+    }
+  },
+  "status": "eda_verified",
+  "hardware_tested": false
+}

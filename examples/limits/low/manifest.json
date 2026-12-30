@@ -1,0 +1,121 @@
+{
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      46.0,
+      30.0
+    ],
+    "modules": [
+      "VEML7700",
+      "LED"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200
+  },
+  "wish": "5 V 供电，46×30 mm，测量环境光，配一个状态灯。",
+  "model": {
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "weights": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b13368",
+    "mode": "local"
+  },
+  "decision": {
+    "action": "create",
+    "add": [
+      "VEML7700",
+      "LED"
+    ]
+  },
+  "changes": [
+    "加入 VEML7700，I²C1 地址 0x10",
+    "使用 PA4 驱动状态灯",
+    "配置 3.3 V 稳压、I²C 上拉、串口、SWD 和四个安装孔。"
+  ],
+  "source_id": null,
+  "schema": "wishboard/1",
+  "editor": "4.1.123.e61f456f",
+  "project": "project/WishBoard-VEML7700-LED/wishboard-veml7700-led.eprj3",
+  "checks": {
+    "schematic": {
+      "parts": 16,
+      "pins": 58,
+      "issues": 0
+    },
+    "pcb": {
+      "parts": 16,
+      "pads": 58,
+      "mounts": 4
+    },
+    "rules": {
+      "drc": "passed",
+      "violations": 0,
+      "ratlines": 0
+    },
+    "routing": {
+      "length_mm": 203.28,
+      "segments": 65,
+      "short_segments": 0,
+      "acute": [],
+      "off_axis": 0,
+      "bottom_tracks": 0,
+      "via_nets": {
+        "GND": 6
+      },
+      "vias": 6
+    },
+    "manufacture": {
+      "bom_parts": 16,
+      "bom_codes": 11,
+      "positions": 16,
+      "ipc_pins": 58,
+      "layers": [
+        "GTL",
+        "GBL",
+        "GTO",
+        "GBO",
+        "GTS",
+        "GBS",
+        "GTP",
+        "GKO"
+      ],
+      "drills": {
+        "NPTH_Through": 4,
+        "PTH_Through": 15,
+        "PTH_Through_Via": 6
+      }
+    },
+    "format": {
+      "error": 0,
+      "warning": 0,
+      "info": 3
+    }
+  },
+  "files": {
+    "evidence/devices.json": "435cca3818763b3b20b88dae027a48a4cd61aa2662a9b95a03fa89b10b638dfa",
+    "evidence/drc.json": "7babeb2180c789e7747a653d4644d6e61e29a8d8a47f1189855f30f67e257ab8",
+    "evidence/format.json": "e081057af2e32a7d03853eb778df7f45543d4b7dfec7c7a70db5d8266522fa47",
+    "evidence/model.json": "96f106f76a731962e80b305175e8e3b5232e03a15803a4b858bf6ccdace4cf6e",
+    "exports/Board.json": "2861d01912d19a677066feabfa4a28acf3b059417b19fe23222a1311c4cf12cb",
+    "exports/BOM.tsv": "6ba9812e1389f6cff96ba103da77e9c4dfa8663e059247afabba7088bf391bb2",
+    "exports/Gerber.zip": "675e92355e44bb85911ae15def5186ab820c98a96d1a7cd6e7930ddb09f37793",
+    "exports/Netlist.json": "6ba6788fd23a79a7e4b61b6a060840331cd411c926d1627a324f4027742aebe8",
+    "exports/PCB.png": "b29f924cef2f72484fbd789fefa66f1c7fec734e1f01d9ae041db870f27392af",
+    "exports/PickPlace.tsv": "9133a9f199deecca44f032efcab82b89c368f86186e4ecf0cad0ae012455c1d6",
+    "exports/Schematic.png": "adb094c2eaaafec6e9f0061744050bb7faada6798a2f1fd57551e218e3c991d0",
+    "exports/Schematic.svg": "ea1e03b7aef0915511e1dfd778932e97d5f75a1ac9f60d670b061d51b95a18a7",
+    "exports/Test.ipc": "e1d9fd9084eaa3a1537278d35f12f749b13452910cfc203a5727725f28f92234",
+    "project/WishBoard-VEML7700-LED/panel/panel1.epan2": "01e28b0033736c66cf4d7560141d05959ee05e502159f4d6c5e80a4d9cbe6b34",
+    "project/WishBoard-VEML7700-LED/pcb/pcb1.epcb2": "a77df9eb22bc70c685b39dd6861058253aa436807c6b0fbe9f01401f8b875f10",
+    "project/WishBoard-VEML7700-LED/sch/Schematic1/p1.esch2": "6643f81c5c901aec56426d0948619d202b3b370b68cd0e8d883caaef9fed67af",
+    "project/WishBoard-VEML7700-LED/sch/Schematic1/schematic1.ecfg": "041fe2b868418206c8b4a4629351069ba156c8e6c73c52400a6395c67bf6043c",
+    "project/WishBoard-VEML7700-LED/wishboard-veml7700-led.eprj3": "7cc009daad8333426f364f8ce72702f62c7355451c42a8a186b29103c2eb0f74",
+    "report.json": "960ae0feedc7ae2f2f4de8ed1802a160fa981fcd312eeb47207b45aa003eb90f"
+  },
+  "fingerprint": "0cf632c4d5a0ac6e14de991113c2e520f0f47734c6f422155a52a1fd0a1db841"
+}

@@ -1,0 +1,385 @@
+{
+  "drc": [],
+  "netlist": {
+    "components": {
+      "gge1": {
+        "props": {
+          "Designator": "J1",
+          "Supplier Part": "C124378",
+          "Footprint": "8cb00480801b64a6",
+          "Symbol": "fccbf32dea5e24d7"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VIN_5V"
+          },
+          "2": {
+            "net": "GND"
+          },
+          "3": {
+            "net": "UART_TX"
+          },
+          "4": {
+            "net": "UART_RX"
+          }
+        }
+      },
+      "gge2": {
+        "props": {
+          "Designator": "J2",
+          "Supplier Part": "C124379",
+          "Footprint": "94b69ee4c1d52e5f",
+          "Symbol": "bb6d5d23d4d314ea"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VCC3V3"
+          },
+          "2": {
+            "net": "SWCLK"
+          },
+          "3": {
+            "net": "SWDIO"
+          },
+          "4": {
+            "net": "NRST"
+          },
+          "5": {
+            "net": "GND"
+          }
+        }
+      },
+      "gge3": {
+        "props": {
+          "Designator": "U1",
+          "Supplier Part": "C529330",
+          "Footprint": "bb6d15e62e2f7429",
+          "Symbol": "e3282b09c06e4a1f"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "I2C_SDA"
+          },
+          "2": {
+            "net": ""
+          },
+          "3": {
+            "net": ""
+          },
+          "4": {
+            "net": "VCC3V3"
+          },
+          "5": {
+            "net": "GND"
+          },
+          "6": {
+            "net": "NRST"
+          },
+          "7": {
+            "net": ""
+          },
+          "8": {
+            "net": ""
+          },
+          "9": {
+            "net": "UART_TX"
+          },
+          "10": {
+            "net": "UART_RX"
+          },
+          "11": {
+            "net": "LED_IO"
+          },
+          "12": {
+            "net": ""
+          },
+          "13": {
+            "net": ""
+          },
+          "14": {
+            "net": ""
+          },
+          "15": {
+            "net": ""
+          },
+          "16": {
+            "net": ""
+          },
+          "17": {
+            "net": ""
+          },
+          "18": {
+            "net": "SWDIO"
+          },
+          "19": {
+            "net": "SWCLK"
+          },
+          "20": {
+            "net": "I2C_SCL"
+          }
+        }
+      },
+      "gge4": {
+        "props": {
+          "Designator": "U2",
+          "Supplier Part": "C5446",
+          "Footprint": "5b88973984639cdd",
+          "Symbol": "7f1cc3dba5c04e06"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "GND"
+          },
+          "2": {
+            "net": "VCC3V3"
+          },
+          "3": {
+            "net": "VIN_5V"
+          }
+        }
+      },
+      "gge5": {
+        "props": {
+          "Designator": "C1",
+          "Supplier Part": "C19666",
+          "Footprint": "aea83870f3d5df61",
+          "Symbol": "6e92f81ec18d8b92"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VIN_5V"
+          },
+          "2": {
+            "net": "GND"
+          }
+        }
+      },
+      "gge6": {
+        "props": {
+          "Designator": "C2",
+          "Supplier Part": "C19666",
+          "Footprint": "aea83870f3d5df61",
+          "Symbol": "6e92f81ec18d8b92"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VCC3V3"
+          },
+          "2": {
+            "net": "GND"
+          }
+        }
+      },
+      "gge7": {
+        "props": {
+          "Designator": "C3",
+          "Supplier Part": "C14663",
+          "Footprint": "aea83870f3d5df61",
+          "Symbol": "b99fc108e5877632"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VCC3V3"
+          },
+          "2": {
+            "net": "GND"
+          }
+        }
+      },
+      "gge8": {
+        "props": {
+          "Designator": "C4",
+          "Supplier Part": "C19666",
+          "Footprint": "aea83870f3d5df61",
+          "Symbol": "6e92f81ec18d8b92"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VCC3V3"
+          },
+          "2": {
+            "net": "GND"
+          }
+        }
+      },
+      "gge9": {
+        "props": {
+          "Designator": "R1",
+          "Supplier Part": "C23162",
+          "Footprint": "44ae7cadb4298795",
+          "Symbol": "dcaa8597895a4347"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VCC3V3"
+          },
+          "2": {
+            "net": "I2C_SCL"
+          }
+        }
+      },
+      "gge10": {
+        "props": {
+          "Designator": "R2",
+          "Supplier Part": "C23162",
+          "Footprint": "44ae7cadb4298795",
+          "Symbol": "dcaa8597895a4347"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VCC3V3"
+          },
+          "2": {
+            "net": "I2C_SDA"
+          }
+        }
+      },
+      "gge11": {
+        "props": {
+          "Designator": "R3",
+          "Supplier Part": "C25804",
+          "Footprint": "44ae7cadb4298795",
+          "Symbol": "018c459c76c253ef"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VCC3V3"
+          },
+          "2": {
+            "net": "NRST"
+          }
+        }
+      },
+      "gge12": {
+        "props": {
+          "Designator": "C5",
+          "Supplier Part": "C14663",
+          "Footprint": "aea83870f3d5df61",
+          "Symbol": "b99fc108e5877632"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "NRST"
+          },
+          "2": {
+            "net": "GND"
+          }
+        }
+      },
+      "gge13": {
+        "props": {
+          "Designator": "U3",
+          "Supplier Part": "C2757850",
+          "Footprint": "858ed52e0c25b652",
+          "Symbol": "41004f8e715961d8"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": ""
+          },
+          "2": {
+            "net": "VCC3V3"
+          },
+          "3": {
+            "net": "I2C_SCL"
+          },
+          "4": {
+            "net": "I2C_SDA"
+          },
+          "5": {
+            "net": "GND"
+          },
+          "6": {
+            "net": ""
+          }
+        }
+      },
+      "gge14": {
+        "props": {
+          "Designator": "C6",
+          "Supplier Part": "C14663",
+          "Footprint": "aea83870f3d5df61",
+          "Symbol": "b99fc108e5877632"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VCC3V3"
+          },
+          "2": {
+            "net": "GND"
+          }
+        }
+      },
+      "gge15": {
+        "props": {
+          "Designator": "U4",
+          "Supplier Part": "C504893",
+          "Footprint": "db867d3196f2a8e1",
+          "Symbol": "d41e316a4e7bf6fc"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "I2C_SCL"
+          },
+          "2": {
+            "net": "VCC3V3"
+          },
+          "3": {
+            "net": "GND"
+          },
+          "4": {
+            "net": "I2C_SDA"
+          }
+        }
+      },
+      "gge16": {
+        "props": {
+          "Designator": "C7",
+          "Supplier Part": "C14663",
+          "Footprint": "aea83870f3d5df61",
+          "Symbol": "b99fc108e5877632"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "VCC3V3"
+          },
+          "2": {
+            "net": "GND"
+          }
+        }
+      },
+      "gge17": {
+        "props": {
+          "Designator": "R4",
+          "Supplier Part": "C21190",
+          "Footprint": "44ae7cadb4298795",
+          "Symbol": "e124629a3353dd2b"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "LED_IO"
+          },
+          "2": {
+            "net": "LED_A"
+          }
+        }
+      },
+      "gge18": {
+        "props": {
+          "Designator": "D1",
+          "Supplier Part": "C2286",
+          "Footprint": "51ab665ef761abda",
+          "Symbol": "8f9e040f1f80db37"
+        },
+        "pinInfoMap": {
+          "1": {
+            "net": "LED_A"
+          },
+          "2": {
+            "net": "GND"
+          }
+        }
+      }
+    }
+  }
+}

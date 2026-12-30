@@ -1,0 +1,28 @@
+{
+  "C2757850": {
+    "name": "AHT20",
+    "model": "AHT20",
+    "package": "SMD",
+    "footprint": "ce1b46763d3a47c894c55e77e09047e2",
+    "symbol": "7a8d0ad1520c403ca1b4478e45db2d6b",
+    "pinNames": {
+      "1": "NC",
+      "2": "VDD",
+      "3": "SCL",
+      "4": "SDA",
+      "5": "GND",
+      "6": "NC"
+    }
+  },
+  "C14663": {
+    "name": "CC0603KRX7R9BB104",
+    "model": "CC0603KRX7R9BB104",
+    "package": "0603",
+    "footprint": "76d6c29a47804db487f8a92b2621751b",
+    "symbol": "061a2c804ac94030b09af596bddca03c",
+    "pinNames": {
+      "1": "1",
+      "2": "2"
+    }
+  }
+}

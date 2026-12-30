@@ -1,0 +1,164 @@
+{
+  "C124378": {
+    "name": "B-2100S04P-A110",
+    "model": "B-2100S04P-A110",
+    "package": "插件,P=2.54mm",
+    "footprint": "55a1ecf332f24bc1b8208f936e198213",
+    "symbol": "0a714aacf2ef40d6b515461b004ad926",
+    "pinNames": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4"
+    }
+  },
+  "C124379": {
+    "name": "B-2100S05P-A110",
+    "model": "B-2100S05P-A110",
+    "package": "插件,P=2.54mm",
+    "footprint": "5674daca25334cc8852b80aa853eefb5",
+    "symbol": "8d381cda55414700a56f21878cc522c3",
+    "pinNames": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    }
+  },
+  "C529330": {
+    "name": "STM32G030F6P6TR",
+    "model": "STM32G030F6P6TR",
+    "package": "TSSOP-20",
+    "footprint": "08f0e45068c44ec591768da0e3519843",
+    "symbol": "88c1c9747cce4f36998574702d017a59",
+    "pinNames": {
+      "1": "PB7/PB8",
+      "2": "PB9/PC14-OSC32_IN",
+      "3": "PC15-OSC32_OUT",
+      "4": "VDDA/DDA",
+      "5": "VSSA/SSA",
+      "6": "NRST",
+      "7": "PA0",
+      "8": "PA1",
+      "9": "PA2",
+      "10": "PA3",
+      "11": "PA4",
+      "12": "PA5",
+      "13": "PA6",
+      "14": "PA7",
+      "15": "PB0/PB1/PB2/PA8",
+      "16": "PA11[PA9]",
+      "17": "PA12[PA10]",
+      "18": "PA13",
+      "19": "PA15/PA14-BOOT0",
+      "20": "PB3/PB4/PB5/PB6"
+    }
+  },
+  "C5446": {
+    "name": "XC6206P332MR-G_C5446",
+    "model": "XC6206P332MR-G",
+    "package": "SOT-23-3L",
+    "footprint": "078e43bc93394f49815211c4fd533d19",
+    "symbol": "c662762d61e64121bd8012795f4738d7",
+    "pinNames": {
+      "1": "GND",
+      "2": "Vout",
+      "3": "Vin"
+    }
+  },
+  "C19666": {
+    "name": "CL10A475KO8NNNC",
+    "model": "CL10A475KO8NNNC",
+    "package": "0603",
+    "footprint": "76d6c29a47804db487f8a92b2621751b",
+    "symbol": "b57fd487f99d446e9826ddf73df1bc08",
+    "pinNames": {
+      "1": "1",
+      "2": "2"
+    }
+  },
+  "C14663": {
+    "name": "CC0603KRX7R9BB104",
+    "model": "CC0603KRX7R9BB104",
+    "package": "0603",
+    "footprint": "76d6c29a47804db487f8a92b2621751b",
+    "symbol": "061a2c804ac94030b09af596bddca03c",
+    "pinNames": {
+      "1": "1",
+      "2": "2"
+    }
+  },
+  "C23162": {
+    "name": "0603WAF4701T5E",
+    "model": "0603WAF4701T5E",
+    "package": "0603",
+    "footprint": "50b4943912284dab97752312e589e9e2",
+    "symbol": "f0d0fbaf53fd47efac1bc2b7375ab3ea",
+    "pinNames": {
+      "1": "1",
+      "2": "2"
+    }
+  },
+  "C25804": {
+    "name": "0603WAF1002T5E",
+    "model": "0603WAF1002T5E",
+    "package": "0603",
+    "footprint": "50b4943912284dab97752312e589e9e2",
+    "symbol": "e23085a8f904493eb2ce369cbc1b267c",
+    "pinNames": {
+      "1": "1",
+      "2": "2"
+    }
+  },
+  "C2757850": {
+    "name": "AHT20",
+    "model": "AHT20",
+    "package": "SMD",
+    "footprint": "ce1b46763d3a47c894c55e77e09047e2",
+    "symbol": "7a8d0ad1520c403ca1b4478e45db2d6b",
+    "pinNames": {
+      "1": "NC",
+      "2": "VDD",
+      "3": "SCL",
+      "4": "SDA",
+      "5": "GND",
+      "6": "NC"
+    }
+  },
+  "C504893": {
+    "name": "VEML7700-TR",
+    "model": "VEML7700-TR",
+    "package": "SMD-4P",
+    "footprint": "657b05e133534559b78113f8beccdacb",
+    "symbol": "a1ebacadfc674622a0fe7c0893ab3a30",
+    "pinNames": {
+      "1": "SCL",
+      "2": "VDD",
+      "3": "GND",
+      "4": "SDA"
+    }
+  },
+  "C21190": {
+    "name": "0603WAF1001T5E",
+    "model": "0603WAF1001T5E",
+    "package": "0603",
+    "footprint": "50b4943912284dab97752312e589e9e2",
+    "symbol": "25bf754adc304483add0d0d9357319e3",
+    "pinNames": {
+      "1": "1",
+      "2": "2"
+    }
+  },
+  "C2286": {
+    "name": "KT-0603R",
+    "model": "KT-0603R",
+    "package": "0603",
+    "footprint": "2b6174e0f2f64c5da0cc3871989f25ee",
+    "symbol": "bcddfae8744546fc94f42ec3b23dc337",
+    "pinNames": {
+      "1": "A",
+      "2": "K"
+    }
+  }
+}
