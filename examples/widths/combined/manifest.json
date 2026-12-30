@@ -1,0 +1,163 @@
+{
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      50.0,
+      32.0
+    ],
+    "modules": [
+      "AHT20",
+      "VEML7700",
+      "LED"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200,
+    "routing": {
+      "copper_um": 17.5,
+      "ambient_c": 25.0,
+      "rise_c": 10.0,
+      "drop_mv": 1.1,
+      "margin_pct": 25.0,
+      "currents_ma": {
+        "U1": 15.0
+      },
+      "net_drop_mv": {}
+    }
+  },
+  "wish": "5 V 供电，做一块 50×32 mm 温湿度和光照采集板，带状态灯。",
+  "model": {
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "weights": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b13368",
+    "mode": "local"
+  },
+  "decision": {
+    "action": "create",
+    "add": [
+      "AHT20",
+      "VEML7700",
+      "LED"
+    ]
+  },
+  "changes": [
+    "加入 AHT20，I²C1 地址 0x38",
+    "加入 VEML7700，I²C1 地址 0x10",
+    "使用 PA4 驱动状态灯",
+    "配置 3.3 V 稳压、I²C 上拉、串口、SWD 和四个安装孔。"
+  ],
+  "source_id": null,
+  "schema": "wishboard/2",
+  "editor": "4.1.123.e61f456f",
+  "project": "project/WishBoard-AHT20-VEML7700-LED/wishboard-aht20-veml7700-led.eprj3",
+  "checks": {
+    "schematic": {
+      "parts": 18,
+      "pins": 66,
+      "issues": 0
+    },
+    "pcb": {
+      "parts": 18,
+      "pads": 66,
+      "mounts": 4
+    },
+    "rules": {
+      "drc": "passed",
+      "violations": 0,
+      "ratlines": 0
+    },
+    "routing": {
+      "length_mm": 220.08,
+      "segments": 77,
+      "short_segments": 0,
+      "acute": [],
+      "off_axis": 0,
+      "bottom_tracks": 0,
+      "via_nets": {
+        "GND": 7
+      },
+      "vias": 7
+    },
+    "trace": {
+      "nets": 12,
+      "input_ma": 30.4872606383,
+      "output_ma": 30.4835106383,
+      "copper_um": 17.5,
+      "worst_net": "VCC3V3",
+      "drop_mv": 1.0982898811,
+      "target_mv": 1.1,
+      "widths_mil": [
+        8,
+        12,
+        13,
+        14,
+        16,
+        20,
+        22
+      ],
+      "readback": true,
+      "issues": 0
+    },
+    "manufacture": {
+      "bom_parts": 18,
+      "bom_codes": 12,
+      "positions": 18,
+      "ipc_pins": 66,
+      "layers": [
+        "GTL",
+        "GBL",
+        "GTO",
+        "GBO",
+        "GTS",
+        "GBS",
+        "GTP",
+        "GKO"
+      ],
+      "drills": {
+        "NPTH_Through": 4,
+        "PTH_Through": 16,
+        "PTH_Through_Via": 7
+      }
+    },
+    "legend": {
+      "footprint": "LED-SMD_4P-L6.8-W2.4_VEML7700-TR",
+      "removed_regions": 8,
+      "unchanged_layers": 11
+    },
+    "format": {
+      "error": 0,
+      "warning": 0,
+      "info": 3
+    }
+  },
+  "files": {
+    "evidence/devices.json": "d1baceee004864f1ca61ace0469cd3808ffa15a74eda2cd4fb8b5336233e120a",
+    "evidence/drc.json": "e3224ce0c8a524f448fb8489855c27dc883d44b698adce3322e590b219fea475",
+    "evidence/format.json": "3b406e9830cc9c034c0e93a940eff80b0d9dc0640db598bafc48e956e8321a21",
+    "evidence/legend-before.json": "e7a1f40547a7abce4814b021d0290333464f440de9770611310549a626ea6b29",
+    "evidence/model.json": "f8f1b5e6acd039c328e8292dea0495faf11c29a347fa66aa5f4d2fe2ecb602c1",
+    "exports/Board.json": "23e5d7995b47c126024f2f4942669506a69050837ac354c41bb8347516dcfe5d",
+    "exports/BOM.tsv": "662d8d3f17194b5312c2ddabb9a9a79dfc3b9fe6cee2269dd0f5fbb447bb5fc7",
+    "exports/Gerber.zip": "8d07e50f6f61f65074365a9cf1cd8c2eaf3aa9f567dfc9ea1e8dfa3ae2a81abc",
+    "exports/Netlist.json": "a76533b7c2553c76768cbf4152c7f49872bada075e2c96cc8e4a8ddaec336751",
+    "exports/PCB.png": "9bac245338cf381b30f163e8c4da24e331bef9e1cdbad8dbef9c3190786802ae",
+    "exports/PickPlace.tsv": "cadcd338e28a6f2ffe1de0e3a5a907f164c2680782318bfa57274585fe4f44df",
+    "exports/Schematic.png": "49a92d294be635f27e471fbc0ffb2f7b6e9e6f66a0f25e52b7650f55777b5c86",
+    "exports/Schematic.svg": "df5fdfffb6040f539b4ebcf1037f6b7c83dfafa49af32494dc45fc3cddba477d",
+    "exports/Test.ipc": "6b5e760c21f95f9a303f8500861344e67fdb009a4cef64ef328b0a478824a78b",
+    "exports/TraceWidths.json": "e3b6ee27a9ae86f5be2b7f2c9940fe520ead64217db80fa26fa9877abb7bc245",
+    "exports/TraceWidths.md": "0336ad31f2972a45a3ec4049acf908d752d06e1cec1adf1d668db62b5cc7980d",
+    "project/WishBoard-AHT20-VEML7700-LED/panel/panel1.epan2": "20776decfb4cc768db80785bd49de7608c0e0b86cbd60aa45f99e9e024c6aa45",
+    "project/WishBoard-AHT20-VEML7700-LED/pcb/pcb1.epcb2": "a952294fbdadcc9c4022ead54953ea41b94035bca6e4c7eb041c8f7238681bb9",
+    "project/WishBoard-AHT20-VEML7700-LED/sch/Schematic1/p1.esch2": "63609d1b0427b3d942510a8a80c49c93ad9fe9c36118d3c0685b481c46ab9d17",
+    "project/WishBoard-AHT20-VEML7700-LED/sch/Schematic1/schematic1.ecfg": "5ec4672bc76841eb6dca3d7ddcceb5d481634c8245686c7c991ce415e4cf13a6",
+    "project/WishBoard-AHT20-VEML7700-LED/wishboard-aht20-veml7700-led.eprj3": "1bb818bea6e73d5142c9f2054ff72d03a606ba7469d95baacb51266c1c3bf635",
+    "report.json": "d21d3c69cd444090cbfd3040f9e1839a3a831d79403391fec921a56e0bb88be1"
+  },
+  "fingerprint": "42d7a3e965232f265e81ef6c36567294c932122d68877fe6ab619c25f8d2d5ad"
+}

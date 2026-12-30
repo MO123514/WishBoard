@@ -1,0 +1,96 @@
+{
+  "sch/Schematic1/p1.esch2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"7845a746503c515a\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "7845a746503c515a",
+        "docIndex": 28,
+        "docUuid": "d4adb1bd4ee9cd8d",
+        "docType": "SCH_PAGE",
+        "recordIndex": 1017,
+        "fileLine": 1018,
+        "offset": 335894,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "pcb/pcb1.epcb2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.board=\"997662b8e29a87dc\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "board",
+        "value": "997662b8e29a87dc",
+        "docIndex": 25,
+        "docUuid": "6a4209ad67ee2783",
+        "docType": "PCB",
+        "recordIndex": 961,
+        "fileLine": 962,
+        "offset": 270313,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  },
+  "panel/panel1.epan2": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 0,
+      "byCode": {}
+    },
+    "problems": []
+  },
+  "sch/Schematic1/schematic1.ecfg": {
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.board=\"997662b8e29a87dc\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "board",
+        "value": "997662b8e29a87dc",
+        "docIndex": 0,
+        "docUuid": "7845a746503c515a",
+        "docType": "SCH",
+        "recordIndex": 1,
+        "fileLine": 2,
+        "offset": 181,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  }
+}

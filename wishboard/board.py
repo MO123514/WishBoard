@@ -83,5 +83,10 @@ def circuit(spec):
     sheet_angles = {"C1": 270, "C2": 270, "C3": 270, "C4": 270, "C5": 180, "D1": 180}
     records = [dict(p.record(), rotation=rotations.get(p.ref, 0),
                     sheet_angle=sheet_angles.get(p.ref, 0)) for p in parts]
-    return {"width": width, "height": height, "holes": holes, "hole_diameter": mil(3.2),
-            "parts": records, "notes": [list(n) for n in notes], "frames": [list(f) for f in frames]}
+    design = {"width": width, "height": height, "holes": holes, "hole_diameter": mil(3.2),
+              "parts": records, "notes": [list(n) for n in notes], "frames": [list(f) for f in frames]}
+    if "routing" in spec:
+        design["routing"] = spec["routing"]
+    if "width_locks" in spec:
+        design["width_locks"] = spec["width_locks"]
+    return design

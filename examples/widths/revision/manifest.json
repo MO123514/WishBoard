@@ -1,0 +1,195 @@
+{
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      50.0,
+      32.0
+    ],
+    "modules": [
+      "AHT20",
+      "VEML7700"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200,
+    "routing": {
+      "copper_um": 35.0,
+      "ambient_c": 25.0,
+      "rise_c": 10.0,
+      "drop_mv": 0.5,
+      "margin_pct": 25.0,
+      "currents_ma": {},
+      "net_drop_mv": {}
+    },
+    "width_locks": {
+      "VIN_5V": 20,
+      "output": 18,
+      "mcu": 12,
+      "bias": 12,
+      "bus": 12,
+      "pull": 12,
+      "aht": 12,
+      "input_g": 16,
+      "reg_g": 16,
+      "mcu_g": 12,
+      "reset_g": 14,
+      "aht_g": 14,
+      "I2C_SCL": 8,
+      "I2C_SDA": 8,
+      "SWCLK": 8,
+      "SWDIO": 8,
+      "UART_TX": 8,
+      "UART_RX": 8,
+      "NRST": 8
+    }
+  },
+  "wish": "保留原版增加光照。",
+  "model": {
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "weights": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b13368",
+    "mode": "local"
+  },
+  "decision": {
+    "action": "extend",
+    "add": [
+      "VEML7700"
+    ]
+  },
+  "changes": [
+    "加入 VEML7700，I²C1 地址 0x10",
+    "锁定原有元件、走线、过孔、安装孔、接口和板框，保存到新目录。"
+  ],
+  "source_id": "81e090dff4a568ea2d66cead19d56f19cb25eb8ea5c3d181cdaf23ed85bd8031",
+  "schema": "wishboard/2",
+  "editor": "4.1.123.e61f456f",
+  "project": "project/WishBoard-AHT20-VEML7700/wishboard-aht20-veml7700.eprj3",
+  "checks": {
+    "schematic": {
+      "parts": 16,
+      "pins": 62,
+      "issues": 0
+    },
+    "pcb": {
+      "parts": 16,
+      "pads": 62,
+      "mounts": 4
+    },
+    "rules": {
+      "drc": "passed",
+      "violations": 0,
+      "ratlines": 0
+    },
+    "routing": {
+      "length_mm": 212.6,
+      "segments": 72,
+      "short_segments": 0,
+      "acute": [],
+      "off_axis": 0,
+      "bottom_tracks": 0,
+      "via_nets": {
+        "GND": 6
+      },
+      "vias": 6
+    },
+    "trace": {
+      "nets": 10,
+      "input_ma": 19.9872606383,
+      "output_ma": 19.9835106383,
+      "copper_um": 35.0,
+      "worst_net": "VCC3V3",
+      "drop_mv": 0.4534217477,
+      "target_mv": 0.5,
+      "widths_mil": [
+        8,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "readback": true,
+      "issues": 0
+    },
+    "manufacture": {
+      "bom_parts": 16,
+      "bom_codes": 10,
+      "positions": 16,
+      "ipc_pins": 62,
+      "layers": [
+        "GTL",
+        "GBL",
+        "GTO",
+        "GBO",
+        "GTS",
+        "GBS",
+        "GTP",
+        "GKO"
+      ],
+      "drills": {
+        "NPTH_Through": 4,
+        "PTH_Through": 15,
+        "PTH_Through_Via": 6
+      }
+    },
+    "legend": {
+      "footprint": "LED-SMD_4P-L6.8-W2.4_VEML7700-TR",
+      "removed_regions": 8,
+      "unchanged_layers": 11
+    },
+    "format": {
+      "error": 0,
+      "warning": 0,
+      "info": 3
+    },
+    "revision": {
+      "preserved": {
+        "components": 14,
+        "holes": 4,
+        "outlines": 1,
+        "vias": 5,
+        "silk": 13,
+        "pours": 2,
+        "lines": 63
+      },
+      "resegmented": 1,
+      "added_refs": [
+        "C7",
+        "U4"
+      ],
+      "added_vias": 1,
+      "extra_mm": 25.51
+    }
+  },
+  "files": {
+    "evidence/before.json": "a9250669451d0aa65e394d1b0a6111ed1eab7aafe8baf6c120ecf05d30da512e",
+    "evidence/devices.json": "179690933d87dac94f01e29351343f2382b3c91fe60091177506b4fbe6e8d062",
+    "evidence/drc.json": "1ae61b24eef194c1cd205ca3ad19796ea5b5e5f840168357e4fe1e4c027632b3",
+    "evidence/format.json": "0d0794b4ae4cc6e10cd607453fea018b67d25b89138e7b4867002a03267ea6f8",
+    "evidence/legend-before.json": "d503ab20180be332623fae6440002705d87e3dfc7c13f63bb03048eeaa59eb42",
+    "evidence/model.json": "8810290179cc00cc0b668d208f0c62bb57c7e6252ef0c13ea3688d9523ceddc9",
+    "exports/Board.json": "fa3478fa79874467cc46e546102b9dd862dc52fbfbc9ddb5cc7cece0b2cdfacc",
+    "exports/BOM.tsv": "25895c7a73693fde6e00ba6605d4b33fe3b0e2af469d7c244f4f5c00f4525d4b",
+    "exports/Gerber.zip": "31ea6a09a13c9a3faf3f580eddf67b9a4206e5f3d52a83be2b90d4560288d714",
+    "exports/Netlist.json": "b09b1f7eb7ae528dc5a798e6906792926a9dc694dd9fd790ace0f3ce85a7bca9",
+    "exports/PCB.png": "b6a502a6a7151bdeb73f05d35a4a386548ca1c10be988bd15e8f7759407be1e5",
+    "exports/PickPlace.tsv": "3365e14e8f95bd5a6eaebdf311458582de9b9d6039bca1fb6455ac0d09d348e0",
+    "exports/Schematic.png": "5711d40a9e4ebc591611c8e3e15bb79e7b99c403cb4a49ee014ba4a526ad16b5",
+    "exports/Schematic.svg": "472016b8ed8b1b31af9fd703fb407fc7f0a598a8e3616826bbb6e3e2d35d6c6d",
+    "exports/Test.ipc": "65669bb23c1a6969800d38ca3b3343451115e2640fa953fc6c6833b1ac076bfb",
+    "exports/TraceWidths.json": "a8b5bb0594eca26440cc471dbcb989a5e0aa0ed37b727a1dd83bb5ff5ef57466",
+    "exports/TraceWidths.md": "950ba2dbf2b889585978c5db990ad499ff8ac85861348b257be48fae1b72cedd",
+    "project/WishBoard-AHT20-VEML7700/panel/panel1.epan2": "743a2aeedf72128b166fde0cc1991cc93b63f3df9cffc6e8839e15169c825322",
+    "project/WishBoard-AHT20-VEML7700/pcb/pcb1.epcb2": "94eabd6f25dff57f02f5ddafb26e54264bc295c5d776dc4c661a71dfabbfcecd",
+    "project/WishBoard-AHT20-VEML7700/sch/Schematic1/p1.esch2": "7ce04ad4b16cf70ea14c3d87170a89c13fe28d862f81f455f3391571f65ebc43",
+    "project/WishBoard-AHT20-VEML7700/sch/Schematic1/schematic1.ecfg": "394ae96254c28ba62e2911108e8cdb7ebfa3a325f8e211dc638602562dae0430",
+    "project/WishBoard-AHT20-VEML7700/wishboard-aht20-veml7700.eprj3": "0a6e32c55009dab6e6b486604f5e5c509f40405b7e65289a8aca0218c12240c3",
+    "report.json": "10ebe3c28bfa031e9a168f7b372bce2e99a3e29531c4dc027203b2060bd9360f"
+  },
+  "fingerprint": "d54137ea59c563a8c5c95d283f3ace51a9de006f719b7a5ec64ad749f54c771e"
+}

@@ -9,6 +9,7 @@ from .checks import check_board, check_drc, check_sheet, require
 from .legend import compare_plots, plot_signatures
 from .planner import validate_spec, signature
 from .project import read, filemap, index_of, check_links
+from . import trace_report
 
 FILES = {
     "schematic": "exports/Schematic.png", "svg": "exports/Schematic.svg",
@@ -30,6 +31,8 @@ def run_checks(root, spec, source_id=None):
               "rules": check_drc(read(root / FILES["drc"])), "routing": check_copper(board)}
     require(result["schematic"]["pins"] == result["pcb"]["pads"], "符号和封装引脚总数不符")
     check_routes(board, design)
+    if (root/trace_report.FILES["widths"]).exists():
+        result["trace"] = trace_report.verify(root, design, board)
     try:
         result["manufacture"] = check_exports(root / "exports", design, board)
         legend = root/"evidence/legend-before.json"
@@ -51,9 +54,15 @@ def run_checks(root, spec, source_id=None):
         validate_spec(before["spec"])
         check_board(circuit(before["spec"]), before)
         check_copper(before)
+        if "routing" in spec or "routing" in before["spec"]:
+            from .widths import analyze
+            baseline = analyze(circuit(before["spec"]), before, readback=True)
+            require(spec.get("width_locks") == baseline["widths_mil"], "改版锁定宽度与原板回读不符。")
         require(before["spec"]["size_mm"] == spec["size_mm"], "原始板框发生变化")
         result["revision"] = compare(before, board)
         require(result["revision"]["added_refs"], "改版缺少新增元件")
+    else:
+        require("width_locks" not in spec, "新建工程不能指定原板锁定线宽。")
     return result
 
 
@@ -69,11 +78,17 @@ def verify_output(source):
             size += path.stat().st_size
             require(size <= 256 * 1024**2, "结果目录超过 256 MB，请核对所选目录。")
     manifest = read(root / "manifest.json")
-    require(manifest.get("schema") == "wishboard/1" and manifest.get("fingerprint") == signature(manifest),
+    require(manifest.get("schema") in ("wishboard/1", "wishboard/2") and manifest.get("fingerprint") == signature(manifest),
             "工程清单无效或有变化，请使用完整的原始输出。")
     inventory = filemap(root)
     inventory.pop("manifest.json")
-    require(set(FILES.values()).issubset(inventory), "缺少检查所需的输出文件")
+    files = FILES.copy()
+    if manifest["schema"] == "wishboard/2":
+        files.update(trace_report.FILES)
+    else:
+        require("routing" not in manifest["spec"] and "width_locks" not in manifest["spec"]
+                and not set(trace_report.FILES.values()).intersection(inventory), "旧版工程不能携带新版线宽约束。")
+    require(set(files.values()).issubset(inventory), "缺少检查所需的输出文件")
     modified = sorted(k for k in set(inventory).union(manifest["files"]) if inventory.get(k) != manifest["files"].get(k))
     require(not modified, f"输出文件已变动，请使用未经修改的副本。变化项 {modified[:4]}")
     indices = list((root / "project").rglob("*.eprj3"))
@@ -92,5 +107,5 @@ def verify_output(source):
             "复核数据与初次生成报告不符")
     require(all(evidence[k] == manifest[k] for k in ("wish","model","decision")), "解析记录与清单不符")
     return dict(ok=True, output=str(root), project=str(project), checks=checks,
-                files={k:str(root / path) for k,path in FILES.items()},
+                files={k:str(root / path) for k,path in files.items()},
                 message="文件完整性、设计规格、回读网络、布线和制造数据复核通过。")

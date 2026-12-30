@@ -1,0 +1,148 @@
+{
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      50.0,
+      32.0
+    ],
+    "modules": [
+      "AHT20"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200,
+    "routing": {
+      "copper_um": 35.0,
+      "ambient_c": 25.0,
+      "rise_c": 10.0,
+      "drop_mv": 0.45,
+      "margin_pct": 25.0,
+      "currents_ma": {},
+      "net_drop_mv": {}
+    }
+  },
+  "wish": "5V 供电，50×32 mm 的 STM32 温湿度采集板，铜厚 35 µm，允许温升 10 ℃，压降 0.45 mV。",
+  "model": {
+    "provider": "Qwen",
+    "name": "Qwen2.5-1.5B-Instruct-GGUF",
+    "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "weights": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b13368",
+    "mode": "local"
+  },
+  "decision": {
+    "action": "create",
+    "add": [
+      "AHT20"
+    ]
+  },
+  "changes": [
+    "加入 AHT20，I²C1 地址 0x38",
+    "配置 3.3 V 稳压、I²C 上拉、串口、SWD 和四个安装孔。"
+  ],
+  "source_id": null,
+  "schema": "wishboard/2",
+  "editor": "4.1.123.e61f456f",
+  "project": "project/WishBoard-AHT20/wishboard-aht20.eprj3",
+  "checks": {
+    "schematic": {
+      "parts": 14,
+      "pins": 56,
+      "issues": 0
+    },
+    "pcb": {
+      "parts": 14,
+      "pads": 56,
+      "mounts": 4
+    },
+    "rules": {
+      "drc": "passed",
+      "violations": 0,
+      "ratlines": 0
+    },
+    "routing": {
+      "length_mm": 187.09,
+      "segments": 63,
+      "short_segments": 0,
+      "acute": [],
+      "off_axis": 0,
+      "bottom_tracks": 0,
+      "via_nets": {
+        "GND": 5
+      },
+      "vias": 5
+    },
+    "trace": {
+      "nets": 10,
+      "input_ma": 19.8622606383,
+      "output_ma": 19.8585106383,
+      "copper_um": 35.0,
+      "worst_net": "VCC3V3",
+      "drop_mv": 0.4456890592,
+      "target_mv": 0.45,
+      "widths_mil": [
+        8,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "readback": true,
+      "issues": 0
+    },
+    "manufacture": {
+      "bom_parts": 14,
+      "bom_codes": 9,
+      "positions": 14,
+      "ipc_pins": 56,
+      "layers": [
+        "GTL",
+        "GBL",
+        "GTO",
+        "GBO",
+        "GTS",
+        "GBS",
+        "GTP",
+        "GKO"
+      ],
+      "drills": {
+        "NPTH_Through": 4,
+        "PTH_Through": 14,
+        "PTH_Through_Via": 5
+      }
+    },
+    "format": {
+      "error": 0,
+      "warning": 0,
+      "info": 3
+    }
+  },
+  "files": {
+    "evidence/devices.json": "02d4f3f7a0c28060a79a55eaf2afb1426c10610a457b6a340cc5cb3048a4644f",
+    "evidence/drc.json": "39e114584581b74999676fd992e473b42d6ff751a6edf10ebb588693c0db7cb1",
+    "evidence/format.json": "738854c81e27d17817ab8a92dc1e5a8631ffc7652e671d25c9b72b7fd9f65f04",
+    "evidence/model.json": "a5927cadd058af94fc50441262e82e70d83317ab1fce5d274a5cfc37bae07602",
+    "exports/Board.json": "a9250669451d0aa65e394d1b0a6111ed1eab7aafe8baf6c120ecf05d30da512e",
+    "exports/BOM.tsv": "ce554a9786e7cbdaab7bd9afe6cebbd740bd80d84355589390e595a2d4b62f5c",
+    "exports/Gerber.zip": "93fff1e7443ad1d7fa2c776f88f91c38730bd9d9043607ea46847b7b0e86c8d5",
+    "exports/Netlist.json": "9a827ecafe95049c607043a9c5a089ac9a7a1fe8992aa263c0229de40641d0d5",
+    "exports/PCB.png": "2a0938e78d60bd12f2370a4690284050e6bbba3599e25b70ff02599e8518db62",
+    "exports/PickPlace.tsv": "609cdff8ed2b7e6ad38bc9465f34db6b4e17c15cb5965372cbcef96634e00a95",
+    "exports/Schematic.png": "66d09bd967773a6cd51e3e6cdf2f0d9d701e4f7b96ca0b5d48ef29225d69690d",
+    "exports/Schematic.svg": "11e0cb2f273f832579b7ff686d16b50bef47e8dd838322a875667dd689814320",
+    "exports/Test.ipc": "0748748f5eeb550017c29ff46d6c096365a4f19ddb4d20245ea4bf7aa711f665",
+    "exports/TraceWidths.json": "b7142d1144b517290896e52ec922c42de99bc4f17ae6b968f7f732741a18005e",
+    "exports/TraceWidths.md": "bb71f60c646142796bdc366a425eae8fe970e55710f6fd3e6594de029d26173e",
+    "project/WishBoard-AHT20/panel/panel1.epan2": "743a2aeedf72128b166fde0cc1991cc93b63f3df9cffc6e8839e15169c825322",
+    "project/WishBoard-AHT20/pcb/pcb1.epcb2": "b2cdccf2cb5d0fdd56f37ced6cc97aa49ff6fa522e170d12bcdcbf07a87ff77b",
+    "project/WishBoard-AHT20/sch/Schematic1/p1.esch2": "a0875e036da1b7229dd600ab528765b554c83332d6c7e47410cfe8bcceb58210",
+    "project/WishBoard-AHT20/sch/Schematic1/schematic1.ecfg": "394ae96254c28ba62e2911108e8cdb7ebfa3a325f8e211dc638602562dae0430",
+    "project/WishBoard-AHT20/wishboard-aht20.eprj3": "4e2381f9c2a3c67b00ca293605248d0992a56deba933e75ccc9dde147e624fe6",
+    "report.json": "a9e6d32ff3bc83e310124f2754ff4c904c93d83a97f7bbb3897ac8357305485d"
+  },
+  "fingerprint": "3995310bc096f75e982e37204d14b82854cc7a1af221823da874d3560e8ef72a"
+}

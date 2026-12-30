@@ -45,9 +45,41 @@ def _source(source):
     return str(root), read(path)["spec"], digest(path)
 
 
-def plan(wish, source=None, *, provider="auto", decision=None, model=None):
+def plan(wish, source=None, *, provider="auto", decision=None, model=None, routing=None):
     """Create a reviewable preview. This never opens or writes to an EDA project."""
-    return planner.make_plan(wish, *_source(source), provider, decision, model)
+    # Persist even the defaults for new API/CLI outputs, so they can be replayed
+    # if a later release changes a recommended budget.
+    return planner.make_plan(wish, *_source(source), provider, decision, model,
+                             {} if routing is None else routing)
+
+
+def trace_report(source):
+    """Recalculate against a verified readback. Also works for 1.0 archives."""
+    from .board import circuit
+    from .widths import analyze
+    root, spec, _ = _source(source)
+    result = analyze(circuit(spec), read(Path(root)/"exports/Board.json"), readback=True)
+    require(not result["issues"], " ".join(result["issues"]))
+    return result
+
+
+def recalculate(preview, routing):
+    """Keep a reviewed model decision and recalculate its physics without model calls."""
+    require(preview.get("fingerprint") == planner.signature(preview) and preview.get("trace"),
+            "没有可复算的方案，请重新生成方案。")
+    root, previous, source_id = _source(preview["source"])
+    require(source_id == preview["source_id"], "源工程在预览后发生变化，请重新检查。")
+    from .board import circuit
+    from .electrical import settings
+    before = preview["trace"]["config"]
+    if isinstance(routing, dict) and set(routing) != set(before):
+        routing = settings(routing, circuit(preview["spec"]), inherit=before)
+    updated = planner.make_plan(preview["wish"], root, previous, source_id, "host",
+                                preview["decision"], preview["model"], routing)
+    for key in ("model", "evidence"):
+        updated[key] = preview[key]
+    updated["fingerprint"] = planner.signature(updated)
+    return updated
 
 
 def build(preview, output, *, progress=None):
@@ -58,8 +90,9 @@ def build(preview, output, *, progress=None):
     root, previous, source_id = _source(preview["source"])
     require(source_id == preview["source_id"], "源工程在预览后发生变化，请重新检查。")
     checked = planner.make_plan(preview["wish"], root, previous, source_id,
-                                "host", preview["decision"], preview["model"])
+                                "host", preview["decision"], preview["model"], preview["spec"].get("routing"))
     require(checked["status"] == "ready" and checked["spec"] == preview["spec"], "规格复算不一致，请重新预览。")
+    require(checked["trace"] == preview.get("trace"), "线宽方案已变化，请重新预览后确认。")
     target = Path(output).expanduser().resolve()
     require(not root or not target.is_relative_to(root), "不能把新版输出写到原工程内。")
     require(not target.exists() or (target.is_dir() and not any(target.iterdir())), "请选择新目录或空目录。")

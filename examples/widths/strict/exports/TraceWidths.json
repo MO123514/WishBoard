@@ -1,0 +1,1208 @@
+{
+  "schema": "wishboard/trace-1",
+  "stage": "readback",
+  "config": {
+    "copper_um": 35.0,
+    "ambient_c": 25.0,
+    "rise_c": 10.0,
+    "drop_mv": 0.45,
+    "margin_pct": 25.0,
+    "currents_ma": {},
+    "net_drop_mv": {}
+  },
+  "loads": [
+    {
+      "ref": "U1",
+      "part": "STM32G030F6P6TR",
+      "rail": "VCC3V3",
+      "nominal_ma": 10,
+      "design_ma": 12.5,
+      "default_ma": 10,
+      "kind": "设计预留",
+      "source": "STM32G030x6 表 25，第 44 页。64 MHz、Flash、85 °C、外设关闭时最大 8.3 mA。按 10 mA 预留内核和外设，外部驱动另计。",
+      "url": "https://www.st.com/resource/en/datasheet/stm32g030f6.pdf#page=44"
+    },
+    {
+      "ref": "U2",
+      "part": "XC6206P332MR-G",
+      "rail": "VIN_5V",
+      "nominal_ma": 0.003,
+      "design_ma": 0.00375,
+      "default_ma": 0.003,
+      "kind": "手册上限",
+      "source": "XC6206 第 4–5 页。IDD 最大 3 µA，仅计稳压器自身消耗。3.3 V 档 E-4 为 200 mA，条件为输出不低于实测值的 90%。",
+      "url": "https://product.torexsemi.com/system/files/series/xc6206.pdf#page=4"
+    },
+    {
+      "ref": "U3",
+      "part": "AHT20",
+      "rail": "VCC3V3",
+      "nominal_ma": 2,
+      "design_ma": 2.5,
+      "default_ma": 2,
+      "kind": "设计预留",
+      "source": "AHT20 第 3 页表 3。3.3 V 测量典型 980 µA，未给测量最大值。预留 2 mA，峰值待实测。",
+      "url": "https://www.aosong.com/userfiles/files/media/Data%20Sheet%20AHT20.pdf#page=3"
+    },
+    {
+      "ref": "J2",
+      "part": "SWD",
+      "rail": "VCC3V3",
+      "nominal_ma": 0.1,
+      "design_ma": 0.125,
+      "default_ma": 0.1,
+      "kind": "设计预留",
+      "source": "只给调试器检测 3.3 V 参考电压，预留 0.1 mA。禁止作为外设电源或反向供电。",
+      "url": ""
+    },
+    {
+      "ref": "R1",
+      "part": "4.7k",
+      "rail": "VCC3V3",
+      "nominal_ma": 0.7234042553,
+      "design_ma": 0.9042553191,
+      "default_ma": 0.7234042553,
+      "kind": "电路计算",
+      "source": "I2C_SCL 持续拉低。按 3.3 V × 1.02 ÷ (4.7 kΩ × 0.99) 估算，电阻容差假设 1%。",
+      "url": ""
+    },
+    {
+      "ref": "R2",
+      "part": "4.7k",
+      "rail": "VCC3V3",
+      "nominal_ma": 0.7234042553,
+      "design_ma": 0.9042553191,
+      "default_ma": 0.7234042553,
+      "kind": "电路计算",
+      "source": "I2C_SDA 持续拉低。按 3.3 V × 1.02 ÷ (4.7 kΩ × 0.99) 估算，电阻容差假设 1%。",
+      "url": ""
+    },
+    {
+      "ref": "R3",
+      "part": "10k",
+      "rail": "VCC3V3",
+      "nominal_ma": 0.34,
+      "design_ma": 0.425,
+      "default_ma": 0.34,
+      "kind": "电路计算",
+      "source": "NRST 持续拉低。按 3.3 V × 1.02 ÷ (10 kΩ × 0.99) 估算，电阻容差假设 1%。",
+      "url": ""
+    },
+    {
+      "ref": "UART_TX",
+      "part": "U1 外部驱动",
+      "rail": "VCC3V3",
+      "nominal_ma": 1.0,
+      "design_ma": 1.25,
+      "default_ma": 1.0,
+      "kind": "设计预留",
+      "source": "UART_TX 按每路 1 mA 预留直流负载，接收端应为高阻。",
+      "url": ""
+    },
+    {
+      "ref": "SWDIO",
+      "part": "U1 外部驱动",
+      "rail": "VCC3V3",
+      "nominal_ma": 1.0,
+      "design_ma": 1.25,
+      "default_ma": 1.0,
+      "kind": "设计预留",
+      "source": "SWDIO 按每路 1 mA 预留直流负载，接收端应为高阻。",
+      "url": ""
+    }
+  ],
+  "input_ma": 19.8622606383,
+  "output_ma": 19.8585106383,
+  "limit_ma": 200,
+  "rho_nohm_m": 18.2495985,
+  "widths_mil": {
+    "VIN_5V": 20,
+    "output": 18,
+    "mcu": 12,
+    "bias": 12,
+    "bus": 12,
+    "pull": 12,
+    "aht": 12,
+    "input_g": 16,
+    "reg_g": 16,
+    "mcu_g": 12,
+    "reset_g": 14,
+    "aht_g": 14,
+    "I2C_SCL": 8,
+    "I2C_SDA": 8,
+    "SWCLK": 8,
+    "SWDIO": 8,
+    "UART_TX": 8,
+    "UART_RX": 8,
+    "NRST": 8
+  },
+  "nets": [
+    {
+      "net": "VIN_5V",
+      "current_ma": 19.8622606383,
+      "length_mm": 7.2388717139,
+      "drop_mv": 0.147577828,
+      "target_mv": 0.45,
+      "worst": "J1.1 → C1 → U2.3 输入",
+      "note": "线性稳压器输入按 3.3 V 全部负载加 U2 自耗估算，电容充电浪涌未计。",
+      "sections": [
+        {
+          "id": "VIN_5V",
+          "label": "J1.1 → C1 → U2.3 输入",
+          "current_ma": 19.8622606383,
+          "length_mm": 7.2388717139,
+          "thermal_mil": 0.053125138,
+          "drop_mil": 6.5590145785,
+          "floor_mil": 20,
+          "cap_mil": 32,
+          "width_mil": 20,
+          "width_mm": 0.508,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "J1.1 → C1 → U2.3 输入",
+          "drop_mv": 0.147577828,
+          "legs": [
+            {
+              "section": "VIN_5V",
+              "length_mm": 7.2388717139,
+              "current_ma": 19.8622606383,
+              "resistance_mohm": 7.4300620007,
+              "width_mil": 20,
+              "drop_mv": 0.147577828
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        20
+      ],
+      "issues": [],
+      "pins": [
+        "J1.1",
+        "U2.3",
+        "C1.1"
+      ],
+      "readback": [
+        {
+          "width_mil": 20,
+          "length_mm": 7.2388717139
+        }
+      ]
+    },
+    {
+      "net": "VCC3V3",
+      "current_ma": 19.8585106383,
+      "length_mm": 69.3618416394,
+      "drop_mv": 0.4456890592,
+      "target_mv": 0.45,
+      "worst": "J2.1",
+      "note": "按各分支同时工作汇总。共享线段只计一次，沿每个供电端点累加压降，取最大值。",
+      "sections": [
+        {
+          "id": "output",
+          "label": "U2.2 → C2 → C3 主干",
+          "current_ma": 19.8585106383,
+          "length_mm": 10.9998768363,
+          "thermal_mil": 0.0531113039,
+          "drop_mil": 17.6938177093,
+          "floor_mil": 16,
+          "cap_mil": 22,
+          "width_mil": 18,
+          "width_mm": 0.4572,
+          "reason": "压降",
+          "locked": false
+        },
+        {
+          "id": "mcu",
+          "label": "C3 → U1.4 与 C4 去耦",
+          "current_ma": 19.8585106383,
+          "length_mm": 4.9689363917,
+          "thermal_mil": 0.0531113039,
+          "drop_mil": 11.3982151753,
+          "floor_mil": 12,
+          "cap_mil": 14,
+          "width_mil": 12,
+          "width_mm": 0.3048,
+          "reason": "布线下限",
+          "locked": false
+        },
+        {
+          "id": "bias",
+          "label": "U1.4 → 分叉 → R3",
+          "current_ma": 4.8585106383,
+          "length_mm": 9.2774727835,
+          "thermal_mil": 0.0076175725,
+          "drop_mil": 10.1633610421,
+          "floor_mil": 12,
+          "cap_mil": 14,
+          "width_mil": 12,
+          "width_mm": 0.3048,
+          "reason": "布线下限",
+          "locked": false
+        },
+        {
+          "id": "bus",
+          "label": "传感器及 J2.1 电压参考",
+          "current_ma": 4.4335106383,
+          "length_mm": 40.3817556278,
+          "thermal_mil": 0.0067140034,
+          "drop_mil": 11.4575707766,
+          "floor_mil": 12,
+          "cap_mil": 16,
+          "width_mil": 12,
+          "width_mm": 0.3048,
+          "reason": "布线下限",
+          "locked": false
+        },
+        {
+          "id": "pull",
+          "label": "R1 / R2 上拉支路",
+          "current_ma": 0.9042553191,
+          "length_mm": 2.7432,
+          "thermal_mil": 0.0007492513,
+          "drop_mil": 0.5925094228,
+          "floor_mil": 12,
+          "cap_mil": 16,
+          "width_mil": 12,
+          "width_mm": 0.3048,
+          "reason": "布线下限",
+          "locked": false
+        },
+        {
+          "id": "aht",
+          "label": "U3.2 供电支路",
+          "current_ma": 2.5,
+          "length_mm": 0.9906,
+          "thermal_mil": 0.0030464809,
+          "drop_mil": 5.1385207168,
+          "floor_mil": 12,
+          "cap_mil": 16,
+          "width_mil": 12,
+          "width_mm": 0.3048,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "U1.4",
+          "drop_mv": 0.330775,
+          "legs": [
+            {
+              "section": "output",
+              "length_mm": 10.9998768363,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 12.544890377,
+              "width_mil": 18,
+              "drop_mv": 0.249122839
+            },
+            {
+              "section": "mcu",
+              "length_mm": 2.4035363917,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 4.1116961126,
+              "width_mil": 12,
+              "drop_mv": 0.081652161
+            }
+          ]
+        },
+        {
+          "to": "C4.1 旁路上界",
+          "drop_mv": 0.3362737782,
+          "legs": [
+            {
+              "section": "output",
+              "length_mm": 10.9998768363,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 12.544890377,
+              "width_mil": 18,
+              "drop_mv": 0.249122839
+            },
+            {
+              "section": "mcu",
+              "length_mm": 2.5654,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 4.388593925,
+              "width_mil": 12,
+              "drop_mv": 0.0871509391
+            }
+          ]
+        },
+        {
+          "to": "R3.1",
+          "drop_mv": 0.3592886944,
+          "legs": [
+            {
+              "section": "output",
+              "length_mm": 10.9998768363,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 12.544890377,
+              "width_mil": 18,
+              "drop_mv": 0.249122839
+            },
+            {
+              "section": "mcu",
+              "length_mm": 2.4035363917,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 4.1116961126,
+              "width_mil": 12,
+              "drop_mv": 0.081652161
+            },
+            {
+              "section": "bias",
+              "length_mm": 2.8702,
+              "current_ma": 4.8585106383,
+              "resistance_mohm": 4.910011025,
+              "width_mil": 12,
+              "drop_mv": 0.0238553408
+            },
+            {
+              "section": "bias",
+              "length_mm": 6.4072727835,
+              "current_ma": 0.425,
+              "resistance_mohm": 10.9608320003,
+              "width_mil": 12,
+              "drop_mv": 0.0046583536
+            }
+          ]
+        },
+        {
+          "to": "R1.1",
+          "drop_mv": 0.4091507852,
+          "legs": [
+            {
+              "section": "output",
+              "length_mm": 10.9998768363,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 12.544890377,
+              "width_mil": 18,
+              "drop_mv": 0.249122839
+            },
+            {
+              "section": "mcu",
+              "length_mm": 2.4035363917,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 4.1116961126,
+              "width_mil": 12,
+              "drop_mv": 0.081652161
+            },
+            {
+              "section": "bias",
+              "length_mm": 2.8702,
+              "current_ma": 4.8585106383,
+              "resistance_mohm": 4.910011025,
+              "width_mil": 12,
+              "drop_mv": 0.0238553408
+            },
+            {
+              "section": "bus",
+              "length_mm": 6.9088,
+              "current_ma": 4.4335106383,
+              "resistance_mohm": 11.8187876,
+              "width_mil": 12,
+              "drop_mv": 0.0523987206
+            },
+            {
+              "section": "pull",
+              "length_mm": 1.3716,
+              "current_ma": 0.9042553191,
+              "resistance_mohm": 2.34637695,
+              "width_mil": 12,
+              "drop_mv": 0.0021217238
+            }
+          ]
+        },
+        {
+          "to": "R2.1",
+          "drop_mv": 0.4091507852,
+          "legs": [
+            {
+              "section": "output",
+              "length_mm": 10.9998768363,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 12.544890377,
+              "width_mil": 18,
+              "drop_mv": 0.249122839
+            },
+            {
+              "section": "mcu",
+              "length_mm": 2.4035363917,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 4.1116961126,
+              "width_mil": 12,
+              "drop_mv": 0.081652161
+            },
+            {
+              "section": "bias",
+              "length_mm": 2.8702,
+              "current_ma": 4.8585106383,
+              "resistance_mohm": 4.910011025,
+              "width_mil": 12,
+              "drop_mv": 0.0238553408
+            },
+            {
+              "section": "bus",
+              "length_mm": 6.9088,
+              "current_ma": 4.4335106383,
+              "resistance_mohm": 11.8187876,
+              "width_mil": 12,
+              "drop_mv": 0.0523987206
+            },
+            {
+              "section": "pull",
+              "length_mm": 1.3716,
+              "current_ma": 0.9042553191,
+              "resistance_mohm": 2.34637695,
+              "width_mil": 12,
+              "drop_mv": 0.0021217238
+            }
+          ]
+        },
+        {
+          "to": "U3.2",
+          "drop_mv": 0.4443429726,
+          "legs": [
+            {
+              "section": "output",
+              "length_mm": 10.9998768363,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 12.544890377,
+              "width_mil": 18,
+              "drop_mv": 0.249122839
+            },
+            {
+              "section": "mcu",
+              "length_mm": 2.4035363917,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 4.1116961126,
+              "width_mil": 12,
+              "drop_mv": 0.081652161
+            },
+            {
+              "section": "bias",
+              "length_mm": 2.8702,
+              "current_ma": 4.8585106383,
+              "resistance_mohm": 4.910011025,
+              "width_mil": 12,
+              "drop_mv": 0.0238553408
+            },
+            {
+              "section": "bus",
+              "length_mm": 6.9088,
+              "current_ma": 4.4335106383,
+              "resistance_mohm": 11.8187876,
+              "width_mil": 12,
+              "drop_mv": 0.0523987206
+            },
+            {
+              "section": "bus",
+              "length_mm": 7.366,
+              "current_ma": 2.625,
+              "resistance_mohm": 12.60091325,
+              "width_mil": 12,
+              "drop_mv": 0.0330773973
+            },
+            {
+              "section": "aht",
+              "length_mm": 0.9906,
+              "current_ma": 2.5,
+              "resistance_mohm": 1.694605575,
+              "width_mil": 12,
+              "drop_mv": 0.0042365139
+            }
+          ]
+        },
+        {
+          "to": "J2.1",
+          "drop_mv": 0.4456890592,
+          "legs": [
+            {
+              "section": "output",
+              "length_mm": 10.9998768363,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 12.544890377,
+              "width_mil": 18,
+              "drop_mv": 0.249122839
+            },
+            {
+              "section": "mcu",
+              "length_mm": 2.4035363917,
+              "current_ma": 19.8585106383,
+              "resistance_mohm": 4.1116961126,
+              "width_mil": 12,
+              "drop_mv": 0.081652161
+            },
+            {
+              "section": "bias",
+              "length_mm": 2.8702,
+              "current_ma": 4.8585106383,
+              "resistance_mohm": 4.910011025,
+              "width_mil": 12,
+              "drop_mv": 0.0238553408
+            },
+            {
+              "section": "bus",
+              "length_mm": 6.9088,
+              "current_ma": 4.4335106383,
+              "resistance_mohm": 11.8187876,
+              "width_mil": 12,
+              "drop_mv": 0.0523987206
+            },
+            {
+              "section": "bus",
+              "length_mm": 7.366,
+              "current_ma": 2.625,
+              "resistance_mohm": 12.60091325,
+              "width_mil": 12,
+              "drop_mv": 0.0330773973
+            },
+            {
+              "section": "bus",
+              "length_mm": 9.2800256121,
+              "current_ma": 0.125,
+              "resistance_mohm": 15.8752101135,
+              "width_mil": 12,
+              "drop_mv": 0.0019844013
+            },
+            {
+              "section": "bus",
+              "length_mm": 16.8269300157,
+              "current_ma": 0.125,
+              "resistance_mohm": 28.7855939983,
+              "width_mil": 12,
+              "drop_mv": 0.0035981992
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        12,
+        18
+      ],
+      "issues": [],
+      "pins": [
+        "J2.1",
+        "U1.4",
+        "U2.2",
+        "C2.1",
+        "C3.1",
+        "C4.1",
+        "R1.1",
+        "R2.1",
+        "R3.1",
+        "U3.2",
+        "C6.1"
+      ],
+      "readback": [
+        {
+          "width_mil": 12,
+          "length_mm": 58.361964803
+        },
+        {
+          "width_mil": 18,
+          "length_mm": 10.9998768363
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "current_ma": 22.3585106383,
+      "length_mm": 15.1600614691,
+      "drop_mv": 0.189651413,
+      "target_mv": 0.45,
+      "worst": "U1.5 / C3 / C4 就近回地",
+      "note": "上下层覆地，底层留作回流。对每条显式接地线单独取全长上界，未建模地平面与过孔电阻。",
+      "sections": [
+        {
+          "id": "input_g",
+          "label": "C1 输入旁路回地",
+          "current_ma": 19.8622606383,
+          "length_mm": 1.27,
+          "thermal_mil": 0.053125138,
+          "drop_mil": 1.1507247046,
+          "floor_mil": 16,
+          "cap_mil": 22,
+          "width_mil": 16,
+          "width_mm": 0.4064,
+          "reason": "布线下限",
+          "locked": false
+        },
+        {
+          "id": "reg_g",
+          "label": "U2 / C2 就近回地",
+          "current_ma": 19.8622606383,
+          "length_mm": 3.0988,
+          "thermal_mil": 0.053125138,
+          "drop_mil": 2.8077682792,
+          "floor_mil": 16,
+          "cap_mil": 22,
+          "width_mil": 16,
+          "width_mm": 0.4064,
+          "reason": "布线下限",
+          "locked": false
+        },
+        {
+          "id": "mcu_g",
+          "label": "U1.5 / C3 / C4 就近回地",
+          "current_ma": 22.3585106383,
+          "length_mm": 4.9584153673,
+          "thermal_mil": 0.0625483994,
+          "drop_mil": 5.0573710125,
+          "floor_mil": 12,
+          "cap_mil": 14,
+          "width_mil": 12,
+          "width_mm": 0.3048,
+          "reason": "布线下限",
+          "locked": false
+        },
+        {
+          "id": "reset_g",
+          "label": "C5 复位回地",
+          "current_ma": 0.425,
+          "length_mm": 1.27,
+          "thermal_mil": 0.0002644531,
+          "drop_mil": 0.0246224742,
+          "floor_mil": 14,
+          "cap_mil": 18,
+          "width_mil": 14,
+          "width_mm": 0.3556,
+          "reason": "布线下限",
+          "locked": false
+        },
+        {
+          "id": "aht_g",
+          "label": "U3 / C6 就近回地",
+          "current_ma": 3.4042553191,
+          "length_mm": 4.5628461018,
+          "thermal_mil": 0.0046637935,
+          "drop_mil": 0.7085932078,
+          "floor_mil": 14,
+          "cap_mil": 16,
+          "width_mil": 14,
+          "width_mm": 0.3556,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "C1 输入旁路回地",
+          "drop_mv": 0.0323641323,
+          "legs": [
+            {
+              "section": "input_g",
+              "length_mm": 1.27,
+              "current_ma": 19.8622606383,
+              "resistance_mohm": 1.6294284375,
+              "width_mil": 16,
+              "drop_mv": 0.0323641323
+            }
+          ]
+        },
+        {
+          "to": "U2 / C2 就近回地",
+          "drop_mv": 0.0789684829,
+          "legs": [
+            {
+              "section": "reg_g",
+              "length_mm": 3.0988,
+              "current_ma": 19.8622606383,
+              "resistance_mohm": 3.9758053875,
+              "width_mil": 16,
+              "drop_mv": 0.0789684829
+            }
+          ]
+        },
+        {
+          "to": "U1.5 / C3 / C4 就近回地",
+          "drop_mv": 0.189651413,
+          "legs": [
+            {
+              "section": "mcu_g",
+              "length_mm": 4.9584153673,
+              "current_ma": 22.3585106383,
+              "resistance_mohm": 8.4822918681,
+              "width_mil": 12,
+              "drop_mv": 0.189651413
+            }
+          ]
+        },
+        {
+          "to": "C5 复位回地",
+          "drop_mv": 0.0007914367,
+          "legs": [
+            {
+              "section": "reset_g",
+              "length_mm": 1.27,
+              "current_ma": 0.425,
+              "resistance_mohm": 1.8622039286,
+              "width_mil": 14,
+              "drop_mv": 0.0007914367
+            }
+          ]
+        },
+        {
+          "to": "U3 / C6 就近回地",
+          "drop_mv": 0.0227762102,
+          "legs": [
+            {
+              "section": "aht_g",
+              "length_mm": 4.5628461018,
+              "current_ma": 3.4042553191,
+              "resistance_mohm": 6.6905117608,
+              "width_mil": 14,
+              "drop_mv": 0.0227762102
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        12,
+        14,
+        16
+      ],
+      "issues": [],
+      "pins": [
+        "J1.2",
+        "J2.5",
+        "U1.5",
+        "U2.1",
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "C4.2",
+        "C5.2",
+        "U3.5",
+        "C6.2"
+      ],
+      "readback": [
+        {
+          "width_mil": 12,
+          "length_mm": 4.9584153673
+        },
+        {
+          "width_mil": 14,
+          "length_mm": 5.8328461018
+        },
+        {
+          "width_mil": 16,
+          "length_mm": 4.3688
+        }
+      ]
+    },
+    {
+      "net": "I2C_SCL",
+      "current_ma": 0.9042553191,
+      "length_mm": 14.4706512242,
+      "drop_mv": 0.0335769091,
+      "target_mv": 0.45,
+      "worst": "I²C 时钟，R1 拉低电流",
+      "note": "100 kHz 开漏时钟。按 R1 持续拉低和全部铜线长度取压降上界。",
+      "sections": [
+        {
+          "id": "I2C_SCL",
+          "label": "I²C 时钟，R1 拉低电流",
+          "current_ma": 0.9042553191,
+          "length_mm": 14.4706512242,
+          "thermal_mil": 0.0007492513,
+          "drop_mil": 0.5969228278,
+          "floor_mil": 8,
+          "cap_mil": 12,
+          "width_mil": 8,
+          "width_mm": 0.2032,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "I²C 时钟，R1 拉低电流",
+          "drop_mv": 0.0335769091,
+          "legs": [
+            {
+              "section": "I2C_SCL",
+              "length_mm": 14.4706512242,
+              "current_ma": 0.9042553191,
+              "resistance_mohm": 37.132111203,
+              "width_mil": 8,
+              "drop_mv": 0.0335769091
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        8
+      ],
+      "issues": [],
+      "pins": [
+        "U1.20",
+        "R1.2",
+        "U3.3"
+      ],
+      "readback": [
+        {
+          "width_mil": 8,
+          "length_mm": 14.4706512242
+        }
+      ]
+    },
+    {
+      "net": "I2C_SDA",
+      "current_ma": 0.9042553191,
+      "length_mm": 14.4706512242,
+      "drop_mv": 0.0335769091,
+      "target_mv": 0.45,
+      "worst": "I²C 数据，R2 拉低电流",
+      "note": "100 kHz 开漏数据。按 R2 持续拉低和全部铜线长度取压降上界。",
+      "sections": [
+        {
+          "id": "I2C_SDA",
+          "label": "I²C 数据，R2 拉低电流",
+          "current_ma": 0.9042553191,
+          "length_mm": 14.4706512242,
+          "thermal_mil": 0.0007492513,
+          "drop_mil": 0.5969228278,
+          "floor_mil": 8,
+          "cap_mil": 12,
+          "width_mil": 8,
+          "width_mm": 0.2032,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "I²C 数据，R2 拉低电流",
+          "drop_mv": 0.0335769091,
+          "legs": [
+            {
+              "section": "I2C_SDA",
+              "length_mm": 14.4706512242,
+              "current_ma": 0.9042553191,
+              "resistance_mohm": 37.132111203,
+              "width_mil": 8,
+              "drop_mv": 0.0335769091
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        8
+      ],
+      "issues": [],
+      "pins": [
+        "U1.1",
+        "R2.2",
+        "U3.4"
+      ],
+      "readback": [
+        {
+          "width_mil": 8,
+          "length_mm": 14.4706512242
+        }
+      ]
+    },
+    {
+      "net": "SWCLK",
+      "current_ma": 1.25,
+      "length_mm": 10.3338122,
+      "drop_mv": 0.0331460777,
+      "target_mv": 0.45,
+      "worst": "SWD 时钟输入，外部驱动",
+      "note": "按每路 1 mA 直流预留及电流余量计算，未评价信号边沿和阻抗。",
+      "sections": [
+        {
+          "id": "SWCLK",
+          "label": "SWD 时钟输入，外部驱动",
+          "current_ma": 1.25,
+          "length_mm": 10.3338122,
+          "thermal_mil": 0.0011710749,
+          "drop_mil": 0.5892636034,
+          "floor_mil": 8,
+          "cap_mil": 12,
+          "width_mil": 8,
+          "width_mm": 0.2032,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "SWD 时钟输入，外部驱动",
+          "drop_mv": 0.0331460777,
+          "legs": [
+            {
+              "section": "SWCLK",
+              "length_mm": 10.3338122,
+              "current_ma": 1.25,
+              "resistance_mohm": 26.5168621519,
+              "width_mil": 8,
+              "drop_mv": 0.0331460777
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        8
+      ],
+      "issues": [],
+      "pins": [
+        "J2.2",
+        "U1.19"
+      ],
+      "readback": [
+        {
+          "width_mil": 8,
+          "length_mm": 10.3338122
+        }
+      ]
+    },
+    {
+      "net": "SWDIO",
+      "current_ma": 1.25,
+      "length_mm": 11.1123680118,
+      "drop_mv": 0.0356433237,
+      "target_mv": 0.45,
+      "worst": "SWD 双向数据，预留驱动电流",
+      "note": "按每路 1 mA 直流预留及电流余量计算，未评价信号边沿和阻抗。",
+      "sections": [
+        {
+          "id": "SWDIO",
+          "label": "SWD 双向数据，预留驱动电流",
+          "current_ma": 1.25,
+          "length_mm": 11.1123680118,
+          "thermal_mil": 0.0011710749,
+          "drop_mil": 0.6336590882,
+          "floor_mil": 8,
+          "cap_mil": 12,
+          "width_mil": 8,
+          "width_mm": 0.2032,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "SWD 双向数据，预留驱动电流",
+          "drop_mv": 0.0356433237,
+          "legs": [
+            {
+              "section": "SWDIO",
+              "length_mm": 11.1123680118,
+              "current_ma": 1.25,
+              "resistance_mohm": 28.5146589708,
+              "width_mil": 8,
+              "drop_mv": 0.0356433237
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        8
+      ],
+      "issues": [],
+      "pins": [
+        "J2.3",
+        "U1.18"
+      ],
+      "readback": [
+        {
+          "width_mil": 8,
+          "length_mm": 11.1123680118
+        }
+      ]
+    },
+    {
+      "net": "UART_TX",
+      "current_ma": 1.25,
+      "length_mm": 10.6534307345,
+      "drop_mv": 0.0341712657,
+      "target_mv": 0.45,
+      "worst": "串口发送，预留驱动电流",
+      "note": "按每路 1 mA 直流预留及电流余量计算，未评价信号边沿和阻抗。",
+      "sections": [
+        {
+          "id": "UART_TX",
+          "label": "串口发送，预留驱动电流",
+          "current_ma": 1.25,
+          "length_mm": 10.6534307345,
+          "thermal_mil": 0.0011710749,
+          "drop_mil": 0.6074891687,
+          "floor_mil": 8,
+          "cap_mil": 12,
+          "width_mil": 8,
+          "width_mm": 0.2032,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "串口发送，预留驱动电流",
+          "drop_mv": 0.0341712657,
+          "legs": [
+            {
+              "section": "UART_TX",
+              "length_mm": 10.6534307345,
+              "current_ma": 1.25,
+              "resistance_mohm": 27.3370125918,
+              "width_mil": 8,
+              "drop_mv": 0.0341712657
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        8
+      ],
+      "issues": [],
+      "pins": [
+        "J1.3",
+        "U1.9"
+      ],
+      "readback": [
+        {
+          "width_mil": 8,
+          "length_mm": 10.6534307345
+        }
+      ]
+    },
+    {
+      "net": "UART_RX",
+      "current_ma": 1.25,
+      "length_mm": 10.8112461018,
+      "drop_mv": 0.0346774643,
+      "target_mv": 0.45,
+      "worst": "串口接收，外部驱动",
+      "note": "按每路 1 mA 直流预留及电流余量计算，未评价信号边沿和阻抗。",
+      "sections": [
+        {
+          "id": "UART_RX",
+          "label": "串口接收，外部驱动",
+          "current_ma": 1.25,
+          "length_mm": 10.8112461018,
+          "thermal_mil": 0.0011710749,
+          "drop_mil": 0.6164882535,
+          "floor_mil": 8,
+          "cap_mil": 12,
+          "width_mil": 8,
+          "width_mm": 0.2032,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "串口接收，外部驱动",
+          "drop_mv": 0.0346774643,
+          "legs": [
+            {
+              "section": "UART_RX",
+              "length_mm": 10.8112461018,
+              "current_ma": 1.25,
+              "resistance_mohm": 27.7419714064,
+              "width_mil": 8,
+              "drop_mv": 0.0346774643
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        8
+      ],
+      "issues": [],
+      "pins": [
+        "J1.4",
+        "U1.10"
+      ],
+      "readback": [
+        {
+          "width_mil": 8,
+          "length_mm": 10.8112461018
+        }
+      ]
+    },
+    {
+      "net": "NRST",
+      "current_ma": 0.425,
+      "length_mm": 23.4797966072,
+      "drop_mv": 0.0256061819,
+      "target_mv": 0.45,
+      "worst": "低有效复位，R3 拉低电流",
+      "note": "按 R3 持续拉低计算，未计 C5 的充放电瞬态。",
+      "sections": [
+        {
+          "id": "NRST",
+          "label": "低有效复位，R3 拉低电流",
+          "current_ma": 0.425,
+          "length_mm": 23.4797966072,
+          "thermal_mil": 0.0002644531,
+          "drop_mil": 0.4552210121,
+          "floor_mil": 8,
+          "cap_mil": 12,
+          "width_mil": 8,
+          "width_mm": 0.2032,
+          "reason": "布线下限",
+          "locked": false
+        }
+      ],
+      "paths": [
+        {
+          "to": "低有效复位，R3 拉低电流",
+          "drop_mv": 0.0256061819,
+          "legs": [
+            {
+              "section": "NRST",
+              "length_mm": 23.4797966072,
+              "current_ma": 0.425,
+              "resistance_mohm": 60.2498398401,
+              "width_mil": 8,
+              "drop_mv": 0.0256061819
+            }
+          ]
+        }
+      ],
+      "widths_mil": [
+        8
+      ],
+      "issues": [],
+      "pins": [
+        "J2.4",
+        "U1.6",
+        "R3.2",
+        "C5.1"
+      ],
+      "readback": [
+        {
+          "width_mil": 8,
+          "length_mm": 23.4797966072
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "notes": [
+    "这是外层铜线的直流估算。IPC-2221 经验式用于初筛，未做 IPC-2152 热验证、实测或阻抗仿真。",
+    "只计算显式走线。焊盘、过孔、地平面、接插件、启动浪涌、开关瞬态和稳压器热耗散需另行复核。",
+    "成品铜厚是设计输入，无法从走线回读确认。下单前请核对板厂叠层、蚀刻公差、最小线距及实物负载。",
+    "压降限值按每个网络分别约束，电源往返的总压降还需计入回流与其他串联网络。"
+  ],
+  "sources": [
+    [
+      "外层线温升经验式 · KiCad 计算器",
+      "https://docs.kicad.org/master/en/pcb_calculator/pcb_calculator.pdf#page=7"
+    ],
+    [
+      "铜电阻温度系数 · TI DN-71",
+      "https://www.ti.com/lit/an/slua236/slua236.pdf#page=1"
+    ],
+    [
+      "电流与温升验证范围 · IPC-2152",
+      "https://www.ipc.org/TOC/IPC-2152.pdf"
+    ]
+  ]
+}

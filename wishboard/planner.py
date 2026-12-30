@@ -9,6 +9,8 @@ import unicodedata
 from . import models
 from .board import SENSORS, MCU, circuit
 from .checks import require
+from .electrical import parse_requirements, settings
+from .widths import analyze
 from .local_intent import positive_clauses
 
 CHANNELS = {
@@ -103,6 +105,10 @@ def validate_spec(spec):
             "请选择至少一款传感器，各模块限一颗。")
     require(spec.get("i2c_hz") == 100000, "当前设计只支持 100 kHz 总线。")
     require(spec.get("logic_v") == 3.3 and spec.get("uart_baud") == 115200, "串口仅支持 3.3 V 逻辑、115200 波特。")
+    if "routing" in spec:
+        require(settings(spec["routing"], circuit(spec)) == spec["routing"], "线宽参数不完整。")
+    if "width_locks" in spec:
+        require("routing" in spec and isinstance(spec["width_locks"], dict), "旧线宽记录无效。")
 
 
 def review_choices(stated, chosen):
@@ -121,8 +127,9 @@ def review_choices(stated, chosen):
     return advice
 
 
-def make_plan(wish, source, current, source_id, provider, decision, model):
+def make_plan(wish, source, current, source_id, provider, decision, model, routing=None):
     text = _normalize(wish)
+    text, stated_routing = parse_requirements(text)
     old = (current or {}).get("modules", [])
     stated = known_modules(text, old)
     v, size, ambiguous = _numbers(text, current)
@@ -140,7 +147,11 @@ def make_plan(wish, source, current, source_id, provider, decision, model):
         info = {k: model[k] for k in ("provider","name","version")} | {"mode": "host"}
         evidence = {"raw":json.dumps(decision,ensure_ascii=False)}
     elif provider in ("api", "local"):
-        intent, info, evidence = models.infer(wish, current, model, local=(provider == "local"))
+        # A constraint such as 环境温度 25 °C is not a request for a temperature sensor.
+        module_wish = text if stated_routing else wish
+        intent, info, evidence = models.infer(module_wish, current, model, local=(provider == "local"))
+        if stated_routing:
+            evidence["module_wish"] = module_wish
     else:
         raise ValueError("未知解析模式。")
     if (not isinstance(intent,dict) or set(intent) != {"action","add"}
@@ -199,7 +210,24 @@ def make_plan(wish, source, current, source_id, provider, decision, model):
     if len(modules) != len(set(modules)):
         return done("blocked","同一模块不能重复安装。")
     validate_spec(spec)
-    count = len(circuit(spec)["parts"])
+    design = circuit(spec)
+    inherited = (current or {}).get("routing")
+    if stated_routing or routing is not None or inherited:
+        config = settings(stated_routing, design, inherit=inherited)
+        # A full form replaces previous overrides (including emptied maps).
+        replace = isinstance(routing, dict) and set(routing) == set(config)
+        spec["routing"] = settings(routing, design, inherit=None if replace else config)
+        if current:
+            # The new population may demand more current. Check the original
+            # widths as hard constraints rather than replacing locked tracks.
+            spec["width_locks"] = analyze(circuit(current))["widths_mil"]
+        design = circuit(spec)
+    out["trace"] = analyze(design)
+    if out["trace"]["issues"]:
+        out["issues"].extend(out["trace"]["issues"][1:])
+        return done("blocked", out["trace"]["issues"][0],
+                    "请复核电流、成品铜厚和压降预算。原线无法满足时，请按新规格新建工程。")
+    count = len(design["parts"])
     out["changes"] = [f"加入 {k}，I²C1 地址 0x{SENSORS[k]:02X}" if k in SENSORS else "使用 PA4 驱动状态灯" for k in new]
     if current:
         out["changes"].append("锁定原有元件、走线、过孔、安装孔、接口和板框，保存到新目录。")

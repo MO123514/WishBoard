@@ -16,6 +16,8 @@ from .legend import compare_plots, plot_signatures, simplify_staged_legend
 from .planner import signature
 from .project import dump, read, digest, filemap, index_of, publishable_copy, validate_format
 from .trunks import plan_copper
+from . import trace_report
+from .widths import analyze
 from .validation import run_checks, verify_output
 
 _lock = threading.Lock()
@@ -174,7 +176,11 @@ def _generate(preview, root, work, log):
         check_board(design, placed)
         stage("silk")
         log("按供电、总线和调试接口分区布线，底层保留给地平面")
-        tracks = plan_copper(placed, design, old)
+        sizing = analyze(design, placed)
+        require(sizing == preview["trace"], "实际布局与预览的线宽计算不一致，已停止布线。")
+        log(f"复算 {len(sizing['nets'])} 个网络，U2 输出设计电流 {sizing['output_ma']:.3f} mA，"
+            f"成品铜厚 {sizing['config']['copper_um']:g} µm")
+        tracks = plan_copper(placed, design, old, analysis=sizing)
         stage("copper", **tracks)
         stage("reopen")
         log("重新打开 PCB，执行原生 DRC 并查询全部飞线")
@@ -201,6 +207,9 @@ def _generate(preview, root, work, log):
     dump(evidence/"format.json", validate_format(final))
     if changed:
         _check_final_legend(final, root, design, board, version, log)
+    widths = trace_report.export(root, design, read(exp/"Board.json"))
+    log(f"实际铜线逐段复核通过，{widths['worst_net']} 最不利压降 {widths['drop_mv']:.4g} mV"
+        f"（限值 {widths['target_mv']:g} mV）")
     checks = run_checks(root, preview["spec"], preview["source_id"])
     if source:
         verify_output(source)
@@ -209,7 +218,7 @@ def _generate(preview, root, work, log):
               "status":"eda_verified", "hardware_tested":False}
     dump(root/"report.json",report)
     manifest = {k:preview[k] for k in ("spec","wish","model","decision","changes","source_id")}
-    manifest.update(schema="wishboard/1",editor=version,project=final.relative_to(root).as_posix(),
+    manifest.update(schema="wishboard/2",editor=version,project=final.relative_to(root).as_posix(),
                     checks=checks,files=filemap(root))
     manifest["fingerprint"] = signature(manifest)
     dump(root/"manifest.json",manifest)

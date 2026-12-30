@@ -1,0 +1,103 @@
+{
+  "editor": "4.1.123.e61f456f",
+  "spec": {
+    "mcu": "STM32G030F6P6TR",
+    "input_v": 5.0,
+    "layers": 2,
+    "size_mm": [
+      50.0,
+      32.0
+    ],
+    "modules": [
+      "AHT20"
+    ],
+    "i2c_hz": 100000,
+    "logic_v": 3.3,
+    "uart_baud": 115200,
+    "routing": {
+      "copper_um": 35.0,
+      "ambient_c": 25.0,
+      "rise_c": 10.0,
+      "drop_mv": 0.45,
+      "margin_pct": 25.0,
+      "currents_ma": {},
+      "net_drop_mv": {}
+    }
+  },
+  "checks": {
+    "schematic": {
+      "parts": 14,
+      "pins": 56,
+      "issues": 0
+    },
+    "pcb": {
+      "parts": 14,
+      "pads": 56,
+      "mounts": 4
+    },
+    "rules": {
+      "drc": "passed",
+      "violations": 0,
+      "ratlines": 0
+    },
+    "routing": {
+      "length_mm": 187.09,
+      "segments": 63,
+      "short_segments": 0,
+      "acute": [],
+      "off_axis": 0,
+      "bottom_tracks": 0,
+      "via_nets": {
+        "GND": 5
+      },
+      "vias": 5
+    },
+    "trace": {
+      "nets": 10,
+      "input_ma": 19.8622606383,
+      "output_ma": 19.8585106383,
+      "copper_um": 35.0,
+      "worst_net": "VCC3V3",
+      "drop_mv": 0.4456890592,
+      "target_mv": 0.45,
+      "widths_mil": [
+        8,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "readback": true,
+      "issues": 0
+    },
+    "manufacture": {
+      "bom_parts": 14,
+      "bom_codes": 9,
+      "positions": 14,
+      "ipc_pins": 56,
+      "layers": [
+        "GTL",
+        "GBL",
+        "GTO",
+        "GBO",
+        "GTS",
+        "GBS",
+        "GTP",
+        "GKO"
+      ],
+      "drills": {
+        "NPTH_Through": 4,
+        "PTH_Through": 14,
+        "PTH_Through_Via": 5
+      }
+    },
+    "format": {
+      "error": 0,
+      "warning": 0,
+      "info": 3
+    }
+  },
+  "status": "eda_verified",
+  "hardware_tested": false
+}

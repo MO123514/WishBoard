@@ -51,6 +51,45 @@ def _check_lead_layer(content, board):
     require(matched == set(pads), "状态灯引脚外形未对准焊盘")
 
 
+def check_plot_widths(content, board):
+    """Match each native top copper stroke, width and endpoints, to the readback."""
+    require("%FSLAX45Y45*%" in content and "%MOMM*%" in content, "顶层光绘坐标格式异常。")
+    # This is the explicit Track block written by the supported JLCEDA exporter.
+    blocks = re.findall(r"G04 Track Start\*(.*?)G04 Track End\*", content, re.S)
+    require(len(blocks) == 1, "缺少唯一的顶层走线光绘段。")
+    apertures = re.findall(r"%ADD(\d+)C,([\d.]+)\*%", content)
+    circles = {code: float(size) for code, size in apertures}
+    require(len(circles) == len(apertures), "光绘圆形光圈重复。")
+    width = previous = None
+    observed = Counter()
+    for cmd in blocks[0].split():
+        selected = re.fullmatch(r"G54D(\d+)\*", cmd)
+        if selected:
+            width = circles.get(selected[1])
+            require(width and math.isfinite(width), "顶层走线缺少圆形光圈。")
+            width = round(width*100000)
+            continue
+        stroke = re.fullmatch(r"G01X(-?\d+)Y(-?\d+)D0([12])\*", cmd)
+        require(stroke and width, "顶层光绘走线指令异常。")
+        point = (int(stroke[1]),int(stroke[2]))
+        if stroke[3] == "1":
+            require(previous is not None, "光绘缺少走线起点。")
+            observed[(width, *sorted((previous, point)))] += 1
+        previous = point
+    # Gerber uses 10^-5 mm coordinates. Allow one final decimal of rounding
+    # on translated board sizes; a width mismatch is never tolerated.
+    for line in board["lines"]:
+        ends = [tuple(round(x*2540) for x in line[end]) for end in ("a", "b")]
+        width = round(line["width"]*2540)
+        key = (width, *sorted(ends))
+        if not observed[key]:
+            key = next((k for k in observed if observed[k] and k[0] == width and
+                        all(abs(x-y) <= 1 for a,b in zip(k[1:], sorted(ends)) for x,y in zip(a,b))), None)
+        require(key and line["layer"] == 1, f"{line['net']} 顶层 Gerber 走线位置或线宽与回读不符。")
+        observed[key] -= 1
+    require(not any(observed.values()), "顶层光绘存在额外走线。")
+
+
 def check_exports(folder, design, board):
     expected = keyed(design["parts"], "ref")
     bom = {}
@@ -96,6 +135,8 @@ def check_exports(folder, design, board):
             require(len(paths) == 1, f"光绘层缺失或重复 {ext}")
             content = gerber.read(paths[0]).decode("utf-8","replace")
             require("M02*" in content and "%MOMM" in content, f"光绘层不完整 {ext}")
+            if ext == "GTL":
+                check_plot_widths(content, board)
             if ext == "GKO":
                 require("%FSLAX45Y45*%" in content, "板框光绘精度与格式不符")
                 contour = [(int(x)/1e5, int(y)/1e5) for x,y in re.findall(r"X(-?\d+)Y(-?\d+)D0[12]\*", content)]
