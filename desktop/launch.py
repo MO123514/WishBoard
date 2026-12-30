@@ -89,6 +89,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(app.configure(data))
             if route == "pause":
                 return self.send(app.pause(data["pause"]))
+            if route == "cancel-download":
+                return self.send(app.cancel_download(data["ticket"]))
             if route in ("file", "folder", "open"):
                 key = data["id"]
                 if not app.read(key)["built"]:

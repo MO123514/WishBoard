@@ -113,6 +113,21 @@ class Browser:
         assert "温湿度" not in self.js("document.querySelector('#wish').value")
         self.click("#settings")
         self.wait("document.querySelector('dialog').open")
+        self.click("#modelManager")
+        self.wait("!!document.querySelector('#setup-qwen')")
+        self.shot("models")
+        if model in ("qwen","liquid"):
+            assert self.js("!!state.local["+json.dumps(model)+"]"), "未检测到指定模型，只能校验已安装的模型"
+            self.click("#setup-"+model)
+            self.wait("!!document.querySelector('#setupOk')&&!processing", 80)
+            self.shot("models-checked")
+        elif self.js("!state.local.qwen"):
+            self.click("#setup-qwen")
+            self.wait("!!document.querySelector('#confirmSetup')")
+            self.shot("confirm-download")
+            self.click("#cancelSetup")
+            assert self.js("!state.job.active")
+        self.click("#modelBack")
         self.js("document.querySelector('#provider').value="+json.dumps(model))
         assert self.js("document.querySelector('#provider').value")==model
         self.click("#apply")

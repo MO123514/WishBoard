@@ -11,7 +11,9 @@
 
 ## Windows x64 本地运行
 
-在仓库根目录打开 PowerShell，使用 Python 3.11 或更新版本。安装前确认可用空间与上游许可。两个模型合计约 1.85 GB，解压运行时还会占用额外空间。
+Windows 桌面版可直接在「工作台设置 → 管理本机模型」中下载、停止与离线校验，无需另装 Python。模型 API 模式下先把选项切回本地规则。参见 [桌面操作](../desktop/README.md)。
+
+使用源码时，在仓库根目录打开 PowerShell，使用 Python 3.11 或更新版本。安装前确认可用空间与上游许可。两个模型合计约 1.85 GB，解压运行时还会占用额外空间。
 
 ```powershell
 python -X utf8 -m scripts.setup_models both

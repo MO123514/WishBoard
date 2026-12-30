@@ -6,6 +6,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 from http.client import HTTPConnection
 from pathlib import Path
 
@@ -47,6 +48,43 @@ class ContractFixture:
 
 
 class TestDesktop(unittest.TestCase):
+    def test_setup_requires_consent_and_a_known_model(self):
+        for data in ({"model":"qwen","mode":"download"}, {"model":"qwen","mode":"download","confirmed":"yes"},
+                     {"model":"../qwen","mode":"check"}, {"model":"liquid","mode":"install"}):
+            with self.assertRaises(ValueError):
+                self.app.start("setup",data)
+        self.assertFalse(self.app.job["active"])
+        self.assertFalse(self.app.job["paused"])
+        with self.assertRaises(ValueError):
+            self.app.cancel_download("old")
+
+    def test_check_has_no_network_or_project_write(self):
+        with patch("desktop.studio.setup") as configure, patch("desktop.studio.available",return_value=True):
+            job=self.run_job("setup",mode="check",model="qwen")
+            self.assertFalse(job["error"])
+            self.assertTrue(configure.call_args.kwargs["check"])
+            self.assertIn("qwen",self.app.state()["local"])
+            self.assertEqual(self.app.state()["projects"],[])
+
+    def test_download_can_only_cancel_matching_ticket(self):
+        began = threading.Event()
+        def download(key,check,report,stop):
+            self.assertFalse(check)
+            began.set()
+            self.assertTrue(stop.wait(4))
+            raise RuntimeError("已停止下载")
+        with patch("desktop.studio.setup",side_effect=download):
+            ticket=self.app.start("setup",dict(mode="download",model="qwen",confirmed=True))["ticket"]
+            self.assertTrue(began.wait(2))
+            with self.assertRaises(ValueError):
+                self.app.cancel_download("another")
+            self.app.cancel_download(ticket)
+            for _ in range(200):
+                if not self.app.job["active"]:
+                    break
+                time.sleep(.01)
+            self.assertEqual(self.app.job["error"],"已停止下载")
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

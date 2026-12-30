@@ -14,6 +14,7 @@ from pathlib import Path
 from wishboard.board import circuit
 from wishboard.trunks import plan_copper
 from wishboard.models import available, CATALOG
+from scripts.setup_models import setup
 from desktop.review import summary, additions
 from desktop.model_session import settings, plan_in_session
 
@@ -66,7 +67,7 @@ class Studio:
         self.endpoint = None
         self.local = {key: details[1] for key,details in CATALOG.items() if available(key)}
         self.mutex = threading.RLock()
-        self.job = {"active": False, "steps": [], "id": "", "error": ""}
+        self.job = {"active": False, "steps": [], "id": "", "error": "", "paused":False}
         self.env = {"ok": False, "message": "正在检查本机环境"}
 
     def backend(self):
@@ -118,6 +119,7 @@ class Studio:
                     "env": self.env, "job": {**self.job, "steps": self.job["steps"][:]},
                     "broken": broken, "path": str(self.root), "model":self.public_config(),
                     "local": self.local,
+                    "model_home":str(Path(os.environ.get("WISHBOARD_AI_HOME","D:/AI"))),
                     "examples": [n for n in ("base", "light") if self.examples
                                  and (self.examples / n / "manifest.json").is_file()]}
 
@@ -194,13 +196,22 @@ class Studio:
             self.job["steps"].append(str(message)[:1000])
 
     def start(self, action, data):
-        if action not in {"plan", "build", "verify", "example", "doctor", "import"}:
+        if action not in {"plan", "build", "verify", "example", "doctor", "import", "setup"}:
             raise ValueError("未知操作")
+        if action == "setup":
+            if data.get("model") not in CATALOG or data.get("mode") not in ("check","download"):
+                raise ValueError("请选择本机模型及操作。")
+            if data["mode"] == "download" and data.get("confirmed") is not True:
+                raise ValueError("请确认下载来源和保存位置。")
+            data = {"model":data["model"],"mode":data["mode"]}
         with self.mutex:
             if self.job["active"]:
                 raise ValueError("正在处理上一项任务，请稍后再试。")
             self.job = {"active": True, "action": action, "id": data.get("id", ""),
                         "steps": [], "error": "", "ticket": secrets.token_hex(8), "paused": False}
+            if action == "setup":
+                self.job.update(model=data["model"],mode=data["mode"])
+                self.stop_download = threading.Event()
             self.resume = threading.Event()
             self.resume.set()
             thread = threading.Thread(target=self.worker, args=(action, data), daemon=False)
@@ -215,6 +226,14 @@ class Studio:
             (self.resume.clear if pause else self.resume.set)()
         return {}
 
+    def cancel_download(self, ticket):
+        with self.mutex:
+            if (not self.job["active"] or self.job["action"]!="setup"
+                    or self.job.get("mode")!="download" or self.job["ticket"]!=ticket):
+                raise ValueError("没有对应的下载任务。")
+            self.stop_download.set()
+        return {}
+
     def progress(self, msg):
         self.log(msg)
         self.resume.wait()
@@ -223,6 +242,14 @@ class Studio:
         try:
             if action == "doctor":
                 self.doctor()
+            elif action == "setup":
+                key = data["model"]
+                setup(key,check=data["mode"]=="check",report=self.log,stop=self.stop_download)
+                if not available(key):
+                    raise ValueError("未找到已校验的模型文件。")
+                with self.mutex:
+                    self.local={k:v[1] for k,v in CATALOG.items() if available(k)}
+                self.log("本机模型和运行时校验通过")
             elif action == "plan":
                 self.plan(data)
             elif action in ("example", "import"):

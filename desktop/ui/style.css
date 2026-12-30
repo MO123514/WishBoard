@@ -40,3 +40,5 @@ dialog{color:var(--ink);background:var(--bg);padding:0;width:min(475px,92vw);bor
 .dimsize input{margin-top:5px}
 .checkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:15px 0;font-size:13px}
 .checkgrid .card{margin:0}
+.upstream{color:var(--blue);text-underline-offset:3px}
+#modelProgress{font-size:13px;line-height:1.65;font-variant-numeric:tabular-nums}

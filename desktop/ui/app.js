@@ -152,11 +152,21 @@ async function follow(ticket){
     if(job.ticket!==ticket)throw new Error('任务已变动，请刷新工作台。');
     const sig=[job.active,job.paused,job.steps.length].join();
     if(!job.active)break;
-    if(previous!==sig){renderAssistant();previous=sig}
+    if(previous!==sig){
+      if(job.action==='setup')showModelProgress(job);
+      else renderAssistant();
+      previous=sig;
+    }
     await new Promise(resolve=>setTimeout(resolve,600));
   }
   const {id,error,action}=state.job;
   processing=false;status();projectList();
+  if(action==='setup'){
+    const open=$('modal').open&&$('modelProgress');
+    if(open)modelManager(state.job);
+    else notify(error||'本机模型校验完成，可在设置中选择。');
+    return;
+  }
   if(error)throw new Error(error);
   if(id)await select(id,action==='verify'?'results':undefined);
   else renderAssistant();
@@ -175,10 +185,12 @@ async function start(action,data={}){
   }
 }
 function settings(){
+  if(processing&&state.job.action==='setup')return showModelProgress(state.job,true);
   const s=state.env;
   modal('工作台设置',`<label for="provider">需求解析方式</label>
   <select id="provider">${Object.entries(state.local||{}).map(([k,v])=>`<option value="${h(k)}">本机 · ${h(v.replace('-GGUF',''))}</option>`).join('')}<option value="rules">本地规则 · 不调用模型</option><option value="api">模型 API · 本机或远程</option></select>
   <p>本机模型在电脑上运行，无需密钥。选择模型 API 后，需求和相关设计信息会发往已配置的服务。</p>
+  ${button('modelManager','管理本机模型')}
   <section id="modelbox">
     <p>${state.model?.model?'本次运行已配置 '+h(state.model.model):s.model_configured?'已检测到环境变量。留空会使用启动配置。':'填写兼容服务的基础地址和模型名称。'}</p>
     <label>服务地址<input id="url" autocomplete="off" placeholder="http://127.0.0.1:8080/v1" value="${h(state.model?.url)}"></label>
@@ -191,7 +203,11 @@ function settings(){
   <div class="card">${kv('嘉立创 EDA',s.version||'未就绪')}<p>${h(s.message)}<br>${h(s.eda)}</p>${button('redetect','重新检测')}</div>
   <p>工程保存位置<br>${h(state.path)}</p>${button('apply','应用设置','primary full')}`);
   $('provider').value=provider;
-  $('provider').onchange=()=>$('modelbox').hidden=$('provider').value!=='api';
+  $('provider').onchange=()=>{
+    $('modelbox').hidden=$('provider').value!=='api';
+    $('modelManager').hidden=!$('modelbox').hidden;
+  };
+  $('modelManager').onclick=()=>processing?notify('请等当前任务完成。'):modelManager();
   $('provider').onchange();
   if($('clearModel'))$('clearModel').onclick=async()=>{
     state.model=await api('model',{clear:true});provider='rules';status();settings();
@@ -208,6 +224,68 @@ function settings(){
     }catch(e){$('invalid').textContent=e.message}
   };
   $('redetect').onclick=()=>{$('modal').close();start('doctor')};
+}
+const modelList={
+  qwen:['Qwen2.5 · 1.5B','约 1.12 GB','Qwen/Qwen2.5-1.5B-Instruct-GGUF'],
+  liquid:['LiquidAI LFM2.5 · 1.2B','约 731 MB','LiquidAI/LFM2.5-1.2B-Instruct-GGUF']
+};
+function modelManager(job=null){
+  const message=job?.error?`<div role="alert" class="warn">${h(job.error)}</div>`:
+    job?`<p role="status" id="setupOk">${modelList[job.model][0]} 和运行时均已通过校验。</p>`:'';
+  modal('本机模型',`<p>CPU 运行，无需密钥。下载目录为 ${h(state.model_home)}，两款模型共用一份约 27 MB 的运行时。</p>
+    ${message}
+    ${Object.entries(modelList).map(([key,[name,size,repo]])=>{
+      const found=!!state.local[key];
+      return `<div class="card">${kv(name,found?'已检测到':size)}
+        <p>${found?'离线检查权重和运行时文件。':'按需从 Hugging Face 下载。'}
+        <a class="upstream" target="_blank" rel="noreferrer noopener" href="https://huggingface.co/${repo}">模型与许可 ↗</a></p>
+        <div class="row">${button('setup-'+key,found?'离线校验':'查看下载')}
+        ${found?button('choose-'+key,'使用模型','primary full'):''}</div></div>`;
+    }).join('')}
+    ${button('modelBack','返回设置')}`);
+  $('modelBack').onclick=settings;
+  for(const [key,[name,size,repo]] of Object.entries(modelList)){
+    if($('choose-'+key))$('choose-'+key).onclick=()=>{
+      provider=key;status();$('modal').close();notify('已切换到 '+name);
+    };
+    $('setup-'+key).onclick=()=>{
+      if(state.local[key])return runSetup(key,false);
+      modal('确认下载',`${kv(name,size)}
+        <p>获取 <a class="upstream" target="_blank" rel="noreferrer noopener" href="https://huggingface.co/${repo}">模型权重</a> 和
+        <a class="upstream" target="_blank" rel="noreferrer noopener" href="https://github.com/ggml-org/llama.cpp/releases/tag/b13368">llama.cpp b13368</a>。请先查看上游许可和磁盘空间。若首次安装，还需下载约 27 MB 的运行时并解压。</p>
+        <p>保存在 ${h(state.model_home)}。下载后校验 SHA-256，不覆盖已存在的正式文件。</p>
+        <div class="row">${button('cancelSetup','返回')}${button('confirmSetup','确认下载','primary full')}</div>`);
+      $('cancelSetup').onclick=()=>modelManager();
+      $('confirmSetup').onclick=()=>runSetup(key,true);
+    };
+  }
+}
+function showModelProgress(job,open=false){
+  if(open){
+    modal(job.mode==='check'?'离线校验':'下载本机模型',
+      `<p>${modelList[job.model][0]}</p><div class="card" id="modelProgress" aria-live="polite"></div>
+       <p>关闭此面板后任务会继续，可从工作台设置查看进度。</p>
+       ${job.mode==='download'?button('cancelDownload','停止下载'):''}`);
+    if($('cancelDownload'))$('cancelDownload').onclick=async e=>{
+      e.currentTarget.disabled=true;
+      await api('cancel-download',{ticket:job.ticket});
+      notify('将在当前数据块读完后停止。');
+    };
+  }
+  if($('modelProgress'))$('modelProgress').textContent=job.steps.at(-1)||'正在准备文件…';
+}
+async function runSetup(model,download){
+  if(processing)return;
+  processing=true;status();
+  const mode=download?'download':'check';
+  try{
+    const {ticket}=await api('setup',{model,mode,confirmed:download});
+    state.job={action:'setup',ticket,model,mode,steps:[],active:true};
+    showModelProgress(state.job,true);
+    await follow(ticket);
+  }catch(e){
+    processing=false;status();modelManager({model,error:e.message});
+  }
 }
 function guide(){
   modal('选择传感板参数',`<p>先勾选模块，自动填好需求后还能继续编辑。</p>
