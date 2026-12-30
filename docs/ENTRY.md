@@ -10,7 +10,8 @@
 | 模型厂商 1 | 阿里云通义千问（Qwen） |
 | 模型厂商 2 | Liquid AI |
 | 仓库 | [github.com/MO123514/WishBoard](https://github.com/MO123514/WishBoard) |
-| 演示 | [视频与简介](demo/README.md) |
+| 演示 | [普通话演示视频](https://raw.githubusercontent.com/MO123514/WishBoard/main/docs/demo/WishBoard.mp4) · [简介与字幕](demo/README.md) |
+| 软件 | [Windows x64 便携版](https://raw.githubusercontent.com/MO123514/WishBoard/main/downloads/WishBoard-Windows-x64.zip) · [校验值](../downloads/SHA256SUMS.txt) |
 | 目标与证据 | [验收表](GOALS.md) · [双厂商复现](../cases/README.md) |
 
 ## 项目目标简述
