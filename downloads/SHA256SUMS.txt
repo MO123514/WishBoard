@@ -1,2 +1,2 @@
-6bf588a0dec8200f99db7ddbda54275ceb469764ab5aab16fcec22558976269b  WishBoard-Windows-x64.zip
-3241113dd28d7ec0e4092d58680276f0ab54a2a1774c4b2f77df6cc3da651e61  WishBoard-1.0.0/WishBoard.exe
+b04cb4362c93587d89f306c1b0930b88d4096a4223af88d7163b57264f11ff8b  WishBoard-Windows-x64.zip
+fc6853ab2de3bcbd3e033a383693c67fdfc31b1b2fcb54ccdfb19344259a1e4c  WishBoard-1.1.0/WishBoard.exe
