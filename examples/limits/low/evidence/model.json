@@ -22,7 +22,7 @@
     ],
     "raw": "{\"category\":\"VEML7700+LED\"}",
     "model": "Qwen2.5-1.5B-Instruct-GGUF",
-    "elapsed_ms": 1812,
+    "elapsed_ms": 1500,
     "usage": {
       "completion_tokens": 13,
       "prompt_tokens": 166,

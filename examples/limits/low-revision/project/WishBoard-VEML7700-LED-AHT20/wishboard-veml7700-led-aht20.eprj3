@@ -2,8 +2,8 @@
   "name": "WishBoard-VEML7700-LED-AHT20",
   "owner_uuid": "00000000000000000000000000000000",
   "creator_uuid": "00000000000000000000000000000000",
-  "created_at": "2026-12-29 23:23:14",
-  "updated_at": "2026-12-29 23:23:14",
+  "created_at": "2026-12-30 10:48:19",
+  "updated_at": "2026-12-30 10:48:19",
   "modifier_uuid": "00000000000000000000000000000000",
   "content": "WishBoard / STM32 sensor node",
   "archive": false,
@@ -13,53 +13,53 @@
   "g_ticket": 1,
   "boards": [],
   "block_symbol_attrs_groups": {},
-  "default_sheet": "a1eb5f6daad2e728",
+  "default_sheet": "edc3f576cfd69b4c",
   "branch_uuid": "",
   "pcb_count": 0,
   "format": "folder",
   "profile": {
     "boards": {
-      "c3bb108c73d93a05": {
-        "uuid": "c3bb108c73d93a05",
+      "49a1f997899d342c": {
+        "uuid": "49a1f997899d342c",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "5015ba4cb485162b": {
-        "uuid": "5015ba4cb485162b",
+      "d866d1a853bccc4c": {
+        "uuid": "d866d1a853bccc4c",
         "name": "Schematic1",
-        "board": "c3bb108c73d93a05",
+        "board": "49a1f997899d342c",
         "source": "",
-        "version": "1798557920312",
-        "updateTime": 1798557920312
+        "version": "1798599084336",
+        "updateTime": 1798599084336
       }
     },
     "sheets": {
-      "bfe698d5f2329716": {
-        "uuid": "bfe698d5f2329716",
+      "b0b3841b77cd2531": {
+        "uuid": "b0b3841b77cd2531",
         "title": "P1",
-        "schematic_uuid": "5015ba4cb485162b",
+        "schematic_uuid": "d866d1a853bccc4c",
         "zIndex": 1,
         "source": "",
-        "version": "1798557920312",
-        "updateTime": 1798557920312
+        "version": "1798599084336",
+        "updateTime": 1798599084336
       }
     },
     "pcbs": {
-      "e9b232f5f288e88b": {
-        "uuid": "e9b232f5f288e88b",
+      "52f3525eeb94a217": {
+        "uuid": "52f3525eeb94a217",
         "title": "PCB1",
-        "board": "c3bb108c73d93a05",
+        "board": "49a1f997899d342c",
         "parent_uuid": "",
         "source": "",
-        "version": "1798557938939",
-        "updateTime": 1798557938939
+        "version": "1798599101150",
+        "updateTime": 1798599101150
       }
     },
     "panels": {
-      "68892e0867b08843": {
-        "uuid": "68892e0867b08843",
+      "1f2770a33cfa4d33": {
+        "uuid": "1f2770a33cfa4d33",
         "title": "Panel1",
         "zIndex": null
       }
@@ -72,7 +72,7 @@
     "simulations": {}
   },
   "config": {
-    "defaultSheet": "a1eb5f6daad2e728",
+    "defaultSheet": "edc3f576cfd69b4c",
     "settings": {
       "UNIVERSAL": {
         "dataType": "UNIVERSAL",

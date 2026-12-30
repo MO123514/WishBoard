@@ -22,7 +22,7 @@
     ],
     "raw": "{\"category\":\"AHT20+VEML7700+LED\"}",
     "model": "Qwen2.5-1.5B-Instruct-GGUF",
-    "elapsed_ms": 1969,
+    "elapsed_ms": 1594,
     "usage": {
       "completion_tokens": 18,
       "prompt_tokens": 168,

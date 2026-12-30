@@ -1,7 +1,7 @@
 {
   "components": [
     {
-      "id": "9d188ff73f07bfae",
+      "id": "e846094f6295031f",
       "ref": "C1",
       "code": "C19666",
       "uid": "gge5",
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "id": "c56870450bf0c31c",
+      "id": "af1fcc17d827ea25",
       "ref": "C2",
       "code": "C19666",
       "uid": "gge6",
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "id": "372c96d39040e815",
+      "id": "0fccc0a33916a445",
       "ref": "C3",
       "code": "C14663",
       "uid": "gge7",
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "id": "b6f56cb041d80d6e",
+      "id": "d52cedb43f99de26",
       "ref": "C4",
       "code": "C19666",
       "uid": "gge8",
@@ -221,7 +221,7 @@
       ]
     },
     {
-      "id": "d12502d488a04d31",
+      "id": "4ba0573950d2db44",
       "ref": "C5",
       "code": "C14663",
       "uid": "gge12",
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "id": "e46ae36cfad4071d",
+      "id": "ffac7c4deabc4f88",
       "ref": "C6",
       "code": "C14663",
       "uid": "gge14",
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "id": "d60d44aecafc2a55",
+      "id": "c440ffe0cf16d75b",
       "ref": "C7",
       "code": "C14663",
       "uid": "gge16",
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "id": "f821d565276bdba9",
+      "id": "f35c11e159461c90",
       "ref": "D1",
       "code": "C2286",
       "uid": "gge18",
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "id": "ee243e792af7ce1a",
+      "id": "fbcdb4bd29b59900",
       "ref": "J1",
       "code": "C124378",
       "uid": "gge1",
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "id": "ab4b38ca487b40e1",
+      "id": "502dfd563e2fc9de",
       "ref": "J2",
       "code": "C124379",
       "uid": "gge2",
@@ -614,7 +614,7 @@
       ]
     },
     {
-      "id": "0e009a085fa8307e",
+      "id": "c87e710193b503bf",
       "ref": "R1",
       "code": "C23162",
       "uid": "gge9",
@@ -669,7 +669,7 @@
       ]
     },
     {
-      "id": "d1e2dc387a4ac0d5",
+      "id": "4bca958bf3a0eb0b",
       "ref": "R2",
       "code": "C23162",
       "uid": "gge10",
@@ -724,7 +724,7 @@
       ]
     },
     {
-      "id": "89a1398473dd4953",
+      "id": "ec9424a86e30eeee",
       "ref": "R3",
       "code": "C25804",
       "uid": "gge11",
@@ -779,7 +779,7 @@
       ]
     },
     {
-      "id": "c3d71dae69ae4a1a",
+      "id": "b9b820664736805a",
       "ref": "R4",
       "code": "C21190",
       "uid": "gge17",
@@ -834,7 +834,7 @@
       ]
     },
     {
-      "id": "ac03c817a180d3ed",
+      "id": "05d49f5506cf195a",
       "ref": "U1",
       "code": "C529330",
       "uid": "gge3",
@@ -1121,7 +1121,7 @@
       ]
     },
     {
-      "id": "da91595c90204d83",
+      "id": "9d80a9f98982d514",
       "ref": "U2",
       "code": "C5446",
       "uid": "gge4",
@@ -1190,7 +1190,7 @@
       ]
     },
     {
-      "id": "3f70fbce857a48fa",
+      "id": "d58f0319da2b43b1",
       "ref": "U3",
       "code": "C2757850",
       "uid": "gge13",
@@ -1301,7 +1301,7 @@
       ]
     },
     {
-      "id": "2110e183610603fd",
+      "id": "89309b55b83dc4f2",
       "ref": "U4",
       "code": "C504893",
       "uid": "gge15",
@@ -1386,7 +1386,7 @@
   ],
   "holes": [
     {
-      "id": "c74123d51939b30f",
+      "id": "4b04470c29ea579f",
       "x": 130,
       "y": 130,
       "shape": [
@@ -1403,7 +1403,7 @@
       "locked": true
     },
     {
-      "id": "56ca895b8062403d",
+      "id": "4042e54ebd7d4baf",
       "x": 130,
       "y": 1641.7,
       "shape": [
@@ -1420,7 +1420,7 @@
       "locked": true
     },
     {
-      "id": "095edf24b7cb281c",
+      "id": "dd58f568497c5838",
       "x": 2429.1,
       "y": 130,
       "shape": [
@@ -1437,7 +1437,7 @@
       "locked": true
     },
     {
-      "id": "030282a7ba0da4a4",
+      "id": "9abf145835dfb8bf",
       "x": 2429.1,
       "y": 1641.7,
       "shape": [
@@ -1456,7 +1456,7 @@
   ],
   "outlines": [
     {
-      "id": "b9e995b8aa38d888",
+      "id": "2a631ffeadf015e0",
       "layer": 11,
       "path": [
         0,
@@ -1477,7 +1477,7 @@
   ],
   "lines": [
     {
-      "id": "5aa26d37c46c4fbd",
+      "id": "bc8b9331dd3f97e7",
       "net": "SWCLK",
       "layer": 1,
       "a": [
@@ -1492,7 +1492,7 @@
       "locked": false
     },
     {
-      "id": "7f2b816f62caf841",
+      "id": "1fbdae821b2d6a0d",
       "net": "SWDIO",
       "layer": 1,
       "a": [
@@ -1507,7 +1507,7 @@
       "locked": false
     },
     {
-      "id": "7858c15d6f567f59",
+      "id": "9dbd7ae24d65287e",
       "net": "SWDIO",
       "layer": 1,
       "a": [
@@ -1522,7 +1522,7 @@
       "locked": false
     },
     {
-      "id": "7ec08761e2b15ca0",
+      "id": "17affef4b2f737e0",
       "net": "SWDIO",
       "layer": 1,
       "a": [
@@ -1537,7 +1537,7 @@
       "locked": false
     },
     {
-      "id": "317fa084b4b173ce",
+      "id": "48b40a1399adead6",
       "net": "UART_TX",
       "layer": 1,
       "a": [
@@ -1552,7 +1552,7 @@
       "locked": false
     },
     {
-      "id": "5c2413384ee3d2e7",
+      "id": "6903ffca89ba8685",
       "net": "UART_TX",
       "layer": 1,
       "a": [
@@ -1567,7 +1567,7 @@
       "locked": false
     },
     {
-      "id": "87186d786d85f352",
+      "id": "92990dc99670660c",
       "net": "UART_TX",
       "layer": 1,
       "a": [
@@ -1582,7 +1582,7 @@
       "locked": false
     },
     {
-      "id": "d712f3be622fb4a1",
+      "id": "d29e62b983cee0f3",
       "net": "UART_RX",
       "layer": 1,
       "a": [
@@ -1597,7 +1597,7 @@
       "locked": false
     },
     {
-      "id": "781fe589fa928075",
+      "id": "73a4ce5df0f2adf2",
       "net": "UART_RX",
       "layer": 1,
       "a": [
@@ -1612,7 +1612,7 @@
       "locked": false
     },
     {
-      "id": "72a4564737cce608",
+      "id": "f0c0f8c38f3c7c41",
       "net": "UART_RX",
       "layer": 1,
       "a": [
@@ -1627,7 +1627,7 @@
       "locked": false
     },
     {
-      "id": "3f98d743c180d881",
+      "id": "522d5a6918508dff",
       "net": "NRST",
       "layer": 1,
       "a": [
@@ -1642,7 +1642,7 @@
       "locked": false
     },
     {
-      "id": "64b99125eed160ba",
+      "id": "790f8d40827c6679",
       "net": "NRST",
       "layer": 1,
       "a": [
@@ -1657,7 +1657,7 @@
       "locked": false
     },
     {
-      "id": "fdd2fc3bab1ec65a",
+      "id": "3cd012fede1cb5c5",
       "net": "NRST",
       "layer": 1,
       "a": [
@@ -1672,7 +1672,7 @@
       "locked": false
     },
     {
-      "id": "ce9d045b65c8fe83",
+      "id": "4ed0e1d86bc952df",
       "net": "NRST",
       "layer": 1,
       "a": [
@@ -1687,7 +1687,7 @@
       "locked": false
     },
     {
-      "id": "738e99be743b715c",
+      "id": "b0c82184fe4176a6",
       "net": "NRST",
       "layer": 1,
       "a": [
@@ -1702,7 +1702,7 @@
       "locked": false
     },
     {
-      "id": "6574453bdeca78d7",
+      "id": "2f659995985ab18e",
       "net": "NRST",
       "layer": 1,
       "a": [
@@ -1717,7 +1717,7 @@
       "locked": false
     },
     {
-      "id": "1636976c45fcdc49",
+      "id": "0e3f49cf6be2b632",
       "net": "NRST",
       "layer": 1,
       "a": [
@@ -1732,7 +1732,7 @@
       "locked": false
     },
     {
-      "id": "6c8d17704e0f8039",
+      "id": "1f5f5ec883b97552",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1747,7 +1747,7 @@
       "locked": false
     },
     {
-      "id": "f5603dbdb844500e",
+      "id": "ff7d7c3d599a7156",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1762,7 +1762,7 @@
       "locked": false
     },
     {
-      "id": "6c3fc975eb527144",
+      "id": "7302669d3609102f",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -1777,7 +1777,7 @@
       "locked": false
     },
     {
-      "id": "0cd912bc3fd721c7",
+      "id": "bd11db7b025677e3",
       "net": "I2C_SCL",
       "layer": 1,
       "a": [
@@ -1792,7 +1792,7 @@
       "locked": false
     },
     {
-      "id": "b3be2f18ee539274",
+      "id": "b9acd4a9fa3b1c2d",
       "net": "I2C_SCL",
       "layer": 1,
       "a": [
@@ -1807,7 +1807,7 @@
       "locked": false
     },
     {
-      "id": "a39a3797f3a37e73",
+      "id": "bc3aa3fc689ea288",
       "net": "I2C_SDA",
       "layer": 1,
       "a": [
@@ -1822,7 +1822,7 @@
       "locked": false
     },
     {
-      "id": "ae01f37877e1979e",
+      "id": "6363dbda4f444dec",
       "net": "I2C_SDA",
       "layer": 1,
       "a": [
@@ -1837,7 +1837,7 @@
       "locked": false
     },
     {
-      "id": "644ca03f7c04791c",
+      "id": "822823720ca54f29",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1852,7 +1852,7 @@
       "locked": false
     },
     {
-      "id": "6b0b1ecb6171dc19",
+      "id": "db1fe3b0f33f7d40",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1867,7 +1867,7 @@
       "locked": false
     },
     {
-      "id": "6bf65fbd89a2d5d0",
+      "id": "95afcc89b1076186",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1882,7 +1882,7 @@
       "locked": false
     },
     {
-      "id": "91816489a0d9fe56",
+      "id": "d2e919dd1a7851cc",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1897,7 +1897,7 @@
       "locked": false
     },
     {
-      "id": "469de6a6b82572cb",
+      "id": "4f8f3c123df52144",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1912,7 +1912,7 @@
       "locked": false
     },
     {
-      "id": "cb5793812b681fae",
+      "id": "b5163e0ca4c380e3",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1927,7 +1927,7 @@
       "locked": false
     },
     {
-      "id": "070f15530e6f66e5",
+      "id": "6d6188f88a17be6e",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1942,7 +1942,7 @@
       "locked": false
     },
     {
-      "id": "ef120572a3996e61",
+      "id": "a174b9c729b8c5c9",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1957,7 +1957,7 @@
       "locked": false
     },
     {
-      "id": "2f03dc85c7a2849c",
+      "id": "b1ad14de2214d602",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1972,7 +1972,7 @@
       "locked": false
     },
     {
-      "id": "f298f0e4a3a0916b",
+      "id": "fae18ddc4326113b",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -1987,7 +1987,7 @@
       "locked": false
     },
     {
-      "id": "ea4bdc127e62b4b4",
+      "id": "b847bfbc032b0349",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2002,7 +2002,7 @@
       "locked": false
     },
     {
-      "id": "60ec93810811de00",
+      "id": "0f94a4fed8ba606a",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2017,7 +2017,7 @@
       "locked": false
     },
     {
-      "id": "df101dcbb460068d",
+      "id": "64d1c9ebe9fe093e",
       "net": "VIN_5V",
       "layer": 1,
       "a": [
@@ -2032,7 +2032,7 @@
       "locked": false
     },
     {
-      "id": "4948f3e305ffa941",
+      "id": "3c825f8ef2bdc180",
       "net": "VIN_5V",
       "layer": 1,
       "a": [
@@ -2047,7 +2047,7 @@
       "locked": false
     },
     {
-      "id": "187af01939d855b2",
+      "id": "05a9552400adca00",
       "net": "VIN_5V",
       "layer": 1,
       "a": [
@@ -2062,7 +2062,7 @@
       "locked": false
     },
     {
-      "id": "d4eea8eece398f57",
+      "id": "50cf626368fa4460",
       "net": "VIN_5V",
       "layer": 1,
       "a": [
@@ -2077,7 +2077,7 @@
       "locked": false
     },
     {
-      "id": "927025531123bc0c",
+      "id": "0e9846cb92ce5c2f",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2092,7 +2092,7 @@
       "locked": false
     },
     {
-      "id": "ddcbc31694fcb7cc",
+      "id": "76ecc5da74e1977e",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2107,7 +2107,7 @@
       "locked": false
     },
     {
-      "id": "eb7b7807f29126f7",
+      "id": "0bc23e28b5353322",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2122,7 +2122,7 @@
       "locked": false
     },
     {
-      "id": "51beb32883fc2075",
+      "id": "4385cdddd564774f",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2137,7 +2137,7 @@
       "locked": false
     },
     {
-      "id": "7d0e4fbabcd525f1",
+      "id": "24a32436c0248332",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2152,7 +2152,7 @@
       "locked": false
     },
     {
-      "id": "a1149f7e22230466",
+      "id": "ffcdaf0515875d60",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2167,7 +2167,7 @@
       "locked": false
     },
     {
-      "id": "e3b76ee91eba05f5",
+      "id": "cb775c542c507d1f",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2182,7 +2182,7 @@
       "locked": false
     },
     {
-      "id": "66d5b2ecc5149d49",
+      "id": "a41f152441cb9a40",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2197,7 +2197,7 @@
       "locked": false
     },
     {
-      "id": "d3dee23f12593f91",
+      "id": "753f93008066e0ff",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2212,7 +2212,7 @@
       "locked": false
     },
     {
-      "id": "6016678ece756307",
+      "id": "c595e8bc3c2c9be5",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2227,7 +2227,7 @@
       "locked": false
     },
     {
-      "id": "8a58845a450ad19f",
+      "id": "6df508e796d5c083",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2242,7 +2242,7 @@
       "locked": false
     },
     {
-      "id": "64a39052627a2909",
+      "id": "e7d944c933d014a4",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2257,7 +2257,7 @@
       "locked": false
     },
     {
-      "id": "a8b2e24270c0aae5",
+      "id": "648e722bda585e88",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2272,7 +2272,7 @@
       "locked": false
     },
     {
-      "id": "abe5b64f7e941db4",
+      "id": "9ba9a4debd362f3a",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2287,7 +2287,7 @@
       "locked": false
     },
     {
-      "id": "335709b888a567ba",
+      "id": "0dc37ee6669ec1e4",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2302,7 +2302,7 @@
       "locked": false
     },
     {
-      "id": "9ba9e15c33d046fe",
+      "id": "ea0c35bb9bbccd67",
       "net": "I2C_SCL",
       "layer": 1,
       "a": [
@@ -2317,7 +2317,7 @@
       "locked": false
     },
     {
-      "id": "586a49afc70dbe49",
+      "id": "b8eae76096201d02",
       "net": "I2C_SCL",
       "layer": 1,
       "a": [
@@ -2332,7 +2332,7 @@
       "locked": false
     },
     {
-      "id": "0cf4037b5df656a5",
+      "id": "64cb233097a954d8",
       "net": "I2C_SDA",
       "layer": 1,
       "a": [
@@ -2347,7 +2347,7 @@
       "locked": false
     },
     {
-      "id": "3b0a2b5f31e99201",
+      "id": "2b1d1217d2fe759b",
       "net": "I2C_SDA",
       "layer": 1,
       "a": [
@@ -2362,7 +2362,7 @@
       "locked": false
     },
     {
-      "id": "035011b1f779bc40",
+      "id": "a9bc326894736129",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2377,7 +2377,7 @@
       "locked": false
     },
     {
-      "id": "404d1a2d6d266e18",
+      "id": "6580fabb291ce18b",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2392,7 +2392,7 @@
       "locked": false
     },
     {
-      "id": "67be8313e4d511ea",
+      "id": "6858d7f7b9cd846c",
       "net": "VCC3V3",
       "layer": 1,
       "a": [
@@ -2407,7 +2407,7 @@
       "locked": false
     },
     {
-      "id": "618210dd34bab76f",
+      "id": "0fca466b0c4359a4",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2422,7 +2422,7 @@
       "locked": false
     },
     {
-      "id": "85f2a99c14bb5b8e",
+      "id": "40f76da2ef8b22ee",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2437,7 +2437,7 @@
       "locked": false
     },
     {
-      "id": "161c80f89a7b1393",
+      "id": "e9de0666b75fe428",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2452,7 +2452,7 @@
       "locked": false
     },
     {
-      "id": "57906a7d6dab5b02",
+      "id": "f164d26020876eb8",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2467,7 +2467,7 @@
       "locked": false
     },
     {
-      "id": "9caf8d21895ca9ce",
+      "id": "5a9be103978d42b0",
       "net": "I2C_SCL",
       "layer": 1,
       "a": [
@@ -2482,7 +2482,7 @@
       "locked": false
     },
     {
-      "id": "45204818185adbfe",
+      "id": "1ed8190eaf96eadb",
       "net": "I2C_SCL",
       "layer": 1,
       "a": [
@@ -2497,7 +2497,7 @@
       "locked": false
     },
     {
-      "id": "20638722721595be",
+      "id": "622e9aca1bfe0948",
       "net": "I2C_SDA",
       "layer": 1,
       "a": [
@@ -2512,7 +2512,7 @@
       "locked": false
     },
     {
-      "id": "ec96bbb7ca7c2d75",
+      "id": "b722809c5c06b854",
       "net": "I2C_SDA",
       "layer": 1,
       "a": [
@@ -2527,7 +2527,7 @@
       "locked": false
     },
     {
-      "id": "6e17d13d10711766",
+      "id": "60ebb56063c6728f",
       "net": "I2C_SDA",
       "layer": 1,
       "a": [
@@ -2542,7 +2542,7 @@
       "locked": false
     },
     {
-      "id": "ce845d16ba02a065",
+      "id": "08a71c15d7efaaae",
       "net": "I2C_SDA",
       "layer": 1,
       "a": [
@@ -2557,7 +2557,7 @@
       "locked": false
     },
     {
-      "id": "e10af0300a3145a2",
+      "id": "4a7cdaf858ddf474",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2572,7 +2572,7 @@
       "locked": false
     },
     {
-      "id": "1816a85aff4c2af7",
+      "id": "5ec1c1bb5ef565b5",
       "net": "LED_IO",
       "layer": 1,
       "a": [
@@ -2587,7 +2587,7 @@
       "locked": false
     },
     {
-      "id": "d6c01327852e3c22",
+      "id": "e6e4d37eeac51e78",
       "net": "LED_IO",
       "layer": 1,
       "a": [
@@ -2602,7 +2602,7 @@
       "locked": false
     },
     {
-      "id": "bf40b5b4c860219c",
+      "id": "9e3abebe9678c295",
       "net": "LED_A",
       "layer": 1,
       "a": [
@@ -2617,7 +2617,7 @@
       "locked": false
     },
     {
-      "id": "dfedb41b63c3cd12",
+      "id": "7c2ba811e628c4e5",
       "net": "GND",
       "layer": 1,
       "a": [
@@ -2634,7 +2634,7 @@
   ],
   "vias": [
     {
-      "id": "fe92e403afb1bb3f",
+      "id": "d506fb9ae9d5ef60",
       "net": "GND",
       "x": 1720,
       "y": 838,
@@ -2643,7 +2643,7 @@
       "locked": false
     },
     {
-      "id": "9c543942ab5fc122",
+      "id": "c606375051ae2ce0",
       "net": "GND",
       "x": 920,
       "y": 436,
@@ -2652,7 +2652,7 @@
       "locked": false
     },
     {
-      "id": "29a816db14fdb42b",
+      "id": "0485a3befc5c47c2",
       "net": "GND",
       "x": 1107,
       "y": 674,
@@ -2661,7 +2661,7 @@
       "locked": false
     },
     {
-      "id": "c5155b05c8cdc3ec",
+      "id": "86df9606e9ff1f7e",
       "net": "GND",
       "x": 1357,
       "y": 635,
@@ -2670,7 +2670,7 @@
       "locked": false
     },
     {
-      "id": "32c8b68de9e9a4da",
+      "id": "d32d8b23e4f6903b",
       "net": "GND",
       "x": 833,
       "y": 806,
@@ -2679,7 +2679,7 @@
       "locked": false
     },
     {
-      "id": "c0660e37c6fa27a7",
+      "id": "af499199afe855d9",
       "net": "GND",
       "x": 615,
       "y": 1008,
@@ -2688,7 +2688,7 @@
       "locked": false
     },
     {
-      "id": "1513124018f57d65",
+      "id": "591e18caffb888ac",
       "net": "GND",
       "x": 1857,
       "y": 1065,
@@ -2699,7 +2699,7 @@
   ],
   "silk": [
     {
-      "id": "02b53d8e37bccaaf",
+      "id": "4d7a5ff17241ca23",
       "text": "WISHBOARD",
       "x": 1845,
       "y": 661,
@@ -2709,7 +2709,7 @@
       "angle": 0
     },
     {
-      "id": "20736d945255e5fc",
+      "id": "f43326ea2986a364",
       "text": "STM32G030",
       "x": 1845,
       "y": 586,
@@ -2719,7 +2719,7 @@
       "angle": 0
     },
     {
-      "id": "4d575d88af4fb89e",
+      "id": "9e25cd896432365f",
       "text": "UART 3V3",
       "x": 1734,
       "y": 110,
@@ -2729,7 +2729,7 @@
       "angle": 0
     },
     {
-      "id": "0b5af6da0d8f506f",
+      "id": "9348565bc7fa8f90",
       "text": "SWD",
       "x": 1746,
       "y": 1661.654,
@@ -2739,7 +2739,7 @@
       "angle": 0
     },
     {
-      "id": "59252ca473895cbc",
+      "id": "d0bc58c52aeb8816",
       "text": "5V",
       "x": 1215,
       "y": 210,
@@ -2749,7 +2749,7 @@
       "angle": 0
     },
     {
-      "id": "7a69fcc829c8d6ba",
+      "id": "3ae6ff17f64b3f24",
       "text": "GND",
       "x": 1315,
       "y": 210,
@@ -2759,7 +2759,7 @@
       "angle": 0
     },
     {
-      "id": "f81f121bd8e105d7",
+      "id": "0041810a369e03de",
       "text": "TX",
       "x": 1415,
       "y": 210,
@@ -2769,7 +2769,7 @@
       "angle": 0
     },
     {
-      "id": "68f42f205d5ab711",
+      "id": "7ceac36cf4cf04f5",
       "text": "RX",
       "x": 1515,
       "y": 210,
@@ -2779,7 +2779,7 @@
       "angle": 0
     },
     {
-      "id": "606d00b4c4046abb",
+      "id": "dd24a992f638ea83",
       "text": "REF",
       "x": 1165,
       "y": 1561.654,
@@ -2789,7 +2789,7 @@
       "angle": 0
     },
     {
-      "id": "7ba832a0bd6769a1",
+      "id": "53f73ce920c260ec",
       "text": "CLK",
       "x": 1265,
       "y": 1561.654,
@@ -2799,7 +2799,7 @@
       "angle": 0
     },
     {
-      "id": "236df631566d0713",
+      "id": "76fbc7d510df558a",
       "text": "IO",
       "x": 1365,
       "y": 1561.654,
@@ -2809,7 +2809,7 @@
       "angle": 0
     },
     {
-      "id": "1a83578cbd7c6b6d",
+      "id": "a8511abea8ef9773",
       "text": "RST",
       "x": 1465,
       "y": 1561.654,
@@ -2819,7 +2819,7 @@
       "angle": 0
     },
     {
-      "id": "124879878a2ed4ee",
+      "id": "50f014b81c200373",
       "text": "GND",
       "x": 1565,
       "y": 1561.654,
@@ -2831,7 +2831,7 @@
   ],
   "pours": [
     {
-      "id": "b0b53b509116be50",
+      "id": "90f0934d6697f2ed",
       "net": "GND",
       "layer": 2,
       "path": [
@@ -2875,7 +2875,7 @@
       "preserveSilos": false
     },
     {
-      "id": "1615576e4e957016",
+      "id": "73614737e5700fd1",
       "net": "GND",
       "layer": 1,
       "path": [

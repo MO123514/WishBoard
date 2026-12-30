@@ -66,6 +66,11 @@
         "PTH_Through_Via": 7
       }
     },
+    "legend": {
+      "footprint": "LED-SMD_4P-L6.8-W2.4_VEML7700-TR",
+      "removed_regions": 8,
+      "unchanged_layers": 11
+    },
     "format": {
       "error": 0,
       "warning": 0,

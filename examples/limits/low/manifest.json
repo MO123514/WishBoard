@@ -90,6 +90,11 @@
         "PTH_Through_Via": 6
       }
     },
+    "legend": {
+      "footprint": "LED-SMD_4P-L6.8-W2.4_VEML7700-TR",
+      "removed_regions": 8,
+      "unchanged_layers": 11
+    },
     "format": {
       "error": 0,
       "warning": 0,
@@ -97,25 +102,26 @@
     }
   },
   "files": {
-    "evidence/devices.json": "435cca3818763b3b20b88dae027a48a4cd61aa2662a9b95a03fa89b10b638dfa",
-    "evidence/drc.json": "7babeb2180c789e7747a653d4644d6e61e29a8d8a47f1189855f30f67e257ab8",
-    "evidence/format.json": "e081057af2e32a7d03853eb778df7f45543d4b7dfec7c7a70db5d8266522fa47",
-    "evidence/model.json": "96f106f76a731962e80b305175e8e3b5232e03a15803a4b858bf6ccdace4cf6e",
-    "exports/Board.json": "2861d01912d19a677066feabfa4a28acf3b059417b19fe23222a1311c4cf12cb",
-    "exports/BOM.tsv": "6ba9812e1389f6cff96ba103da77e9c4dfa8663e059247afabba7088bf391bb2",
-    "exports/Gerber.zip": "675e92355e44bb85911ae15def5186ab820c98a96d1a7cd6e7930ddb09f37793",
-    "exports/Netlist.json": "6ba6788fd23a79a7e4b61b6a060840331cd411c926d1627a324f4027742aebe8",
-    "exports/PCB.png": "b29f924cef2f72484fbd789fefa66f1c7fec734e1f01d9ae041db870f27392af",
-    "exports/PickPlace.tsv": "9133a9f199deecca44f032efcab82b89c368f86186e4ecf0cad0ae012455c1d6",
-    "exports/Schematic.png": "adb094c2eaaafec6e9f0061744050bb7faada6798a2f1fd57551e218e3c991d0",
-    "exports/Schematic.svg": "ea1e03b7aef0915511e1dfd778932e97d5f75a1ac9f60d670b061d51b95a18a7",
-    "exports/Test.ipc": "e1d9fd9084eaa3a1537278d35f12f749b13452910cfc203a5727725f28f92234",
-    "project/WishBoard-VEML7700-LED/panel/panel1.epan2": "01e28b0033736c66cf4d7560141d05959ee05e502159f4d6c5e80a4d9cbe6b34",
-    "project/WishBoard-VEML7700-LED/pcb/pcb1.epcb2": "a77df9eb22bc70c685b39dd6861058253aa436807c6b0fbe9f01401f8b875f10",
-    "project/WishBoard-VEML7700-LED/sch/Schematic1/p1.esch2": "6643f81c5c901aec56426d0948619d202b3b370b68cd0e8d883caaef9fed67af",
-    "project/WishBoard-VEML7700-LED/sch/Schematic1/schematic1.ecfg": "041fe2b868418206c8b4a4629351069ba156c8e6c73c52400a6395c67bf6043c",
-    "project/WishBoard-VEML7700-LED/wishboard-veml7700-led.eprj3": "7cc009daad8333426f364f8ce72702f62c7355451c42a8a186b29103c2eb0f74",
-    "report.json": "960ae0feedc7ae2f2f4de8ed1802a160fa981fcd312eeb47207b45aa003eb90f"
+    "evidence/devices.json": "c521295cec729415bd87d6b305b4c100dee90ee126d5a97e3f4cfd01d03f89cd",
+    "evidence/drc.json": "5d8eeb8f8c5961f8f8b685352f3168cfb4d4b86df54dd5862639d012a650c0d8",
+    "evidence/format.json": "c9782cccfed3334812036b7369c68a6aa9bf3faf3912ad033454d50018cf870c",
+    "evidence/legend-before.json": "d71f7ad2b5f1e93759f145c6814f3686d0ad0f8fd96bc4f3f0550be2348b6b46",
+    "evidence/model.json": "2af4d9bea0a9c8f92a822a6b546f7bbb2ba47eef27eecc326ee89045fed773a3",
+    "exports/Board.json": "407fa8fedb7dbeb4a9b5346c8a7d76e4a8e4750e9b13f3a1b8fe509b89d09ec7",
+    "exports/BOM.tsv": "36720512fcf0b9bc5b639f068b3da14658a92581a14297675cac47de8dc1334c",
+    "exports/Gerber.zip": "42ba11e3cbbcfa84811b40ada9a4428302af5309eba68483e0ba0b2f492183a0",
+    "exports/Netlist.json": "0212e0c204ccda0ae224264c9ae69990e25d97f74dd6af68740aeb8175a04075",
+    "exports/PCB.png": "266bdbaba14d716e4dfe73b65d92f56bfd89569410cbc45ad3d463902f0038d5",
+    "exports/PickPlace.tsv": "ce1bd2135bb8f7f8a87f4564ff6f4ed2353cf852f2f4cfa07ca85ef567d4d626",
+    "exports/Schematic.png": "295dad15b4f4adeb9dcd426d5f8ed0169b4b0e8ff0b8f4c80101e3628e2b903d",
+    "exports/Schematic.svg": "b2b9c9e418476973f49857ec7e8f5a9ee123ed32cb00e81523d1f61adc6b50c3",
+    "exports/Test.ipc": "10d0962f158eb4cdaf80ea9b9cc1ee91261546e4d159403953834b132eb9fd54",
+    "project/WishBoard-VEML7700-LED/panel/panel1.epan2": "c597e63971bd8c72b0d5dcb3779050dcc2e5b964497a7a30f26dc3c1f9a42f74",
+    "project/WishBoard-VEML7700-LED/pcb/pcb1.epcb2": "ed522a11d3d9f61496e27992c902279d0ecb94aadfdf3a40b3c10ab906b94018",
+    "project/WishBoard-VEML7700-LED/sch/Schematic1/p1.esch2": "2afde9594c5a7a7538efa01feccfc5bd2fca87e831bc59a7acb963956bc4bce6",
+    "project/WishBoard-VEML7700-LED/sch/Schematic1/schematic1.ecfg": "3a6dace021cba001c9c22f663428262d37e4838ba6f4e92bee2508f3a19eea91",
+    "project/WishBoard-VEML7700-LED/wishboard-veml7700-led.eprj3": "a4de553dc4dd84844d3cac934fa62ac6fce5588d27f88e4fb35fee748398e350",
+    "report.json": "9231600eba2ee7d79f4ef4a1e7623f35eb4e417a408204eb71a53c338c2151eb"
   },
-  "fingerprint": "0cf632c4d5a0ac6e14de991113c2e520f0f47734c6f422155a52a1fd0a1db841"
+  "fingerprint": "279cc6b4ba5791d4c112f5c8e0b64e571bf0a96fb7dc81596acaca119532385f"
 }

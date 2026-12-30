@@ -154,7 +154,7 @@
     "name": "KT-0603R",
     "model": "KT-0603R",
     "package": "0603",
-    "footprint": "2b6174e0f2f64c5da0cc3871989f25ee",
+    "footprint": "62b10f25130548cc8d861cd3df9de79c",
     "symbol": "bcddfae8744546fc94f42ec3b23dc337",
     "pinNames": {
       "1": "A",

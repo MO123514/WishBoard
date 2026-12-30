@@ -6,8 +6,8 @@
         "props": {
           "Designator": "J1",
           "Supplier Part": "C124378",
-          "Footprint": "8cb00480801b64a6",
-          "Symbol": "fccbf32dea5e24d7"
+          "Footprint": "4fc91023eb0e4120",
+          "Symbol": "f52f2c16007cf7b5"
         },
         "pinInfoMap": {
           "1": {
@@ -28,8 +28,8 @@
         "props": {
           "Designator": "J2",
           "Supplier Part": "C124379",
-          "Footprint": "94b69ee4c1d52e5f",
-          "Symbol": "bb6d5d23d4d314ea"
+          "Footprint": "e957df8d6988b6e2",
+          "Symbol": "d6cc1691b6723c8e"
         },
         "pinInfoMap": {
           "1": {
@@ -53,8 +53,8 @@
         "props": {
           "Designator": "U1",
           "Supplier Part": "C529330",
-          "Footprint": "bb6d15e62e2f7429",
-          "Symbol": "e3282b09c06e4a1f"
+          "Footprint": "beb505a3dfb76cf9",
+          "Symbol": "863ed2e05cf9a911"
         },
         "pinInfoMap": {
           "1": {
@@ -123,8 +123,8 @@
         "props": {
           "Designator": "U2",
           "Supplier Part": "C5446",
-          "Footprint": "5b88973984639cdd",
-          "Symbol": "7f1cc3dba5c04e06"
+          "Footprint": "22a7ba581a8b11cd",
+          "Symbol": "2c1b03261e7bdeda"
         },
         "pinInfoMap": {
           "1": {
@@ -142,8 +142,8 @@
         "props": {
           "Designator": "C1",
           "Supplier Part": "C19666",
-          "Footprint": "aea83870f3d5df61",
-          "Symbol": "6e92f81ec18d8b92"
+          "Footprint": "bc619be968b861ef",
+          "Symbol": "02fca997896e3efc"
         },
         "pinInfoMap": {
           "1": {
@@ -158,8 +158,8 @@
         "props": {
           "Designator": "C2",
           "Supplier Part": "C19666",
-          "Footprint": "aea83870f3d5df61",
-          "Symbol": "6e92f81ec18d8b92"
+          "Footprint": "bc619be968b861ef",
+          "Symbol": "02fca997896e3efc"
         },
         "pinInfoMap": {
           "1": {
@@ -174,8 +174,8 @@
         "props": {
           "Designator": "C3",
           "Supplier Part": "C14663",
-          "Footprint": "aea83870f3d5df61",
-          "Symbol": "b99fc108e5877632"
+          "Footprint": "bc619be968b861ef",
+          "Symbol": "b0cf406595230c09"
         },
         "pinInfoMap": {
           "1": {
@@ -190,8 +190,8 @@
         "props": {
           "Designator": "C4",
           "Supplier Part": "C19666",
-          "Footprint": "aea83870f3d5df61",
-          "Symbol": "6e92f81ec18d8b92"
+          "Footprint": "bc619be968b861ef",
+          "Symbol": "02fca997896e3efc"
         },
         "pinInfoMap": {
           "1": {
@@ -206,8 +206,8 @@
         "props": {
           "Designator": "R1",
           "Supplier Part": "C23162",
-          "Footprint": "44ae7cadb4298795",
-          "Symbol": "dcaa8597895a4347"
+          "Footprint": "03015486dac013ab",
+          "Symbol": "79d5c1eef12fea51"
         },
         "pinInfoMap": {
           "1": {
@@ -222,8 +222,8 @@
         "props": {
           "Designator": "R2",
           "Supplier Part": "C23162",
-          "Footprint": "44ae7cadb4298795",
-          "Symbol": "dcaa8597895a4347"
+          "Footprint": "03015486dac013ab",
+          "Symbol": "79d5c1eef12fea51"
         },
         "pinInfoMap": {
           "1": {
@@ -238,8 +238,8 @@
         "props": {
           "Designator": "R3",
           "Supplier Part": "C25804",
-          "Footprint": "44ae7cadb4298795",
-          "Symbol": "018c459c76c253ef"
+          "Footprint": "03015486dac013ab",
+          "Symbol": "151b19a11d3c882f"
         },
         "pinInfoMap": {
           "1": {
@@ -254,8 +254,8 @@
         "props": {
           "Designator": "C5",
           "Supplier Part": "C14663",
-          "Footprint": "aea83870f3d5df61",
-          "Symbol": "b99fc108e5877632"
+          "Footprint": "bc619be968b861ef",
+          "Symbol": "b0cf406595230c09"
         },
         "pinInfoMap": {
           "1": {
@@ -270,8 +270,8 @@
         "props": {
           "Designator": "U3",
           "Supplier Part": "C2757850",
-          "Footprint": "858ed52e0c25b652",
-          "Symbol": "41004f8e715961d8"
+          "Footprint": "83f21216b12f829f",
+          "Symbol": "d683401b643fd63e"
         },
         "pinInfoMap": {
           "1": {
@@ -298,8 +298,8 @@
         "props": {
           "Designator": "C6",
           "Supplier Part": "C14663",
-          "Footprint": "aea83870f3d5df61",
-          "Symbol": "b99fc108e5877632"
+          "Footprint": "bc619be968b861ef",
+          "Symbol": "b0cf406595230c09"
         },
         "pinInfoMap": {
           "1": {
@@ -314,8 +314,8 @@
         "props": {
           "Designator": "U4",
           "Supplier Part": "C504893",
-          "Footprint": "db867d3196f2a8e1",
-          "Symbol": "d41e316a4e7bf6fc"
+          "Footprint": "745d42cfad193802",
+          "Symbol": "7dd10d24bff9b8ef"
         },
         "pinInfoMap": {
           "1": {
@@ -336,8 +336,8 @@
         "props": {
           "Designator": "C7",
           "Supplier Part": "C14663",
-          "Footprint": "aea83870f3d5df61",
-          "Symbol": "b99fc108e5877632"
+          "Footprint": "bc619be968b861ef",
+          "Symbol": "b0cf406595230c09"
         },
         "pinInfoMap": {
           "1": {
@@ -352,8 +352,8 @@
         "props": {
           "Designator": "R4",
           "Supplier Part": "C21190",
-          "Footprint": "44ae7cadb4298795",
-          "Symbol": "e124629a3353dd2b"
+          "Footprint": "03015486dac013ab",
+          "Symbol": "2c4cbfb341c363ff"
         },
         "pinInfoMap": {
           "1": {
@@ -368,8 +368,8 @@
         "props": {
           "Designator": "D1",
           "Supplier Part": "C2286",
-          "Footprint": "51ab665ef761abda",
-          "Symbol": "8f9e040f1f80db37"
+          "Footprint": "2a71ada4250adb3c",
+          "Symbol": "5588a062bb33895a"
         },
         "pinInfoMap": {
           "1": {
