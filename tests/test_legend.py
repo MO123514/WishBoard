@@ -1,9 +1,12 @@
 """Exercise the footprint filter against the documented VEML7700 artwork."""
 import json
+from copy import deepcopy
 import unittest
 from pathlib import Path
 
-from wishboard.legend import FOOTPRINT, _matching_rows
+from wishboard.legend import FOOTPRINT, _matching_rows, compare_plots, plot_signatures
+from wishboard.checks import CheckError
+from wishboard.project import read
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -52,3 +55,20 @@ class Legend(unittest.TestCase):
                 data[field]=value
                 lines[0]=record("FILL",data)
             self.assertFalse(_matching_rows(self.header+glyphs+doc),field)
+
+    def test_real_gerber_comparison_and_mismatch(self):
+        for root in (ROOT/"examples/light",ROOT/"examples/liquid/light"):
+            before=read(root/"evidence/legend-before.json")
+            after=plot_signatures(root/"exports/Gerber.zip")
+            self.assertEqual(compare_plots(before,after),read(root/"manifest.json")["checks"]["legend"])
+            self.assertEqual((len(before["top_regions"]),len(after["top_regions"])),(9,1))
+            for key in ("layers","top_strokes","top_regions"):
+                mismatch=deepcopy(after)
+                if key=="layers":
+                    mismatch[key]["Gerber_TopLayer.GTL"]="changed"
+                elif key=="top_strokes":
+                    mismatch[key]="changed"
+                else:
+                    mismatch[key]=[]
+                with self.assertRaises(CheckError):
+                    compare_plots(before,mismatch)

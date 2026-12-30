@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wish": "同一条 I2C 总线再接一颗 AHT20。",
-  "source_id": "c9c6d3f87da0c9ad77471a59a3dba3d0e60f5e495eaefc88d867d915f39e909f",
+  "source_id": "55f395ed0dd7f895f4e79502cdc0d67de301140ed11432b3819e18ddf7c831ee",
   "spec": {
     "mcu": "STM32G030F6P6TR",
     "input_v": 5.0,
@@ -42,7 +42,7 @@
     ],
     "raw": "B",
     "model": "LFM2.5-1.2B-Instruct-GGUF",
-    "elapsed_ms": 641,
+    "elapsed_ms": 516,
     "usage": {
       "completion_tokens": 2,
       "prompt_tokens": 104,

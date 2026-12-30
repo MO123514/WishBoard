@@ -6,7 +6,7 @@
     "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
     "status": "ready",
     "built": true,
-    "record_sha256": "742c5e6f2a5723bddfdab10c11af0475696f3fc6f1305db6695ab7f008eeac81"
+    "record_sha256": "9b9e13eee952a20e7720609b265ab02d4ea38eef64dc7071c3ca4e8d4ae7fbc4"
   },
   {
     "case": "light",
@@ -15,7 +15,7 @@
     "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
     "status": "ready",
     "built": true,
-    "record_sha256": "41015e89fd9ed53b324c41c6e001c97a333322e21bf35926aef823ba4f80bd4f"
+    "record_sha256": "b12850975ae52b7acf7ea5936590094660558815e78c1fcd808c92da30b9d306"
   },
   {
     "case": "conflict",
@@ -24,7 +24,7 @@
     "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
     "status": "blocked",
     "built": false,
-    "record_sha256": "74edbfc025a3f0bf8656557b1607a03361c46e86b34ec90fad31166a81a62236"
+    "record_sha256": "67c7860cf671b872a344de01cc9718c918270237d7906201ae1c1ab116c9f7c8"
   },
   {
     "case": "supply",
@@ -33,6 +33,6 @@
     "version": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
     "status": "clarify",
     "built": false,
-    "record_sha256": "5b051a65f12947c24755f5decd3aafbe75cd8eba86ab957e725cfd04a0e565f2"
+    "record_sha256": "e74fd5e8d11f48882652f0145bf5e413d6340b414789edad8c1bb00d1a64ac13"
   }
 ]

@@ -1,3 +1,3 @@
-{"type":"DOCHEAD","ticket":195}||{"docType":"PANEL","client":"0000000000000000","uuid":"ea71217716d2bab1","updateTime":1798557025802,"version":"1798557025802","editVersion":"4.1.123"}|
-{"type":"CANVAS","ticket":195,"id":"CANVAS"}||{"originX":0,"originY":0,"material":"acrylic","thickness":"0.8mm","print":"Bottom Side","craft":"Transparent","coverColor":"white","width":"393mm","height":"579mm","desc":"","orderWidth":"0mm","orderHeight":"0mm"}|
-{"type":"META","ticket":195,"id":"META"}||{"title":"Panel1","zIndex":null}
+{"type":"DOCHEAD","ticket":196}||{"docType":"PANEL","client":"0000000000000000","uuid":"2088035f115bb956","updateTime":1798597499297,"version":"1798597499297","editVersion":"4.1.123"}|
+{"type":"CANVAS","ticket":196,"id":"CANVAS"}||{"originX":0,"originY":0,"material":"acrylic","thickness":"0.8mm","print":"Bottom Side","craft":"Transparent","coverColor":"white","width":"393mm","height":"579mm","desc":"","orderWidth":"0mm","orderHeight":"0mm"}|
+{"type":"META","ticket":196,"id":"META"}||{"title":"Panel1","zIndex":null}

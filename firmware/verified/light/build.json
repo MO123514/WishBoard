@@ -25,7 +25,7 @@
     "-o",
     "wishboard.elf"
   ],
-  "manifest_sha256": "36a7d6caa332f564535f0cb85792e97f76de9da5aa435007ae35595b0ff81b2d",
+  "manifest_sha256": "174404d572db4d8dde0e35d91c9a9e7dfa9e053d2942013a52405501fdf9095d",
   "config": {
     "WB_AHT": 1,
     "WB_VEML": 1,
@@ -33,7 +33,7 @@
     "WB_AHT_ADDR": 56,
     "WB_VEML_ADDR": 16,
     "WB_BAUD": 115200,
-    "WB_TAG": "36a7d6caa332"
+    "WB_TAG": "174404d572db"
   },
   "size": [
     "1960",
@@ -48,9 +48,9 @@
   "files": {
     "main.c": "38747a8cae33ceb45fa701b10cb6aa04b9daae84530c3f5cb62063bdee7d75f0",
     "stm32g030f6.ld": "7e421b6038466f54d031f5fdf9d91ee1045a245755b82f611de1e26d54619da8",
-    "wishboard_config.h": "b23fc157cae83c362d0cbf57179b23f74c38ffa4e2eb5c04b3504cd50f148918",
-    "wishboard.elf": "fc061e2e1fe0300d4bf8d77817c9fbc28d0bb44020597e42a413c21a974b720c",
-    "wishboard.bin": "bfbe913519ed1dee7f82fc862c150530ed845de5dbcd0f330cd8cece43299cbe",
-    "wishboard.hex": "dc14de399086418697825996565cf1c4c004a2e9e3621ff6b44f81801d534e24"
+    "wishboard_config.h": "369563c1ca5c630b20ce471097146cf2c197bb6729bfaaf6f258f2e93906285c",
+    "wishboard.elf": "9687040f79e5b524e4f5ef72e5b38a9cac398c3f06c4d35919a4027df78a6f90",
+    "wishboard.bin": "99f0d21e80cfa03ebb8c203c489239226649b89dede00f147a5206900af18c24",
+    "wishboard.hex": "0b708d2c7b75e135bfb4020d82db1f3bd45d7a9f3e4b6256d72cff7abb9d9aab"
   }
 }

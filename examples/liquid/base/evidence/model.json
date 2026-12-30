@@ -18,7 +18,7 @@
     ],
     "raw": "B",
     "model": "LFM2.5-1.2B-Instruct-GGUF",
-    "elapsed_ms": 656,
+    "elapsed_ms": 563,
     "usage": {
       "completion_tokens": 2,
       "prompt_tokens": 102,

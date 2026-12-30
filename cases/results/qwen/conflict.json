@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wish": "同一条 I2C 总线再接一颗 AHT20。",
-  "source_id": "efce4eacc87f57e8590514f9dcb5c104ad888dc051e28a2c900d17509c683803",
+  "source_id": "c76bbc46bc6486247f09973e5e27aa39c93ab985702ea0d7305bb8147e16f6fe",
   "spec": {
     "mcu": "STM32G030F6P6TR",
     "input_v": 5.0,
@@ -46,7 +46,7 @@
     ],
     "raw": "{\"category\":\"AHT20\"}",
     "model": "Qwen2.5-1.5B-Instruct-GGUF",
-    "elapsed_ms": 1593,
+    "elapsed_ms": 1297,
     "usage": {
       "completion_tokens": 9,
       "prompt_tokens": 161,

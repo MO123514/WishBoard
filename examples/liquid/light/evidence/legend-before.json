@@ -1,0 +1,27 @@
+{
+  "layers": {
+    "Gerber_TopLayer.GTL": "e74f44ad5091273cc16fffdbf3cfea4abfc282667a74fb68c551b47729826b95",
+    "Gerber_BottomLayer.GBL": "d3c06b8799069688f595a37bbd8068cfd5adf7ed3c12b0cfa8c5b60ce20a042d",
+    "Gerber_BottomSilkscreenLayer.GBO": "fff5ec68fbe59451dfbbef35bbc341da66636b2cb625325de26ed72339c46561",
+    "Gerber_TopSolderMaskLayer.GTS": "22550e4a657de9d022aeeea81445fe5c2450c54e1c8997c7a731f81e24d842d7",
+    "Gerber_BottomSolderMaskLayer.GBS": "fdaef150d46b9e7b8aa7b491bb83480a488b9c7f5fc697b41f7935ea30772d1b",
+    "Gerber_TopPasteMaskLayer.GTP": "4ae4f4e040b96a675688c8dc0bc35ce0a922228ea60e7f2afe1a27eac83cb386",
+    "Gerber_BoardOutlineLayer.GKO": "22dd6d95ed2d5ba2cca64b04c0d4789c6d16c121cfc1728bfa035c48bc0ded51",
+    "Gerber_DocumentLayer.GDL": "5c4d65ab4ee1ff669fb3c3597ad16da6516da96e92a6ed605da34d7539dca3ef",
+    "Drill_PTH_Through.DRL": "cc708b5a78c86c9f8b380ce12e0e2d2bbfb16c3f21a5d3bb2b930007078f8b43",
+    "Drill_NPTH_Through.DRL": "7f70817983281b64baa24b23ec421603fad4876b6448ec9d548f28d851f1376c",
+    "Drill_PTH_Through_Via.DRL": "cb96ab438f9f8a7916463dc981a4e6a78df3274bc1c436aa9cd9bb42d1e14d8f"
+  },
+  "top_strokes": "e6e19b890f78eee3806ff1aeac4cc61a8c01e462c453758c91e0ed415abf854a",
+  "top_regions": [
+    "13993a54dd4b94a88e8ceba5c99fabcbfc37d66ce95c6a6101665675ef0469ea",
+    "31ba6185d0415a181b88e90a94d828d701e2ee430f6a5cecd4fdf850ccd377de",
+    "23413498f53738ccb039d1c2036cb14151e5eece2f5c290364aff4146fdf0ed3",
+    "71904aef3c18a6bbac98f7ff937a959648ac3be98380b957b342b2990d3e3d99",
+    "7410bc1361268c5e729dece663def6309d87952bd275f89f313f3b2971fdf13f",
+    "a877132a848dc51022c3d4eefeb80f5eeabdb9b52012ad7134f30e29e61092dc",
+    "fce460e61628294af01fa1c53587f833be904c972d718ad246ff8d1e669d0e8f",
+    "10e7a62f6bfdf9d488b0520c92cda35af8c4502d6c0b3c311d4cbd85201bcb58",
+    "0354750e5641d5cc396baf465a0fa521c7000af518cbb01489e7f9d169d15988"
+  ]
+}

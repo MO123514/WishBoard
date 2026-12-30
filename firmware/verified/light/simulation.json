@@ -2,12 +2,12 @@
   "engine": "Unicorn 2.1.4",
   "peripherals": "synthetic",
   "hardware_tested": false,
-  "image_sha256": "bfbe913519ed1dee7f82fc862c150530ed845de5dbcd0f330cd8cece43299cbe",
+  "image_sha256": "99f0d21e80cfa03ebb8c203c489239226649b89dede00f147a5206900af18c24",
   "tests": [
     {
       "test": "ok",
       "uart": [
-        "WishBoard G030 36a7d6caa332",
+        "WishBoard G030 174404d572db",
         "AHT20 T_centiC=2500 RH_centiPct=5000",
         "VEML7700 ALS_raw=4660 gain=1 it_ms=100",
         "AHT20 T_centiC=-1250 RH_centiPct=7500",
@@ -23,7 +23,7 @@
     {
       "test": "nack",
       "uart": [
-        "WishBoard G030 36a7d6caa332",
+        "WishBoard G030 174404d572db",
         "AHT20 I2C_ERROR",
         "VEML7700 ALS_raw=4660 gain=1 it_ms=100",
         "AHT20 T_centiC=-1250 RH_centiPct=7500",
@@ -39,7 +39,7 @@
     {
       "test": "stall",
       "uart": [
-        "WishBoard G030 36a7d6caa332",
+        "WishBoard G030 174404d572db",
         "AHT20 I2C_ERROR",
         "VEML7700 ALS_raw=4660 gain=1 it_ms=100",
         "AHT20 T_centiC=-1250 RH_centiPct=7500",
@@ -55,7 +55,7 @@
     {
       "test": "crc",
       "uart": [
-        "WishBoard G030 36a7d6caa332",
+        "WishBoard G030 174404d572db",
         "AHT20 CRC_ERROR",
         "VEML7700 ALS_raw=4660 gain=1 it_ms=100",
         "AHT20 T_centiC=-1250 RH_centiPct=7500",
@@ -71,7 +71,7 @@
     {
       "test": "busy",
       "uart": [
-        "WishBoard G030 36a7d6caa332",
+        "WishBoard G030 174404d572db",
         "AHT20 BUSY",
         "VEML7700 ALS_raw=4660 gain=1 it_ms=100",
         "AHT20 T_centiC=-1250 RH_centiPct=7500",
@@ -87,7 +87,7 @@
     {
       "test": "cal",
       "uart": [
-        "WishBoard G030 36a7d6caa332",
+        "WishBoard G030 174404d572db",
         "AHT20 CAL_REQUIRED",
         "VEML7700 ALS_raw=4660 gain=1 it_ms=100",
         "AHT20 T_centiC=-1250 RH_centiPct=7500",
@@ -103,7 +103,7 @@
     {
       "test": "light_nack",
       "uart": [
-        "WishBoard G030 36a7d6caa332",
+        "WishBoard G030 174404d572db",
         "AHT20 T_centiC=2500 RH_centiPct=5000",
         "VEML7700 I2C_ERROR",
         "AHT20 T_centiC=-1250 RH_centiPct=7500",
@@ -119,7 +119,7 @@
     {
       "test": "light_stall",
       "uart": [
-        "WishBoard G030 36a7d6caa332",
+        "WishBoard G030 174404d572db",
         "AHT20 T_centiC=2500 RH_centiPct=5000",
         "VEML7700 I2C_ERROR",
         "AHT20 T_centiC=-1250 RH_centiPct=7500",

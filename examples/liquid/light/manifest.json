@@ -35,7 +35,7 @@
     "加入 VEML7700，I²C1 地址 0x10",
     "锁定原有元件、走线、过孔、安装孔、接口和板框，保存到新目录。"
   ],
-  "source_id": "c9c6d3f87da0c9ad77471a59a3dba3d0e60f5e495eaefc88d867d915f39e909f",
+  "source_id": "55f395ed0dd7f895f4e79502cdc0d67de301140ed11432b3819e18ddf7c831ee",
   "schema": "wishboard/1",
   "editor": "4.1.123.e61f456f",
   "project": "project/WishBoard-AHT20-VEML7700/wishboard-aht20-veml7700.eprj3",
@@ -88,6 +88,11 @@
         "PTH_Through_Via": 6
       }
     },
+    "legend": {
+      "footprint": "LED-SMD_4P-L6.8-W2.4_VEML7700-TR",
+      "removed_regions": 8,
+      "unchanged_layers": 11
+    },
     "format": {
       "error": 0,
       "warning": 0,
@@ -113,26 +118,27 @@
     }
   },
   "files": {
-    "evidence/before.json": "db090412b3ee70b392e443763b7130b072808e97de57c13678e1f85385d12292",
+    "evidence/before.json": "ea1ab75c961c6f2f6559766865b8b2f0acbf1986aa41c3d6e262570c9d44ca70",
     "evidence/devices.json": "179690933d87dac94f01e29351343f2382b3c91fe60091177506b4fbe6e8d062",
-    "evidence/drc.json": "17b74a6b2b0e00ec76eb0193d0f419220a2cc551e7e8126528d7ad8d41dcf376",
-    "evidence/format.json": "d59747031606f373f003850d69bbe75fa5f2e56d5ea4fc764aafd77238828c6f",
-    "evidence/model.json": "e0907bdfcdc402752db5c2b975dfaaa8bdf5d082d6f37dfc9cd7a18372406923",
-    "exports/Board.json": "49a8fbd0e3933ebb352086f507c8f963b9fa39da079545256befae81c63b3909",
+    "evidence/drc.json": "5ce057a4a82c283889e09257fbb89141e2d09a0f36ec6f495e10c33ce48f66eb",
+    "evidence/format.json": "c5b54391bbb993c3cd6cd4e03aa0411d9cf61a9229bdd5080211e78ba906a7b5",
+    "evidence/legend-before.json": "4a6f3b7ac14a6e450bb3bb442093558e746f4e94a8ee3f65ad7a2f8ab9f912b8",
+    "evidence/model.json": "d91642c2f308e879a25eb005c0381bbca42bd519bf546fe82f55f25bab9efb1c",
+    "exports/Board.json": "2b53d84f58ef15d493b12aafe678543500070f717d234c4521b0952960b4897f",
     "exports/BOM.tsv": "25895c7a73693fde6e00ba6605d4b33fe3b0e2af469d7c244f4f5c00f4525d4b",
-    "exports/Gerber.zip": "7588b240c511fba996e67f103141e3a85e214c638c2b10eee4cfc5ffadea37f3",
-    "exports/Netlist.json": "088a25c244dde5ec6da37927cf8428b633215825b84ac42ea88597919b69056b",
-    "exports/PCB.png": "416fff40d010812c53f6df89fcb0756205906bbaec784d85daeb4f590e9209b3",
+    "exports/Gerber.zip": "e375eb2e3174acacd9a96ea877d1071b9830004103f7e0cd4cf0c2f14126f898",
+    "exports/Netlist.json": "749b2f227ffe2de990ac0b97a20974388f0e95561bf2ee21542ef7ae9322e547",
+    "exports/PCB.png": "19f6a8ce150f1441c824e6cc481e19f937c91053b3862251b8f0d3ba4dd941a0",
     "exports/PickPlace.tsv": "3365e14e8f95bd5a6eaebdf311458582de9b9d6039bca1fb6455ac0d09d348e0",
-    "exports/Schematic.png": "e6ddac5ab945f67f250dc78c9758a2df194d068d46fb610782274ef10def2128",
-    "exports/Schematic.svg": "76ae5beda0e759c427d50e1827c725d242514a07c05d77c3bc272412f0fbc4d4",
-    "exports/Test.ipc": "485062300a09b7a5952ad09ba37b69ba7308692052fc8d0343a96c790eb12b14",
-    "project/WishBoard-AHT20-VEML7700/panel/panel1.epan2": "25b10efe4f685a8f54f447c0c50c64db5ac3a389a4bb5fc7f928ae4502c7bd4e",
-    "project/WishBoard-AHT20-VEML7700/pcb/pcb1.epcb2": "412c3a493dad118c9e00c4cf9be37c3f6722ce09c47512a0ef3b945ab7f06878",
-    "project/WishBoard-AHT20-VEML7700/sch/Schematic1/p1.esch2": "f88db37abb6d5d815415a29e8d142044f8bd106bdbbf45648579f8c6697f7176",
-    "project/WishBoard-AHT20-VEML7700/sch/Schematic1/schematic1.ecfg": "7e8397974311a247eacd4e74f2bd5dc9a9ad024f49e2d64a7d43ed60f624851b",
-    "project/WishBoard-AHT20-VEML7700/wishboard-aht20-veml7700.eprj3": "fd8a0b5e089b4e8787fc700577f00909cd4cf50eaeecf469745df0ba5fd438ae",
-    "report.json": "6e132afdc62a49a53650536f829fa4bdcef183f2b748d13575b7e8401dc7302c"
+    "exports/Schematic.png": "5ebf0c70965a1b0fe4382aa1770ed05f71ee9c65f74d195dd76eec5c5f1a0578",
+    "exports/Schematic.svg": "1890503636079a5c211c8a932ae8eab8ebee78ece5f8fdb587bdad78b11f5611",
+    "exports/Test.ipc": "a5abd1afa355b970e7ee996a7ed20eddb9a9d852982076d8f96fa2db8cf974ce",
+    "project/WishBoard-AHT20-VEML7700/panel/panel1.epan2": "041891f1f3debcd8b216006ef28b14af50823113a7f3dce000460069950c7957",
+    "project/WishBoard-AHT20-VEML7700/pcb/pcb1.epcb2": "362a1f6a71068529445218703e3d6da2f3bc4964fed1c958de8b2d764fa0421c",
+    "project/WishBoard-AHT20-VEML7700/sch/Schematic1/p1.esch2": "d9504528c3ffabed047d4c356b1314e59d2b0cf4d26d80e7b9cb67ba1e1525f6",
+    "project/WishBoard-AHT20-VEML7700/sch/Schematic1/schematic1.ecfg": "a2d7f1d2f86c6e89d1d038d32de018de0f5d1c76de0e2ed6abb46a9759d1e4bb",
+    "project/WishBoard-AHT20-VEML7700/wishboard-aht20-veml7700.eprj3": "6ef68a91dd75aa3eead00585e8a839c6f704b485ce67145a2ef4829df38324bd",
+    "report.json": "76590bf00f0f0c00407450945af8d62e32a0229a0812f18b31a4ff14a05a3de2"
   },
-  "fingerprint": "0606503ea0717465214b96e9b2b5b1e12dcdc702b5bccbf61423422c9cda6d53"
+  "fingerprint": "e190d6cc7cb64b3f4052f827fcf2b1f94b2a57e27fe97f1c8739996319efca35"
 }

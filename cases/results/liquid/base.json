@@ -41,7 +41,7 @@
     ],
     "raw": "B",
     "model": "LFM2.5-1.2B-Instruct-GGUF",
-    "elapsed_ms": 656,
+    "elapsed_ms": 563,
     "usage": {
       "completion_tokens": 2,
       "prompt_tokens": 102,
@@ -128,6 +128,6 @@
         "info": 3
       }
     },
-    "manifest_sha256": "c9c6d3f87da0c9ad77471a59a3dba3d0e60f5e495eaefc88d867d915f39e909f"
+    "manifest_sha256": "55f395ed0dd7f895f4e79502cdc0d67de301140ed11432b3819e18ddf7c831ee"
   }
 }

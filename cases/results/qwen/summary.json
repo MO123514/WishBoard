@@ -6,7 +6,7 @@
     "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
     "status": "ready",
     "built": true,
-    "record_sha256": "828ab26aba18cf95ff9095f29ff1fcff88391d4c3d3659b5fa725db756cbe6a4"
+    "record_sha256": "86461b1cdd61a0d64276bbfbc4b940db564bca36475eb1c61508c8ad1b9ea623"
   },
   {
     "case": "light",
@@ -15,7 +15,7 @@
     "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
     "status": "ready",
     "built": true,
-    "record_sha256": "a91341f8a309a81cab05169f54151b809dfb20215629d7fb0049008181c37130"
+    "record_sha256": "ee6ba715a10d132f448aa6b21878cb4bba3561828ac90dc56bcbcc2d40933d1a"
   },
   {
     "case": "conflict",
@@ -24,7 +24,7 @@
     "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
     "status": "blocked",
     "built": false,
-    "record_sha256": "338140a9783f08d688d3f764074fc7419727de1ac761693b89cff90d89245228"
+    "record_sha256": "754a96020045f8a484afc08128a624fe2b7f3dfe23604dbcf5fe9948dd287f88"
   },
   {
     "case": "supply",
@@ -33,6 +33,6 @@
     "version": "91cad51170dc346986eccefdc2dd33a9da36ead9",
     "status": "clarify",
     "built": false,
-    "record_sha256": "5cd20bab94b93a938f746fe22fddddcf433826ceadb82ac8acecf5aa1b619a75"
+    "record_sha256": "4fd9b0942186cc5a8014a7ccf1fc7cc4d92fde58747042eca15b76aa05dbed29"
   }
 ]

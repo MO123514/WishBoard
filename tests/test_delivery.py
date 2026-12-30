@@ -1,5 +1,6 @@
 """Use real, sanitized readbacks and mutate copies to exercise failure paths."""
 import copy
+import json
 from pathlib import Path
 import shutil
 import tempfile
@@ -22,6 +23,15 @@ LIGHT=REPO/"examples/light"
 
 
 class Delivery(unittest.TestCase):
+    def test_public_comparison_uses_the_distributed_readbacks(self):
+        from desktop.report import snapshot
+        page=(REPO/"docs/layout/compare.html").read_text(encoding="utf8")
+        rows=json.JSONDecoder().raw_decode(page.split("const records=",1)[1])[0]
+        self.assertEqual(len(rows),4)
+        for i,name in enumerate(("light","base")):
+            self.assertEqual(rows[i],snapshot(read(REPO/"examples"/name/"exports/Board.json"),rows[i]["name"]))
+            self.assertEqual(rows[i+2]["board"],read(REPO/"docs/layout"/f"early-{name}.json"))
+
     def test_board_size_limits_and_reverse_edit(self):
         folder=REPO/"examples/limits"
         for name, mm, parts in (("low",[46,30],16),("low-revision",[46,30],18),("high",[65,45],18)):

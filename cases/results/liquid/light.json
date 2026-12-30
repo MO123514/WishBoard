@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wish": "原板接口和安装孔都不要动，增加光照强度采集。",
-  "source_id": "c9c6d3f87da0c9ad77471a59a3dba3d0e60f5e495eaefc88d867d915f39e909f",
+  "source_id": "55f395ed0dd7f895f4e79502cdc0d67de301140ed11432b3819e18ddf7c831ee",
   "spec": {
     "mcu": "STM32G030F6P6TR",
     "input_v": 5.0,
@@ -42,7 +42,7 @@
     ],
     "raw": "C",
     "model": "LFM2.5-1.2B-Instruct-GGUF",
-    "elapsed_ms": 641,
+    "elapsed_ms": 531,
     "usage": {
       "completion_tokens": 2,
       "prompt_tokens": 99,
@@ -125,6 +125,11 @@
           "PTH_Through_Via": 6
         }
       },
+      "legend": {
+        "footprint": "LED-SMD_4P-L6.8-W2.4_VEML7700-TR",
+        "removed_regions": 8,
+        "unchanged_layers": 11
+      },
       "format": {
         "error": 0,
         "warning": 0,
@@ -149,7 +154,7 @@
         "extra_mm": 25.51
       }
     },
-    "manifest_sha256": "3f87eb2b8ccf381f5bc55e894af4d34cfd4e69bb434799096dae7f2fbd9318d6"
+    "manifest_sha256": "efc80cae484f30f232f34b1cb121d944e9240a9fcb7c0b3f9de2f62aaa92baed"
   },
   "source_unchanged": true
 }

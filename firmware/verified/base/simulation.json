@@ -2,12 +2,12 @@
   "engine": "Unicorn 2.1.4",
   "peripherals": "synthetic",
   "hardware_tested": false,
-  "image_sha256": "9347a736f44135ea0ac245f001a6431cf382c5e7debc7fef2a9697c87e3955ba",
+  "image_sha256": "68fa69321f9d6127ac7dd82fb498f30fd3c15f569f366a26e3d5ad2a2daf1af0",
   "tests": [
     {
       "test": "ok",
       "uart": [
-        "WishBoard G030 efce4eacc87f",
+        "WishBoard G030 c76bbc46bc64",
         "AHT20 T_centiC=2500 RH_centiPct=5000",
         "AHT20 T_centiC=-1250 RH_centiPct=7500"
       ],
@@ -20,7 +20,7 @@
     {
       "test": "nack",
       "uart": [
-        "WishBoard G030 efce4eacc87f",
+        "WishBoard G030 c76bbc46bc64",
         "AHT20 I2C_ERROR",
         "AHT20 T_centiC=-1250 RH_centiPct=7500"
       ],
@@ -33,7 +33,7 @@
     {
       "test": "stall",
       "uart": [
-        "WishBoard G030 efce4eacc87f",
+        "WishBoard G030 c76bbc46bc64",
         "AHT20 I2C_ERROR",
         "AHT20 T_centiC=-1250 RH_centiPct=7500"
       ],
@@ -46,7 +46,7 @@
     {
       "test": "crc",
       "uart": [
-        "WishBoard G030 efce4eacc87f",
+        "WishBoard G030 c76bbc46bc64",
         "AHT20 CRC_ERROR",
         "AHT20 T_centiC=-1250 RH_centiPct=7500"
       ],
@@ -59,7 +59,7 @@
     {
       "test": "busy",
       "uart": [
-        "WishBoard G030 efce4eacc87f",
+        "WishBoard G030 c76bbc46bc64",
         "AHT20 BUSY",
         "AHT20 T_centiC=-1250 RH_centiPct=7500"
       ],
@@ -72,7 +72,7 @@
     {
       "test": "cal",
       "uart": [
-        "WishBoard G030 efce4eacc87f",
+        "WishBoard G030 c76bbc46bc64",
         "AHT20 CAL_REQUIRED",
         "AHT20 T_centiC=-1250 RH_centiPct=7500"
       ],

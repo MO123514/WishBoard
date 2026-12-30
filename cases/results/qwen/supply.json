@@ -47,7 +47,7 @@
     ],
     "raw": "{\"category\":\"AHT20+VEML7700\"}",
     "model": "Qwen2.5-1.5B-Instruct-GGUF",
-    "elapsed_ms": 2015,
+    "elapsed_ms": 1531,
     "usage": {
       "completion_tokens": 16,
       "prompt_tokens": 170,
@@ -89,7 +89,8 @@
     "请确认是否使用稳压 5 V 输入。"
   ],
   "suggestions": [
-    "示例：5 V 供电，测温湿度，50 × 32 mm。"
+    "模型额外选择了光照（VEML7700），这项还需要你确认。",
+    "如果只需要已提到的部分，可补充“只需要温湿度，不加光照”。"
   ],
   "status": "clarify",
   "summary": "请确认是否使用稳压 5 V 输入。",

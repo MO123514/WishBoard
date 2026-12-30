@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wish": "原板接口和安装孔都不要动，增加光照强度采集。",
-  "source_id": "efce4eacc87f57e8590514f9dcb5c104ad888dc051e28a2c900d17509c683803",
+  "source_id": "c76bbc46bc6486247f09973e5e27aa39c93ab985702ea0d7305bb8147e16f6fe",
   "spec": {
     "mcu": "STM32G030F6P6TR",
     "input_v": 5.0,
@@ -46,7 +46,7 @@
     ],
     "raw": "{\"category\":\"VEML7700\"}",
     "model": "Qwen2.5-1.5B-Instruct-GGUF",
-    "elapsed_ms": 1578,
+    "elapsed_ms": 1281,
     "usage": {
       "completion_tokens": 11,
       "prompt_tokens": 160,
@@ -152,6 +152,11 @@
           "PTH_Through_Via": 6
         }
       },
+      "legend": {
+        "footprint": "LED-SMD_4P-L6.8-W2.4_VEML7700-TR",
+        "removed_regions": 8,
+        "unchanged_layers": 11
+      },
       "format": {
         "error": 0,
         "warning": 0,
@@ -176,7 +181,7 @@
         "extra_mm": 25.51
       }
     },
-    "manifest_sha256": "36a7d6caa332f564535f0cb85792e97f76de9da5aa435007ae35595b0ff81b2d"
+    "manifest_sha256": "174404d572db4d8dde0e35d91c9a9e7dfa9e053d2942013a52405501fdf9095d"
   },
   "source_unchanged": true
 }

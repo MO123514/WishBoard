@@ -22,7 +22,7 @@
     ],
     "raw": "{\"category\":\"AHT20\"}",
     "model": "Qwen2.5-1.5B-Instruct-GGUF",
-    "elapsed_ms": 1375,
+    "elapsed_ms": 1343,
     "usage": {
       "completion_tokens": 9,
       "prompt_tokens": 180,

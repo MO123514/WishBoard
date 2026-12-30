@@ -41,7 +41,7 @@
     ],
     "raw": "B",
     "model": "LFM2.5-1.2B-Instruct-GGUF",
-    "elapsed_ms": 672,
+    "elapsed_ms": 531,
     "usage": {
       "completion_tokens": 2,
       "prompt_tokens": 103,
@@ -60,7 +60,7 @@
     "请确认是否使用稳压 5 V 输入。"
   ],
   "suggestions": [
-    "示例：5 V 供电，测温湿度，50 × 32 mm。"
+    "请在补充说明中写明电源输入。"
   ],
   "status": "clarify",
   "summary": "请确认是否使用稳压 5 V 输入。",
