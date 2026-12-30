@@ -11,7 +11,7 @@ import uuid
 from .audit import check_copper, compare, check_exports
 from .board import circuit
 from .checks import check_sheet, check_board, check_drc, require
-from .editor import call, execute
+from .editor import EdaTimeout, call, execute
 from .legend import compare_plots, plot_signatures, simplify_staged_legend
 from .planner import signature
 from .project import dump, read, digest, filemap, index_of, publishable_copy, validate_format
@@ -39,15 +39,28 @@ def _session(index=None):
             call("session", "close", "--session", sid, "--destroy")
 
 
-def _open(sid, name, index):
-    execute(sid, "context.js", {"probe":True}, timeout=45)
-    deadline = time.monotonic() + 65
+def _read_context(sid, blank):
+    # Only context.js is read-only. A late response cannot write a second project.
+    deadline = time.monotonic() + 140
+    probe, retried = True, False
     while True:
-        ctx = execute(sid, "context.js", {"blank":index is None}, timeout=35)
-        if index is None or ctx.get("project"):
-            break
+        try:
+            if probe:
+                execute(sid, "context.js", {"probe":True}, timeout=45)
+                probe = False
+            ctx = execute(sid, "context.js", {"blank":blank}, timeout=75)
+            if blank or ctx.get("project"):
+                return ctx
+        except EdaTimeout:
+            if retried:
+                raise
+            retried = True
         require(time.monotonic() < deadline, "专业版未能加载工程副本，请检查客户端的登录与工程打开状态。")
         time.sleep(.5)
+
+
+def _open(sid, name, index):
+    ctx = _read_context(sid, index is None)
     if index is None:
         require(not ctx.get("project"), "编辑器没有提供空白会话，已停止新建。")
         ctx = execute(sid, "create.js", {"name":name})
